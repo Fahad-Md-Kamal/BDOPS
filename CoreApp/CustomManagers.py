@@ -12,6 +12,8 @@ class CutomUserManager(BaseUserManager):
         """
         if not email or not username:
             raise ValueError(_('Email and Username is required'))
+        if len(password) < 4:
+            raise ValueError(_('Password cannot be less than 4 charector'))
         email = self.normalize_email(email)
         user = self.model(email=email, username = username, **kwargs)
         user.set_password(password)
