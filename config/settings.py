@@ -44,6 +44,7 @@ INSTALLED_APPS = [
 
     # Third Parties
     'rest_framework',
+    'rest_framework.authtoken',
 ]
 
 MIDDLEWARE = [
@@ -130,3 +131,14 @@ STATIC_URL = '/static/'
 
 AUTH_USER_MODEL = 'CoreApp.User'
 
+
+# Rest Framework Set Ups
+REST_FRAMEWORK = {
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticatedOrReadOnly',
+    ],
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.BasicAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+    ]
+}
