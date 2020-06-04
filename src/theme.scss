@@ -1,0 +1,23 @@
+@import '~@angular/material/theming';
+@include mat-core();
+
+$my-app-primary: mat-palette($mat-indigo, 900);
+$my-app-accent:  mat-palette($mat-pink, A200, A100, A400);
+
+$my-app-warn:    mat-palette($mat-red);
+
+$my-app-theme: mat-light-theme($my-app-primary, $my-app-accent, $my-app-warn);
+
+@include angular-material-theme($my-app-theme);
+
+
+.dark-theme{
+    $dark-app-primary: mat-palette($mat-blue-grey);
+    $dark-app-accent:  mat-palette($mat-amber, A200, A100, A400);
+
+    $dark-app-warn:    mat-palette($mat-deep-orange);
+
+    $dark-app-theme: mat-dark-theme($dark-app-primary, $dark-app-accent, $dark-app-warn);
+
+    @include angular-material-theme($dark-app-theme);
+}
