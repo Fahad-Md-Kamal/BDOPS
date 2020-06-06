@@ -5,20 +5,24 @@ import { HttpClientModule } from '@angular/common/http'
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { MainNavComponent } from './shared/main-nav/main-nav.component';
-import { SharedModule } from './utils/shared.module';
+import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
+import { HeadingComponent } from './shared/heading/heading.component';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { UserModule } from './user/user.module';
 
 @NgModule({
   declarations: [
     AppComponent,
-    MainNavComponent,
+    PageNotFoundComponent,
+    HeadingComponent,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     HttpClientModule,
     BrowserAnimationsModule,
-    SharedModule
+    NgbModule,
+    UserModule
   ],
   providers: [
   ],
