@@ -1,13 +1,15 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { UserComponent } from './user.component';
+import { UserDetailComponent } from './user-detail/user-detail.component';
 
 const component = [
-  UserComponent
+  UserComponent,
+  UserDetailComponent,
 ]
 
 @NgModule({
-  declarations: [ component ],
+  declarations: [ component, ],
   imports: [
     CommonModule
   ],

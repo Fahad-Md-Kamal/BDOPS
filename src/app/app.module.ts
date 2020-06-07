@@ -9,6 +9,7 @@ import { PageNotFoundComponent } from './page-not-found/page-not-found.component
 import { HeadingComponent } from './shared/heading/heading.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { UserModule } from './user/user.module';
+import { FlexLayoutModule } from '@angular/flex-layout';
 
 @NgModule({
   declarations: [
@@ -22,6 +23,7 @@ import { UserModule } from './user/user.module';
     HttpClientModule,
     BrowserAnimationsModule,
     NgbModule,
+    FlexLayoutModule,
     UserModule
   ],
   providers: [
