@@ -24,7 +24,7 @@ import { FlexLayoutModule } from '@angular/flex-layout';
     BrowserAnimationsModule,
     NgbModule,
     FlexLayoutModule,
-    UserModule
+    UserModule,
   ],
   providers: [
   ],

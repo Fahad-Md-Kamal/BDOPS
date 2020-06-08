@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { IUser } from '../models/IUser';
 import { UserService } from '../services/user.service';
 import { Router, ActivatedRoute } from '@angular/router';
+import { User } from '../models/user';
 
 @Component({
   selector: 'app-user',
@@ -10,7 +10,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 })
 export class UserComponent implements OnInit {
   
-  Users: IUser[];
+  Users: User[];
 
   constructor(private usersService: UserService, 
               private router: Router, 
@@ -27,7 +27,7 @@ export class UserComponent implements OnInit {
       error => { console.log(error);});
   }
 
-  onSelect(user: IUser) {
+  onSelect(user: User) {
     this.router.navigate([user.id], {relativeTo: this.route})
   }
 }
