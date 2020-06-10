@@ -9,7 +9,7 @@ class AddressDetailSerilaizer(serializers.HyperlinkedModelSerializer):
     """
     class Meta:
         model = Address
-        fields = ('url','house_no','road','post_office',
+        fields = ('url','id','house_no','road','post_office',
             'city','state','country','contact_no')
 
 class AddressAdminSerilaizer(serializers.HyperlinkedModelSerializer):
@@ -18,7 +18,7 @@ class AddressAdminSerilaizer(serializers.HyperlinkedModelSerializer):
     """
     class Meta:
         model = Address
-        fields = ('url','house_no','road','post_office',
+        fields = ('url','id','house_no','road','post_office',
             'city','state','country','contact_no', 'user')
 
 
@@ -28,7 +28,7 @@ class UserListSerializer(serializers.HyperlinkedModelSerializer):
     """
     class Meta:
         model = User
-        fields = ('url', 'username','email',)
+        fields = ('url', 'id', 'username','email',)
 
 
 class UserDetailSerializer(UserListSerializer):
@@ -43,7 +43,7 @@ class UserDetailSerializer(UserListSerializer):
 
     class Meta:
         model = User
-        fields = ('url', 'username','first_name',
+        fields = ('url', 'id', 'username','first_name',
             'last_name','email','password','password2', 'addresses')
 
     # Responsible for creating users
@@ -72,5 +72,5 @@ class UserAdminSerializer(UserListSerializer):
 
     class Meta:
         model = User
-        fields = ('url', 'username','first_name',
+        fields = ('url', 'id', 'username','first_name',
             'last_name','email', 'addresses')
