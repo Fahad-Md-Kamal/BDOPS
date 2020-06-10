@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { UserService } from 'src/app/services/user.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { FormGroup, Validators, FormBuilder } from '@angular/forms';
+import * as alertify from 'alertifyjs';
 
 @Component({
   selector: 'app-user-detail',
@@ -17,8 +18,6 @@ export class UserDetailComponent implements OnInit {
               private fb: FormBuilder) { }
   
  
-
-
   ngOnInit(){
 
     this.route.paramMap.subscribe((parms: ParamMap) => {
@@ -27,7 +26,7 @@ export class UserDetailComponent implements OnInit {
 
     this.userInformationForm = this.fb.group({
       username: ['', [Validators.required, Validators.minLength(5)]],
-      email: [''],
+      email: [{value:'', disabled:true}],
       first_name: [''],
       last_name: [''],
     });
@@ -48,7 +47,8 @@ export class UserDetailComponent implements OnInit {
         console.log(user);
       }, 
       error =>{
-        console.log(error)
+        console.log(error);
+        alertify.error(error.statusText);
       }
     );
   }
@@ -56,8 +56,12 @@ export class UserDetailComponent implements OnInit {
   onSubmit(){
     console.log(this.userInformationForm.value);
     this.userService.updateUser(this.userID, this.userInformationForm.value).subscribe( 
-      resp => console.log('Success', resp),
-      error => console.log('Error', error)
+      resp => {
+        alertify.success("User Updated Successfully");
+      },
+      error => {
+        alertify.error(error.statusText);
+      }
     );
   }
 

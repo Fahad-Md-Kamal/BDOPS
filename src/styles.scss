@@ -4,6 +4,9 @@
 @import '~bootstrap/dist/css/bootstrap.min.css';
 @import '~font-awesome/css/font-awesome.min.css';
 @import './app/utils/bootstrap.min.css';
+@import '~alertifyjs/build/css/alertify.min.css';
+@import '~alertifyjs/build/css/themes/bootstrap.min.css';
+
 .active {
     font-weight: 900;
     color: #421105 !important;
