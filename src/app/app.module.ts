@@ -5,17 +5,20 @@ import { HttpClientModule } from '@angular/common/http'
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
-import { HeadingComponent } from './shared/heading/heading.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { UserModule } from './user/user.module';
 import { FlexLayoutModule } from '@angular/flex-layout';
+import { PageNotFoundComponent } from './modules/shared/page-not-found/page-not-found.component';
+import { HeadingComponent } from './modules/shared/heading/heading.component';
+import { UserModule } from './modules/user/user.module';
+import { AuthModule } from './modules/Auth/auth.module';
+import { FooterComponent } from './modules/shared/footer/footer.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     PageNotFoundComponent,
     HeadingComponent,
+    FooterComponent,
   ],
   imports: [
     BrowserModule,
@@ -25,9 +28,9 @@ import { FlexLayoutModule } from '@angular/flex-layout';
     NgbModule,
     FlexLayoutModule,
     UserModule,
+    AuthModule
   ],
-  providers: [
-  ],
+  providers: [ ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

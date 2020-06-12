@@ -3,18 +3,26 @@ import { CommonModule } from '@angular/common';
 import { UserComponent } from './user.component';
 import { UserDetailComponent } from './user-detail/user-detail.component';
 import { ReactiveFormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
+import { UserListComponent } from './user-list/user-list.component';
+import { UserService } from 'src/app/services/user.service';
 
 const component = [
   UserComponent,
   UserDetailComponent,
+  UserListComponent
 ]
 
 @NgModule({
-  declarations: [ component, ],
+  declarations: [ component ],
   imports: [
     CommonModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    RouterModule
   ],
-  exports: [ component ]
+  exports: [ component ],
+  providers: [
+    UserService
+  ]
 })
 export class UserModule { }
