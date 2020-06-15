@@ -1,7 +1,27 @@
-// form{
-//     border: 1px solid green;
-//     padding: 2px;
-//     legend{
-//         border-radius: 10px;
-//     }
-// }
+:host{
+    height: 100vh;
+    background-color: rgb(190, 139, 139);
+}
+
+mat-card {
+    margin-top: 10vh;
+    padding: 0;
+    form{
+        padding: 10px;
+    }
+    
+    mat-toolbar {
+        border-radius: 10px 10px 0 0;
+        display: flex;
+        justify-content: center;
+    }
+}
+
+mat-form-field{
+    width: 100%;
+}
+
+
+button {
+    width: 100%;
+}

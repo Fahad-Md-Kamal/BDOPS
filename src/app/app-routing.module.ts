@@ -6,7 +6,7 @@ import { RegisterComponent } from './modules/Auth/register/register.component';
 import { UserComponent } from './modules/user/user.component';
 import { UserListComponent } from './modules/user/user-list/user-list.component';
 import { UserDetailComponent } from './modules/user/user-detail/user-detail.component';
-import { PageNotFoundComponent } from './modules/shared/page-not-found/page-not-found.component';
+import { PageNotFoundComponent } from './modules/common/page-not-found/page-not-found.component';
 
 
 const routes: Routes = [

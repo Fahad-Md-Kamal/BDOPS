@@ -1,4 +1,4 @@
-<div class="row">
+<!-- <div class="row">
     <div class="col-sm-12 col-md-8 col-xl-6 offset-md-2 offset-xl-3">
         <div class="card border-success my-5">
             <div class="card-header bg-success text-center h1 text-light text-uppercase">User Detail</div>
@@ -38,5 +38,29 @@
             </div>
           </div>
     </div>
-</div>
+</div> -->
 
+<div fxLayoutAlign="center center">
+    <mat-card fxFlex.xl="25" fxFlex.sm="50">
+        <mat-toolbar color="primary">User Information</mat-toolbar>
+        <form [formGroup]="userInformationForm" (ngSubmit)="onSubmit()">
+            <mat-form-field>
+                <mat-label>Email</mat-label>
+                <input formControlName="email" matInput placeholder="ex: email@domain.com">
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label>username</mat-label>
+                <input formControlName="username" matInput placeholder="ex: email@domain.com">
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label>First Name</mat-label>
+                <input formControlName="first_name" matInput placeholder="ex: email@domain.com">
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label>Last Name</mat-label>
+                <input formControlName="last_name" matInput placeholder="ex: email@domain.com">
+            </mat-form-field>
+            <button color="accent" mat-raised-button>Update</button>
+        </form>
+    </mat-card>
+</div>

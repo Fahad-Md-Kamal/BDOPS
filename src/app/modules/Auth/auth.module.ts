@@ -5,6 +5,7 @@ import { RegisterComponent } from './register/register.component';
 import { AuthComponent } from './auth.component';
 import { RouterModule } from '@angular/router';
 import { AuthService } from 'src/app/services/auth.service';
+import { ReactiveFormsModule } from '@angular/forms';
 
 
 const components = [
@@ -17,7 +18,8 @@ const components = [
   declarations: [components],
   imports: [
     CommonModule,
-    RouterModule
+    RouterModule,
+    ReactiveFormsModule
   ],
   exports: [ components ],
   providers: [

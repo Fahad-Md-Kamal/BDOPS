@@ -5,32 +5,31 @@ import { HttpClientModule } from '@angular/common/http'
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { FlexLayoutModule } from '@angular/flex-layout';
-import { PageNotFoundComponent } from './modules/shared/page-not-found/page-not-found.component';
-import { HeadingComponent } from './modules/shared/heading/heading.component';
 import { UserModule } from './modules/user/user.module';
 import { AuthModule } from './modules/Auth/auth.module';
-import { FooterComponent } from './modules/shared/footer/footer.component';
+import { UserService } from './services/user.service';
+import { SharedModule } from './modules/common/shared.module';
+import { LayoutModule } from '@angular/cdk/layout';
+import { MainNavComponent } from './modules/common/main-nav/main-nav.component';
+import { PageNotFoundComponent } from './modules/common/page-not-found/page-not-found.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     PageNotFoundComponent,
-    HeadingComponent,
-    FooterComponent,
+    MainNavComponent,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     HttpClientModule,
+    SharedModule,
     BrowserAnimationsModule,
-    NgbModule,
-    FlexLayoutModule,
     UserModule,
-    AuthModule
+    AuthModule,
+    LayoutModule,
   ],
-  providers: [ ],
+  providers: [ UserService ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

@@ -1,0 +1,13 @@
+
+<mat-accordion color="primary">
+    <mat-expansion-panel *ngFor="let route of routeList">
+        <mat-expansion-panel-header>
+            <div fxLayout="row" fxLayoutAlign="center center" fxLayoutGap="10px"><mat-icon>{{route.icon}}</mat-icon> <span class="spacer"></span> <span>{{route.routName}}</span></div>
+        </mat-expansion-panel-header>
+        <button mat-button>
+            {{route.routName}}
+        </button>
+    </mat-expansion-panel>
+    <mat-divider>
+    </mat-divider>
+</mat-accordion>

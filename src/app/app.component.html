@@ -1,12 +1,97 @@
+<!-- 
 
-<app-heading></app-heading>
+<mat-drawer-container class="drawer-container" hasBackdrop="true">
+  <mat-drawer #drawer mode="over">
+    <mat-divider></mat-divider>
+    <mat-accordion>
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          User Panel
+        </mat-expansion-panel-header>
+        content
+      </mat-expansion-panel>
+    </mat-accordion>
 
-<div class="container-fluid">
-    <div class="row">
-        <div class="col-md-12 col-xl-10 offset-xl-1">
-            <router-outlet></router-outlet>
+  </mat-drawer>
+  <mat-drawer-content>
+    <mat-toolbar color="primary">
+      <mat-toolbar-row fxLayout="row" fxLayoutAlign="space-between center">
+      <button mat-icon-button color="accent" aria-label="Example icon button with a menu icon" (click)="drawer.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+        <div class="brand" fxLayout="column" fxLayoutAlign="center center">
+          <span class="title">DES</span>
+          <span class="subtitle">Dengue Epidemic Survillancer</span>
         </div>
-    </div>
-</div>
+        <div class="auth">
+          <img src="https://via.placeholder.com/150" [matMenuTriggerFor]="menu">
+          <mat-menu #menu="matMenu">
+            <mat-card>
+              <div fxLayout>
+                <img src="https://via.placeholder.com/100">
+                <mat-card-header>
+                  <mat-card-title>UserName</mat-card-title>
+                  <mat-card-subtitle>Email</mat-card-subtitle>
+                  <mat-card-subtitle>User Role</mat-card-subtitle>
+                </mat-card-header>
+              </div>
+              <mat-card-actions fxLayout="row" fxLayoutAlign="space-between center">
+                <button mat-button>Login</button>
+                <button mat-button>Logout</button>
+              </mat-card-actions>
+            </mat-card>
+          </mat-menu>
+        </div>
+    </mat-toolbar-row>
+  </mat-toolbar>
+  <router-outlet></router-outlet>
+  </mat-drawer-content>
+</mat-drawer-container> -->
 
-<app-footer></app-footer>
+<mat-sidenav-container>
+  <mat-sidenav #sidenav opened>
+    <mat-toolbar color="primary" fxLayout="column" fxLayoutAlign="center center">
+      <mat-slide-toggle (change)="onThemeSwitch($event)" ></mat-slide-toggle>
+      <span>Dark Mode</span>
+    </mat-toolbar>
+    <mat-divider></mat-divider>
+    <app-main-nav></app-main-nav>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+      <mat-toolbar-row fxLayout="row" fxLayoutAlign="space-between center">
+        <button mat-icon-button color="accent" aria-label="Example icon button with a menu icon"
+          (click)="sidenav.toggle()">
+          <mat-icon>menu</mat-icon>
+        </button>
+        <div class="brand" fxLayout="column" fxLayoutAlign="center center">
+          <span class="title">DES</span>
+          <span class="subtitle">Dengue Epidemic Survillancer</span>
+        </div>
+        <div class="auth">
+          <img src="https://via.placeholder.com/150" [matMenuTriggerFor]="menu">
+          <mat-menu #menu="matMenu">
+            <mat-card>
+              <div fxLayout>
+                <img src="https://via.placeholder.com/100">
+                <mat-card-header>
+                  <mat-card-title>UserName</mat-card-title>
+                  <mat-card-subtitle>Email</mat-card-subtitle>
+                  <mat-card-subtitle>User Role</mat-card-subtitle>
+                </mat-card-header>
+              </div>
+              <mat-card-actions fxLayout="row" fxLayoutAlign="space-between center">
+                <button mat-button>Login</button>
+                <button mat-button>Logout</button>
+              </mat-card-actions>
+            </mat-card>
+          </mat-menu>
+        </div>
+      </mat-toolbar-row>
+    </mat-toolbar>
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+
+
+
