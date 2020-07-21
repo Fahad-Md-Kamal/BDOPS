@@ -92,6 +92,7 @@
               "src/assets"
             ],
             "styles": [
+              "./node_modules/@angular/material/prebuilt-themes/indigo-pink.css",
               "src/styles.scss"
             ],
             "scripts": []
@@ -123,6 +124,10 @@
           }
         }
       }
-    }},
-  "defaultProject": "bdops-spa"
+    }
+  },
+  "defaultProject": "bdops-spa",
+  "cli": {
+    "analytics": "2ffa133b-94d7-4889-be2f-69ed133805a2"
+  }
 }
