@@ -1,63 +1,7 @@
 mat-sidenav {
   width: 250px;
-
-  img {
-    width: 100px;
-    height: 100px;
-    border-radius: 80% !important;
-  }
-  mat-card {
-      background-color: #3d3b3b;
-  }
-  mat-slide-toggle {
-      margin-top: 100px;
-  }
 }
-
-.profile-card {
-    img {
-        margin-bottom: 15px;
-    }
-    .actions {
-        width: 100%;
-        button {
-            width: 50%;
-        }
-    }
-}
-
 
 mat-sidenav-content {
   min-height: 100vh;
-
-  img {
-    width: 50px;
-    height: 50px;
-    border-radius: 80% !important;
-  }
-}
-
-a {
-  text-decoration: none;
-  color: white;
-}
-
-a:hover,
-a:active {
-  color: #adadad;
-}
-
-.nav-caption {
-  display: inline-block;
-  padding-left: 20px;
-  color: #919191 !important;
-}
-
-.list-item-icon {
-  padding-left: 8px;
-}
-
-.mat-button,
-.mat-raised-button {
-    width: 100%;
 }

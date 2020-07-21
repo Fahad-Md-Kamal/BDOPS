@@ -7,6 +7,7 @@ import {MatIconModule} from '@angular/material/icon';
 import {MatCardModule} from '@angular/material/card'; 
 import {MatExpansionModule} from '@angular/material/expansion'; 
 import {MatSlideToggleModule} from '@angular/material/slide-toggle'; 
+import {MatMenuModule} from '@angular/material/menu'; 
 
 const materialModules = [
   MatButtonModule,
@@ -16,7 +17,8 @@ const materialModules = [
   MatIconModule,
   MatCardModule,
   MatExpansionModule,
-  MatSlideToggleModule
+  MatSlideToggleModule,
+  MatMenuModule,
 ];
 
 

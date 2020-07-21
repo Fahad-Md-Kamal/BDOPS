@@ -1,0 +1,23 @@
+<mat-toolbar color="primary">
+    <div fxFlex fxLayout fxLayoutAlign="space-between">
+      <div></div>
+      <div>
+        <button mat-icon-button class="menu" (click)="onSidenavToggle()">
+          <mat-icon>menu</mat-icon>
+        </button>
+      </div>
+      <div>
+        <a>B-DOPS</a>
+      </div>
+    </div>
+    <div fxFlex fxLayout="row" fxLayoutAlign="space-between">
+      <div></div>
+      <img [matMenuTriggerFor]="belowMenu" src="https://material.angular.io/assets/img/examples/shiba2.jpg" alt="">
+      <img [matMenuTriggerFor]="belowMenu" hidden src="https://material.angular.io/assets/img/examples/shiba2.jpg" alt="">
+      <mat-menu #belowMenu="matMenu" yPosition="below">
+        <div mat-menu-item mat-button><a mat-raised-button color="primary"> Register</a></div>
+        <div mat-menu-item mat-button><a mat-raised-button color="accent"> Login</a></div>
+        <div mat-menu-item mat-button><a mat-raised-button color="warn"> Logout</a></div>
+      </mat-menu>
+    </div>
+  </mat-toolbar>
