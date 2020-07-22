@@ -8,6 +8,8 @@ import {MatCardModule} from '@angular/material/card';
 import {MatExpansionModule} from '@angular/material/expansion'; 
 import {MatSlideToggleModule} from '@angular/material/slide-toggle'; 
 import {MatMenuModule} from '@angular/material/menu'; 
+import {MatInputModule} from '@angular/material/input'; 
+import {MatFormFieldModule} from '@angular/material/form-field'; 
 
 const materialModules = [
   MatButtonModule,
@@ -19,6 +21,8 @@ const materialModules = [
   MatExpansionModule,
   MatSlideToggleModule,
   MatMenuModule,
+  MatInputModule,
+  MatFormFieldModule,
 ];
 
 
