@@ -4,18 +4,19 @@
       <mat-form-field>
         <mat-label>User name</mat-label>
         <input matInput placeholder="e.g. BigBug123" formControlName="username">
-        <mat-error *ngIf="regiForm.hasError('required', 'username')">Unique Username is Required</mat-error>
+        <mat-error *ngIf="regiForm.hasError('required', 'username')">Username required</mat-error>
       </mat-form-field>
       <mat-form-field>
         <mat-label>Email</mat-label>
         <input matInput type="email" formControlName="email" placeholder="e.g. bigbug.gamer@gmail.com">
-        <mat-error *ngIf="regiForm.hasError('required','email')">Unique e-mail is required.</mat-error>
-        <mat-error *ngIf="!regiForm.hasError('required', 'email')">E-mail is invalid</mat-error>
+        <mat-error *ngIf="regiForm.hasError('required','email')">Email is required.</mat-error>
+        <mat-error *ngIf="!regiForm.hasError('required', 'email')">Invalid email format</mat-error>
       </mat-form-field>
-      <mat-form-field hintLabel="Should be at least 6 Charecter Long">
+      <mat-form-field>
         <mat-label>Password</mat-label>
         <input type="password" matInput placeholder="* * * *" formControlName="password">
-        <mat-error>Password must be at least 6 charecter</mat-error>
+        <mat-error *ngIf="regiForm.hasError('required', 'password')">Password required</mat-error>
+        <mat-error *ngIf="regiForm.hasError('minlength', 'password')">Password must be at least 6 charecter</mat-error>
       </mat-form-field>
       <mat-form-field>
         <mat-label>Confirm Password</mat-label>

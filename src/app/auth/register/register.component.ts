@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { NgForm, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MyErrorStateMatcher } from '../../shared/MyErrorStateMatcher.state';
 
 @Component({
@@ -23,7 +23,6 @@ export class RegisterComponent implements OnInit {
 
   ngOnInit(): void {
   }
-
 
   checkPasswords(group: FormGroup) {
     let pass = group.get('password').value;

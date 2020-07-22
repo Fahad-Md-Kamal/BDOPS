@@ -1,33 +1,19 @@
-<form #frm="ngForm" fxLayout="column" fxLayoutAlign="center center" fxLayoutGap="10px" (ngSubmit)="onSubmit(frm)">
+<form [formGroup]="loginForm" fxLayout="column" fxLayoutAlign="center center" fxLayoutGap="10px"
+  (ngSubmit)="onSubmit(loginForm)">
   <mat-toolbar color="primary">Login Form</mat-toolbar>
   <mat-form-field>
     <mat-label>Email</mat-label>
-    <input 
-        ngModel 
-        matInput 
-        required
-        type="email" 
-        name="email" 
-        placeholder="e.g. bigbug.gamer@gmail.com" 
-        #emailInput="ngModel">
-    <mat-error *ngIf="emailInput.hasError('required')">E-mail cannot be empty</mat-error>
-    <mat-error *ngIf="!emailInput.hasError('required')">E-mail is invalid</mat-error>
+    <input matInput formControlName="email" placeholder="e.g. bigbug.gamer@gmail.com">
+    <mat-error *ngIf="loginForm.hasError('required', 'email')">Login email required</mat-error>
+    <mat-error *ngIf="!loginForm.hasError('required', 'email')">Invalid email</mat-error>
   </mat-form-field>
 
   <mat-form-field hintLabel="Should be at least 6 Charecter Long">
     <mat-label>Password</mat-label>
-    <input 
-        ngModel 
-        matInput 
-        required
-        type="password" 
-        name="password" 
-        placeholder="* * * *" 
-        #passwordInput="ngModel"
-        minlength="6">
-        <mat-hint align="end"> {{ passwordInput.value?.length }}/ 6</mat-hint>
-        <mat-error>Password must be at least 6 charecter</mat-error>
+    <input matInput type="password" formControlName="password" placeholder="* * * *">
+    <mat-error *ngIf="loginForm.hasError('required', 'password')">Provide login password</mat-error>
+    <mat-error *ngIf="loginForm.hasError('minlength', 'password')">Minimum Password length is 6 charecter</mat-error>
   </mat-form-field>
-  <button mat-raised-button type="submit" color="accent" [disabled]="frm.invalid">Log In</button>
+  <button mat-raised-button type="submit" color="accent" [disabled]="loginForm.invalid">Log In</button>
   <p>Not a member? <button mat-button routerLink="/register">Join</button> </p>
 </form>

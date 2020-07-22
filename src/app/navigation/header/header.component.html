@@ -15,9 +15,19 @@
       <img [matMenuTriggerFor]="belowMenu" src="https://material.angular.io/assets/img/examples/shiba2.jpg" alt="">
       <img [matMenuTriggerFor]="belowMenu" hidden src="https://material.angular.io/assets/img/examples/shiba2.jpg" alt="">
       <mat-menu #belowMenu="matMenu" yPosition="below">
-        <div mat-menu-item mat-button><a mat-raised-button color="primary" routerLink="/register"> Register</a></div>
-        <div mat-menu-item mat-button><a mat-raised-button color="accent" routerLink="/login"> Login</a></div>
-        <div mat-menu-item mat-button><a mat-raised-button color="warn"> Logout</a></div>
+        <button mat-menu-item routerLink="/register">
+          <mat-icon>follow_the_signs</mat-icon>
+          Register
+        </button>
+        <mat-divider></mat-divider>
+        <button mat-menu-item routerLink="/login"> 
+          <mat-icon>login</mat-icon>
+          Login
+        </button>
+        <mat-divider></mat-divider>
+        <button mat-menu-item routerLink="/logout">
+          <mat-icon>exit_to_app</mat-icon>
+          Logout</button>
       </mat-menu>
     </div>
   </mat-toolbar>
