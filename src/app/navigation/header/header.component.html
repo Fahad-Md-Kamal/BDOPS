@@ -12,20 +12,20 @@
     </div>
     <div fxFlex fxLayout="row" fxLayoutAlign="space-between">
       <div></div>
-      <img [matMenuTriggerFor]="belowMenu" src="https://material.angular.io/assets/img/examples/shiba2.jpg" alt="">
-      <img [matMenuTriggerFor]="belowMenu" hidden src="https://material.angular.io/assets/img/examples/shiba2.jpg" alt="">
+      <img *ngIf="isAuth" [matMenuTriggerFor]="belowMenu" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fpng.pngtree.com%2Fpng-clipart%2F20190516%2Foriginal%2Fpngtree-users-vector-icon-png-image_3725294.jpg&f=1&nofb=1" alt="">
+      <img *ngIf="!isAuth" [matMenuTriggerFor]="belowMenu" src="https://material.angular.io/assets/img/examples/shiba2.jpg" alt="">
       <mat-menu #belowMenu="matMenu" yPosition="below">
-        <button mat-menu-item routerLink="/register">
+        <button *ngIf="!isAuth" mat-menu-item routerLink="/register">
           <mat-icon>follow_the_signs</mat-icon>
           Register
         </button>
         <mat-divider></mat-divider>
-        <button mat-menu-item routerLink="/login"> 
+        <button *ngIf="!isAuth" mat-menu-item routerLink="/login"> 
           <mat-icon>login</mat-icon>
           Login
         </button>
         <mat-divider></mat-divider>
-        <button mat-menu-item routerLink="/logout">
+        <button *ngIf="isAuth" mat-menu-item (click)="onLogout()">
           <mat-icon>exit_to_app</mat-icon>
           Logout</button>
       </mat-menu>

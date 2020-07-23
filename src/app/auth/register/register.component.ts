@@ -30,8 +30,8 @@ export class RegisterComponent implements OnInit {
     return pass === pass2 ? null : { notSame: true }
   }
 
-  onFormSubmit(frm: FormGroup) {
-    console.log(frm.value);
+  onFormSubmit() {
+    console.log(this.regiForm.value);
   }
 
 }
