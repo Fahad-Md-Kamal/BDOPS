@@ -1,16 +1,17 @@
 from django.db import models
 from django.contrib.auth.models import (AbstractBaseUser, PermissionsMixin)
-
 from .managers import UserManager
 
-class User(AbstractBaseUser, PermissionsMixin):
+
+class CustomUser(AbstractBaseUser, PermissionsMixin):
     """
     Responsible for handleing App user's data
     """
     username = models.CharField(max_length=20,unique=True)
-    email = models.EmailField(max_length=50, unique=True)
-    first_name = models.CharField(max_length=50)
-    last_name = models.CharField(max_length=50)
+    email = models.EmailField(max_length=255, unique=True)
+    nid = models.CharField(max_length=30)
+    first_name = models.CharField(max_length=50, blank=True, null=True)
+    last_name = models.CharField(max_length=50, blank=True, null=True)
     
     is_active = models.BooleanField(default=False)
     is_superuser = models.BooleanField(default=False)
@@ -21,12 +22,10 @@ class User(AbstractBaseUser, PermissionsMixin):
     timestamps = models.DateTimeField(auto_now_add=True)
     update_on = models.DateTimeField(auto_now=True)
 
+    objects = UserManager()
 
     USERNAME_FIELD = 'email'
-    REQUIRED_FIELDS = ['username']
-
-    objects = UserManager()
+    REQUIRED_FIELDS = ['username', 'nid']
     
     def __str__(self):
         return self.username
-

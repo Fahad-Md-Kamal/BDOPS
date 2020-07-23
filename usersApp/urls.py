@@ -1,14 +1,12 @@
 from django.urls import path, include
-from rest_framework.routers import SimpleRouter
-# from rest_framework_jwt.views import obtain_jwt_token, refresh_jwt_token
+from rest_framework.routers import SimpleRouter, DefaultRouter
 
 from . import views
 
-router = SimpleRouter()
-router.register('userlist', views.UserViewset)
+app_name = 'user'
 
-urlpatterns = [
-    path('', include(router.urls)),
-    # path('login/token/', obtain_jwt_token),
-    # path('login/token-refresher/', refresh_jwt_token),
-]
+router = SimpleRouter()
+# router = DefaultRouter()
+router.register('', views.UserViewset)
+
+urlpatterns = router.urls
