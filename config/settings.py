@@ -129,6 +129,12 @@ STATIC_URL = '/static/'
 ##############################################
 # CUSTOM SETTINGS
 
+
+CORS_ORIGIN_WHITELIST = [
+    "http://localhost:4200",
+]
+
+
 # Applicaion User MODEL
 AUTH_USER_MODEL = 'usersApp.CustomUser'
 

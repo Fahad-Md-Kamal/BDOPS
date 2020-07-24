@@ -7,9 +7,11 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     """
     Responsible for handleing App user's data
     """
-    username = models.CharField(max_length=20,unique=True)
     email = models.EmailField(max_length=255, unique=True)
-    nid = models.CharField(max_length=30)
+    nid = models.CharField(max_length=30, unique=True)
+    
+    username = models.CharField(max_length=20, blank=True, null=True)
+    date_of_birth = models.DateTimeField(blank=True, null=True)
     first_name = models.CharField(max_length=50, blank=True, null=True)
     last_name = models.CharField(max_length=50, blank=True, null=True)
     
@@ -25,7 +27,7 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     objects = UserManager()
 
     USERNAME_FIELD = 'email'
-    REQUIRED_FIELDS = ['username', 'nid']
+    REQUIRED_FIELDS = ['nid']
     
     def __str__(self):
         return self.username
