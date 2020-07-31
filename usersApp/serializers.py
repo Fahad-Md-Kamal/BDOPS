@@ -35,7 +35,31 @@ class UserAdminDetailSerializers(serializers.HyperlinkedModelSerializer):
         instance.save()
         return instance
 
-class UserCommonDetailSerializers(UserAdminDetailSerializers):
+
+
+class UserCreationSerializer(UserAdminDetailSerializers):
+    """
+    Responsible for creating new users
+    """
+
+    class Meta:
+        model = CustomUser
+        fields = (
+            'nid',
+            'email', 
+            'password')
+        write_only_fields = ('password',)
+
+
+    def create(self, validated_data):
+        user = CustomUser(**validated_data)
+        user.set_password(validated_data['password'])
+        user.save()
+        return user
+
+
+
+class UserDetailSerializer(UserAdminDetailSerializers):
     """
     Responsible for serializing user's detail data
     """
@@ -61,26 +85,13 @@ class UserCommonDetailSerializers(UserAdminDetailSerializers):
             'is_authority',
             'is_general_user')
 
-    def create(self, validated_data):
-        user = User.objects.create_user(
-            username=validated_data['username'],
-            email=validated_data['email'], 
-            password=validated_data['password'])
-        return user
-
-    def update(self, instance, validated_data):
-        instance.username = validated_data.get('username', instance.username)
-        instance.first_name = validated_data.get('first_name', instance.first_name)
-        instance.last_name = validated_data.get('last_name', instance.last_name)
-        instance.save()
-        return instance
     
 
 class UserListSerializer(UserAdminDetailSerializers):
     """
     Responsible for serializing user's list
     """
-
+    username = serializers.CharField(required=False)
     class Meta:
         model = CustomUser
         fields = ('url', 'id', 'username', 'email','nid', 'password')

@@ -30,4 +30,4 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     REQUIRED_FIELDS = ['nid']
     
     def __str__(self):
-        return self.username
+        return self.email

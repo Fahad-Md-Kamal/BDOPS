@@ -61,27 +61,27 @@ class UserAdmin(BaseUserAdmin):
     # The forms to add and change user instances
     form = UserChangeForm
     add_form = UserCreationForm
-
     list_filter = ['email']
     fieldsets = (
         ('Uniqe Fields', {'fields': ['email','nid', 'password']}),
-        ('Personal Info', {'fields': ('username', 'first_name', 'last_name', 'date_of_birth')}),
+        ('Personal Info', {'fields': ('first_name', 'last_name', 'date_of_birth')}),
         ('Permissions', {'fields': ('is_superuser', 'is_staff', 'is_authority', 'is_general_user')}),
-        # ('Time Stamps', {'fields': "exclude" ('timestamps', 'update_on')})
+        ('Read Only Fields', {'fields': ('timestamps', 'update_on')})
     )
     add_fieldsets = (
         (None, {
-            'classes': ('collapse',),
+            'classes': ('wide', 'extrapretty'),
             'fields': ('email',
                         'nid',
                         'password1', 
                         'password2'),
             }),
     )
+    list_display = ( 'email' , 'nid', 'is_active','is_superuser', 'is_staff', 'is_authority', 'is_general_user')
+    readonly_fields = ('timestamps', 'update_on')
     search_fields = ('nid','email')
     search_fields = ('email',)
     filter_horizontal = ()
-
 
 admin.site.register(models.CustomUser, UserAdmin)
 admin.site.unregister(Group)
