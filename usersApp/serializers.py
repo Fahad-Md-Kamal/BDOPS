@@ -1,28 +1,29 @@
 from django.contrib.auth.hashers import make_password
 from rest_framework import serializers
-from .models import CustomUser
+from coreApp.models import User
 
 
 class UserAdminDetailSerializers(serializers.HyperlinkedModelSerializer):
     """
     Responsible for serializing user's detail data
     """
-    password = serializers.CharField(write_only=True, required=False)
+    first_name = serializers.CharField(required=False)
+    last_name = serializers.CharField(required=False)
 
     class Meta:
-        model = CustomUser
-        fields = (
-            'id', 
-            'username',
-            'nid',
-            'email',
-            'password',
-            'first_name',
-            'last_name',
-            'is_active', 
-            'is_staff', 
-            'is_authority',
-            'is_general_user')
+        model = User
+        fields = (  'url',
+                    'id',
+                    'username',
+                    'nid',
+                    'email',
+                    'first_name',
+                    'last_name',
+                    'is_active', 
+                    'is_staff', 
+                    'is_authority',
+                    'is_general_user'
+                    )
 
     def update(self, instance, validated_data):
         instance.username = validated_data.get('username', instance.username)
@@ -41,18 +42,18 @@ class UserCreateSerializer(UserAdminDetailSerializers):
     """
     Responsible for creating new users
     """
+    password = serializers.CharField(write_only=True)
 
     class Meta:
-        model = CustomUser
-        fields = (
-            'nid',
-            'email', 
-            'password')
-        write_only_fields = ('password',)
-
+        model = User
+        fields = (  'url',
+                    'id',
+                    'nid',
+                    'email', 
+                    'password')
 
     def create(self, validated_data):
-        user = CustomUser(**validated_data)
+        user = User(**validated_data)
         user.set_password(validated_data['password'])
         user.save()
         return user
@@ -63,35 +64,44 @@ class UserDetailSerializer(UserAdminDetailSerializers):
     """
     Responsible for serializing user's detail data
     """
-    first_name = serializers.CharField(required=False)
-    last_name = serializers.CharField(required=False)
-    is_active = serializers.BooleanField(read_only=True)
-    is_staff = serializers.BooleanField(read_only=True)
-    is_authority = serializers.BooleanField(read_only=True)
-    is_general_user = serializers.BooleanField(read_only=True)
 
     class Meta:
-        model = CustomUser
-        fields = (
-            'id', 
-            'username',
+        model = User
+        fields = (  'url',
+                    'id', 
+                    'username',
+                    'nid',
+                    'email', 
+                    'first_name',
+                    'last_name', 
+                    'is_active', 
+                    'is_staff', 
+                    'is_authority',
+                    'is_general_user')
+        read_only_fields = [
             'nid',
-            'email', 
-            'first_name',
-            'last_name', 
-            'password',
-            'is_active', 
-            'is_staff', 
+            'email',
+            'is_active',
+            'is_staff',
             'is_authority',
-            'is_general_user')
+            'is_general_user',
+        ]
 
+    def update(self, instance, validated_data):
+        instance.username = validated_data.get('username', instance.username)
+        instance.first_name = validated_data.get('first_name', instance.first_name)
+        instance.last_name = validated_data.get('last_name', instance.last_name)
+        instance.save()
+        return instance
     
 
 class UserListSerializer(UserAdminDetailSerializers):
     """
     Responsible for serializing user's list
     """
-    username = serializers.CharField(required=False)
     class Meta:
-        model = CustomUser
-        fields = ('url', 'id', 'username', 'email','nid', 'password')
+        model = User
+        fields = (  'url',
+                    'id', 
+                    'email',
+                    'nid',)

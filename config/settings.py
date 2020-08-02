@@ -2,27 +2,20 @@
 import os
 import datetime
 
-# Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/3.0/howto/deployment/checklist/
-
-# SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = 'o=uzv7=gi2@yg1$i))6_qz9^h_e!zp@4z*$5p$u(khp67k17lb'
 
-# SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
 ALLOWED_HOSTS = ['*']
 
 
-# Application definition
-
 INSTALLED_APPS = [
     # My Apps
     'usersApp.apps.UsersappConfig',
+    'coreApp.apps.CoreappConfig',
+    # 'forumApp.apps.ForumappConfig',
 
     'django.contrib.admin',
     'django.contrib.auth',
@@ -42,7 +35,6 @@ INSTALLED_APPS = [
 
 
 MIDDLEWARE = [
-    # Cores Middleware
     'corsheaders.middleware.CorsMiddleware',
 
     'django.middleware.security.SecurityMiddleware',
@@ -74,10 +66,6 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
-
-# Database
-# https://docs.djangoproject.com/en/3.0/ref/settings/#databases
-
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
@@ -85,9 +73,6 @@ DATABASES = {
     }
 }
 
-
-# Password validation
-# https://docs.djangoproject.com/en/3.0/ref/settings/#auth-password-validators
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -104,10 +89,6 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-
-# Internationalization
-# https://docs.djangoproject.com/en/3.0/topics/i18n/
-
 LANGUAGE_CODE = 'en-us'
 
 TIME_ZONE = 'UTC'
@@ -119,73 +100,95 @@ USE_L10N = True
 USE_TZ = True
 
 
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/3.0/howto/static-files/
 
 STATIC_URL = '/static/'
 
 
+AUTH_USER_MODEL = 'coreApp.User'
 
-##############################################
-# CUSTOM SETTINGS
-
-
-CORS_ORIGIN_WHITELIST = [
-    "http://localhost:4200",
-]
-
-
-# Applicaion User MODEL
-AUTH_USER_MODEL = 'usersApp.CustomUser'
-
-# Rest framework authentication and permission
 REST_FRAMEWORK = {
-    'DEFAULT_VERSIONING_CLASS':
-        # helps model serializers to avoid namespace errors
-        'rest_framework.versioning.NamespaceVersioning',
-    'DEFAULT_PERMISSION_CLASSES': [
-        'rest_framework.permissions.AllowAny',
-    ],
     'DEFAULT_AUTHENTICATION_CLASSES': [
-        'dj_rest_auth.jwt_auth.JWTCookieAuthentication',
+        'rest_framework.authentication.BasicAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
     ]
 }
 
-ACCOUNT_EMAIL_REQUIRED=True
-ACCOUNT_AUTHENTICATION_METHOD = 'username_email'
-
-# TODO: Make Email Authentication mendatory
-# ACCOUNT_EMAIL_VERIFICATION = 'mandatory' 'optional' | 'none'
-# ACCOUNT_EMAIL_CONFIRMATION_HMAC =True
-
-REST_USE_JWT = True
-JWT_AUTH_COOKIE = 'bdops-auth'
+ACCOUNT_EMAIL_REQUIRED = True
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media_content')
+MEDIA_URL = '/media_content/'
 
 
-from datetime import timedelta
 
-SIMPLE_JWT = {
-    'ACCESS_TOKEN_LIFETIME': timedelta(hours=1),
-    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
-    'ROTATE_REFRESH_TOKENS': False,
-    'BLACKLIST_AFTER_ROTATION': True,
 
-    'ALGORITHM': 'HS256',
-    'SIGNING_KEY': SECRET_KEY,
-    'VERIFYING_KEY': None,
-    'AUDIENCE': None,
-    'ISSUER': None,
 
-    'AUTH_HEADER_TYPES': ('Bearer',),
-    'USER_ID_FIELD': 'id',
-    'USER_ID_CLAIM': 'user_id',
 
-    'AUTH_TOKEN_CLASSES': ('rest_framework_simplejwt.tokens.AccessToken',),
-    'TOKEN_TYPE_CLAIM': 'token_type',
 
-    'JTI_CLAIM': 'jti',
 
-    'SLIDING_TOKEN_REFRESH_EXP_CLAIM': 'refresh_exp',
-    'SLIDING_TOKEN_LIFETIME': timedelta(minutes=5),
-    'SLIDING_TOKEN_REFRESH_LIFETIME': timedelta(days=1),
-}
+
+
+
+
+
+
+
+# ##############################################
+# # CUSTOM SETTINGS
+
+# AUTH_USER_MODEL = 'coreApp.User'
+# CORS_ORIGIN_WHITELIST = [
+#     "http://localhost:4200",
+# ]
+# REST_FRAMEWORK = {
+#     # 'DEFAULT_VERSIONING_CLASS':
+#     #     'rest_framework.versioning.NamespaceVersioning',
+#     'DEFAULT_PERMISSION_CLASSES': [
+#         'rest_framework.permissions.AllowAny',
+#     ],
+#     'DEFAULT_AUTHENTICATION_CLASSES': [
+#         'dj_rest_auth.jwt_auth.JWTCookieAuthentication',
+#         'rest_framework.authentication.BasicAuthentication',
+#         'rest_framework.authentication.SessionAuthentication',
+#     ]
+# }
+
+# ACCOUNT_EMAIL_REQUIRED=True
+# ACCOUNT_AUTHENTICATION_METHOD = 'username_email'
+
+# # TODO: Make Email Authentication mendatory
+# # ACCOUNT_EMAIL_VERIFICATION = 'mandatory' 'optional' | 'none'
+# # ACCOUNT_EMAIL_CONFIRMATION_HMAC =True
+
+# REST_USE_JWT = True
+# JWT_AUTH_COOKIE = 'bdops-auth'
+
+
+# from datetime import timedelta
+
+# SIMPLE_JWT = {
+#     'ACCESS_TOKEN_LIFETIME': timedelta(hours=1),
+#     'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
+#     'ROTATE_REFRESH_TOKENS': False,
+#     'BLACKLIST_AFTER_ROTATION': True,
+
+#     'ALGORITHM': 'HS256',
+#     'SIGNING_KEY': SECRET_KEY,
+#     'VERIFYING_KEY': None,
+#     'AUDIENCE': None,
+#     'ISSUER': None,
+
+#     'AUTH_HEADER_TYPES': ('Bearer',),
+#     'USER_ID_FIELD': 'id',
+#     'USER_ID_CLAIM': 'user_id',
+
+#     'AUTH_TOKEN_CLASSES': ('rest_framework_simplejwt.tokens.AccessToken',),
+#     'TOKEN_TYPE_CLAIM': 'token_type',
+
+#     'JTI_CLAIM': 'jti',
+
+#     'SLIDING_TOKEN_REFRESH_EXP_CLAIM': 'refresh_exp',
+#     'SLIDING_TOKEN_LIFETIME': timedelta(minutes=5),
+#     'SLIDING_TOKEN_REFRESH_LIFETIME': timedelta(days=1),
+# }
+
+# MEDIA_ROOT = os.path.join(BASE_DIR, 'media_content')
+# MEDIA_URL = '/media_content/'

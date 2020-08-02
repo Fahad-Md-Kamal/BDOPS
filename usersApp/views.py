@@ -3,23 +3,32 @@ from django.contrib.auth import get_user_model
 from rest_framework import viewsets, response
 from rest_framework import generics, mixins
 
-from . import models
+from coreApp import models
 from . import serializers
 
 User = get_user_model()
+
+
+
+class UserListAPIView(generics.ListAPIView):
+    queryset = User.objects.all()
+    serializer_class = serializers.UserListSerializer
+
+class UserDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = User.objects.all()
+
+    def get_serializer_class(self):
+        if self.request.user.is_staff:
+            return serializers.UserAdminDetailSerializers
+        return serializers.UserDetailSerializer
 
 
 class UserRegisterApiView(generics.CreateAPIView):
     queryset = User.objects.all()
     serializer_class = serializers.UserCreateSerializer
 
-class UserListApiView(generics.ListAPIView):
-    queryset = User.objects.all()
-    serializer_class = serializers.UserListSerializer
 
-class UserDetailApiView(generics.RetrieveUpdateAPIView):
-    queryset = User.objects.all()
-    serializer_class = serializers.UserDetailSerializer
+
 
 
 

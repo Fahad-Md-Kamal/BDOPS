@@ -131,3 +131,5 @@ dmypy.json
 .vscode
 00*
 **.http
+
+media_content
