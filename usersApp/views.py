@@ -9,7 +9,11 @@ from . import serializers
 User = get_user_model()
 
 
-class UserCreateAndListApiView(generics.ListCreateAPIView):
+class UserRegisterApiView(generics.CreateAPIView):
+    queryset = User.objects.all()
+    serializer_class = serializers.UserCreateSerializer
+
+class UserListApiView(generics.ListAPIView):
     queryset = User.objects.all()
     serializer_class = serializers.UserListSerializer
 

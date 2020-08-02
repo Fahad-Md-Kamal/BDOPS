@@ -37,7 +37,7 @@ class UserAdminDetailSerializers(serializers.HyperlinkedModelSerializer):
 
 
 
-class UserCreationSerializer(UserAdminDetailSerializers):
+class UserCreateSerializer(UserAdminDetailSerializers):
     """
     Responsible for creating new users
     """
