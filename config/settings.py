@@ -15,7 +15,7 @@ INSTALLED_APPS = [
     # My Apps
     'usersApp.apps.UsersappConfig',
     'coreApp.apps.CoreappConfig',
-    # 'forumApp.apps.ForumappConfig',
+    'forumApp.apps.ForumappConfig',
 
     'django.contrib.admin',
     'django.contrib.auth',
@@ -139,8 +139,6 @@ MEDIA_URL = '/media_content/'
 #     "http://localhost:4200",
 # ]
 # REST_FRAMEWORK = {
-#     # 'DEFAULT_VERSIONING_CLASS':
-#     #     'rest_framework.versioning.NamespaceVersioning',
 #     'DEFAULT_PERMISSION_CLASSES': [
 #         'rest_framework.permissions.AllowAny',
 #     ],

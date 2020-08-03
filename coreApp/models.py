@@ -1,4 +1,4 @@
-import os, datetime
+import os, datetime, uuid
 from django.db import models
 from django.contrib.auth.models import (AbstractBaseUser, PermissionsMixin)
 from django.contrib.auth import get_user_model
@@ -12,12 +12,14 @@ class FileManager:
     @staticmethod
     def photo_path(instance, filename):
         basefilename, file_extension = os.path.splitext(filename)
-        date = datetime.datetime.now()
+        date = datetime.datetime.today()
+        uid = uuid.uuid4()
         if isinstance(instance, User):
-            return f'profile_pic/{instance.email}/{instance.id}-{date}{file_extension}'
+            return f'profile_pic/{instance.email}/{uid}-{date}{file_extension}'
 
         elif isinstance(instance, BlogPost):
-            return f'blog_pic/{instance.author.id}/{instance.author.email}/{date}/{model_id}-{date}{file_extension}'
+            print(file_extension)
+            return f'blog_pic/{instance.author.email}/{uid}-{date}{file_extension}'
 
 
 class User(AbstractBaseUser, PermissionsMixin):
@@ -72,16 +74,21 @@ class BlogPost(models.Model):
                 related_name='blog_author')
 
     content = models.TextField(max_length=600, blank=True, null=True)
-    content_image = models.FileField(upload_to= FileManager.photo_path, null=True)
+    content_image = models.FileField(upload_to= FileManager.photo_path, null=True, blank=True)
     is_approved = models.BooleanField(default=False)
     
     updated_on = models.DateTimeField(auto_now_add=True)
     timestamp = models.DateTimeField(auto_now_add=True)
 
     def save(self, *args, **kwargs):
-        super(ProfilePics, self).save(*args, **kwargs)
-        img = Image.open(self.image.path)
+        super(BlogPost, self).save(*args, **kwargs)
+        img = Image.open(self.content_image.path)
         if img.height > 600 or img.width > 450:
-            output_size = (450, )
+            output_size = (600, 450)
             img.thumbnail(output_size)
-            img.save(self.image.path)
+            img.save(self.content_image.path)
+    
+    class Meta:
+        unique_together = ( 'author', 
+                            'content', 
+                            'content_image')
