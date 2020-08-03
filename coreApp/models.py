@@ -61,10 +61,6 @@ class User(AbstractBaseUser, PermissionsMixin):
             img.save(self.profile_pic.path)
 
 
-# Getting the current user model
-
-
-
 class BlogPost(models.Model):
     '''
     Manage Blog Posts of the user
@@ -82,11 +78,12 @@ class BlogPost(models.Model):
 
     def save(self, *args, **kwargs):
         super(BlogPost, self).save(*args, **kwargs)
-        img = Image.open(self.content_image.path)
-        if img.height > 600 or img.width > 450:
-            output_size = (600, 450)
-            img.thumbnail(output_size)
-            img.save(self.content_image.path)
+        if self.content_image:
+            img = Image.open(self.content_image.path)
+            if img.height > 600 or img.width > 450:
+                output_size = (600, 450)
+                img.thumbnail(output_size)
+                img.save(self.content_image.path)
     
     class Meta:
         unique_together = ( 'author', 

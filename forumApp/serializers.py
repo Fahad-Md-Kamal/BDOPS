@@ -11,8 +11,8 @@ class BlogPostUserSerializer(serializers.HyperlinkedModelSerializer):
     Will be serializing blog post data
     '''
     author = UserListSerializer(read_only=True)
-    content = serializers.CharField(required=False)
-    content_image = serializers.ImageField(required=False, max_length=None, allow_empty_file=False, use_url=True)
+    content_image = serializers.CharField(required=False)
+    content_image = serializers.ImageField(required=False, allow_null=True)
 
     class Meta:
         model = BlogPost
@@ -23,8 +23,10 @@ class BlogPostUserSerializer(serializers.HyperlinkedModelSerializer):
                     'content_image', 
                     'author')
 
+        read_only_fields = ('id',)
+
     def validate(self, data):
-        if not data.get('content') and not data.get('content_image'):
+        if data.get('content') is None and data.get('content_image') is None:
             raise serializers.ValidationError({'message':'No-content or Content image were provided'})
         return data
 
