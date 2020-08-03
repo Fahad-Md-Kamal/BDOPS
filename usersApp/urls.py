@@ -2,6 +2,7 @@ from django.urls import path, include
 
 from . import views
 
+
 urlpatterns = [
     path('join/', views.UserRegisterApiView.as_view(), name='register-user'),
     path('list/', views.UserListAPIView.as_view(), name='user-list'),

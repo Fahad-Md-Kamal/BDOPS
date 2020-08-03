@@ -14,6 +14,7 @@ class UserAdminDetailSerializers(serializers.HyperlinkedModelSerializer):
         model = User
         fields = (  'url',
                     'id',
+                    'profile_pic',
                     'username',
                     'nid',
                     'email',
@@ -69,6 +70,7 @@ class UserDetailSerializer(UserAdminDetailSerializers):
         model = User
         fields = (  'url',
                     'id', 
+                    'profile_pic',
                     'username',
                     'nid',
                     'email', 
@@ -102,6 +104,7 @@ class UserListSerializer(UserAdminDetailSerializers):
     class Meta:
         model = User
         fields = (  'url',
-                    'id', 
+                    'id',
+                    'profile_pic',
                     'email',
                     'nid',)
