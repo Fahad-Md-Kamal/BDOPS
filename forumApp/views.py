@@ -6,14 +6,14 @@ from . import serializers
 
 class BlogListAPIView(generics.ListAPIView):
     '''
-    Responsible for reprenting blog list view
+    Responsible for representing blog list view
     '''
     serializer_class = serializers.BlogPostUserSerializer
     queryset = BlogPost.objects.all()
 
 class BlogCreateAPIView(generics.CreateAPIView):
     '''
-    Responsible for reprenting blog list view
+    Responsible for creating blog
     '''
     serializer_class = serializers.BlogPostUserSerializer
     queryset = BlogPost.objects.all()
@@ -25,7 +25,7 @@ class BlogCreateAPIView(generics.CreateAPIView):
 
 class BlogRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
     '''
-    Responsible for reprenting blog list view
+    Responsible for retrieve/ update / delete blogs
     '''
     queryset = BlogPost.objects.all()
 

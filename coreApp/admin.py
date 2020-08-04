@@ -37,7 +37,14 @@ admin.site.unregister(Group)
 
 @admin.register(models.BlogPost)
 class BlogPostAdmin(admin.ModelAdmin):
-    list_display = ( 'author', 'is_approved' )
+    list_display = ( 'title','author', 'is_approved' )
     list_filter = ( 'author', 'is_approved',)
+    search_fields = ('content','title')
+    ordering = ('timestamp',)
+
+@admin.register(models.Comment)
+class BlogPostAdmin(admin.ModelAdmin):
+    list_display = ( 'author',)
+    list_filter = ( 'author',)
     search_fields = ('content',)
     ordering = ('timestamp',)

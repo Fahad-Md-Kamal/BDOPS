@@ -28,13 +28,11 @@ class User(AbstractBaseUser, PermissionsMixin):
     """
     email = models.EmailField(max_length=255, unique=True)
     nid = models.CharField(max_length=30, unique=True)
-    
     username = models.CharField(max_length=20, blank=True, null=True)
     date_of_birth = models.DateTimeField(blank=True, null=True)
     first_name = models.CharField(max_length=50, blank=True, null=True)
     last_name = models.CharField(max_length=50, blank=True, null=True)
     profile_pic = models.FileField(upload_to=FileManager.photo_path, default='default-profile.png')
-
     is_active = models.BooleanField(default=False)
     is_superuser = models.BooleanField(default=False)
     is_staff = models.BooleanField(default=False)
@@ -69,6 +67,7 @@ class BlogPost(models.Model):
                 on_delete=models.DO_NOTHING, 
                 related_name='blog_author')
 
+    title = models.CharField(max_length=100)
     content = models.TextField(max_length=600, blank=True, null=True)
     content_image = models.FileField(upload_to= FileManager.photo_path, null=True, blank=True)
     is_approved = models.BooleanField(default=False)
@@ -89,3 +88,39 @@ class BlogPost(models.Model):
         unique_together = ( 'author', 
                             'content', 
                             'content_image')
+    
+    def __str__(self):
+        return self.title[:20]
+
+
+# class CommentManager(models.Manager):
+#     def count_child(self):
+#         qs = super(CommentManager, self).filter(parent=self)
+#         return qs
+
+
+class Comment(models.Model):
+    '''
+    Manage Comments for the Blog posts
+    '''
+    author = models.ForeignKey( get_user_model(), 
+                                on_delete=models.DO_NOTHING, 
+                                related_name='blog_commentor')
+    blog = models.ForeignKey(   BlogPost, 
+                                on_delete=models.CASCADE, 
+                                related_name='blog_comment')
+    parent = models.ForeignKey( 'Comment', 
+                                on_delete=models.CASCADE, 
+                                related_name='parent_comment', 
+                                null=True, 
+                                blank=True)
+    content = models.TextField(max_length=300, blank=True, null=True)
+
+    updated = models.DateTimeField(auto_now=True)
+    timestamp = models.DateTimeField(auto_now_add=True)
+
+    def children(self):
+        return Comment.objects.filter(parent=self)
+
+    def __str__(self):
+        return self.content[:15]
