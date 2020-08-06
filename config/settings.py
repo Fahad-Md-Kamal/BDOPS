@@ -35,10 +35,10 @@ INSTALLED_APPS = [
 
 
 MIDDLEWARE = [
-    'corsheaders.middleware.CorsMiddleware',
 
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -107,26 +107,25 @@ STATIC_URL = '/static/'
 AUTH_USER_MODEL = 'coreApp.User'
 
 REST_FRAMEWORK = {
+    # 'DEFAULT_PERMISSION_CLASSES': [
+    #     'rest_framework.permissions.AllowAny',
+    # ],
     'DEFAULT_AUTHENTICATION_CLASSES': [
+        'dj_rest_auth.jwt_auth.JWTCookieAuthentication',
         'rest_framework.authentication.BasicAuthentication',
         'rest_framework.authentication.SessionAuthentication',
     ]
 }
+
+REST_USE_JWT = True
+JWT_AUTH_COOKIE = 'bdops-auth'
 
 ACCOUNT_EMAIL_REQUIRED = True
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media_content')
 MEDIA_URL = '/media_content/'
 
 
-
-
-
-
-
-
-
-
-
+CORS_ORIGIN_ALLOW_ALL = True
 
 
 
