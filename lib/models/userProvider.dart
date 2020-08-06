@@ -1,32 +1,27 @@
 import 'package:bdopsApp/models/authData.dart';
 import 'package:bdopsApp/services/authService.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 
 class UserProvider with ChangeNotifier {
   AuthData authUser;
   String errorMessage;
   bool loading = false;
-  bool isLoggedin = false;
 
   Future<bool> fetchUser(email, password) async {
     setLoading(true);
 
-    await AuthService()
-        .loginUser(
-          email: email,
-          password: password,
-        )
-        .then(
-          (value) => {
-            if (value.statusCode == 200)
+    await AuthService().loginUser(email: email, password: password).then(
+          (data) => {
+            if (data.statusCode == 200)
               {
                 setLoading(false),
-                setAuthUser(authDataFromJson(value.body)),
+                print(loading),
+                setAuthUser(authDataFromJson(data.body)),
               }
             else
               {
-                setMessage('Faild to Log in user'),
-                print(value.statusCode),
+                setMessage(authErrorFromJson(data.body).nonFieldErrors[0]),
+                setLoading(false),
               }
           },
         );
@@ -62,6 +57,6 @@ class UserProvider with ChangeNotifier {
   }
 
   bool isUser() {
-    return isLoggedin = authUser != null ? true : false;
+    return authUser != null ? true : false;
   }
 }

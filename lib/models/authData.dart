@@ -29,3 +29,24 @@ class AuthData {
         "user": user == null ? null : user.toJson(),
       };
 }
+
+AuthError authErrorFromJson(String str) => AuthError.fromJson(json.decode(str));
+
+String authErrorToJson(AuthError data) => json.encode(data.toJson());
+
+class AuthError {
+  AuthError({
+    this.nonFieldErrors,
+  });
+
+  List<String> nonFieldErrors;
+
+  factory AuthError.fromJson(Map<String, dynamic> json) => AuthError(
+        nonFieldErrors:
+            List<String>.from(json["non_field_errors"].map((x) => x)),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "non_field_errors": List<dynamic>.from(nonFieldErrors.map((x) => x)),
+      };
+}
