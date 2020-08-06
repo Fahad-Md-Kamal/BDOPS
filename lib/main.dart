@@ -1,18 +1,26 @@
-import 'dart:collection';
-
+import 'package:bdopsApp/models/userProvider.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:bdopsApp/views/login.dart';
 import 'package:bdopsApp/views/registration.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 void main() {
-  runApp(Bdops());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider<UserProvider>(create: (_) => UserProvider())
+      ],
+      child: Bdops(),
+    ),
+  );
 }
 
 class Bdops extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
         primaryColor: Colors.teal,
       ),

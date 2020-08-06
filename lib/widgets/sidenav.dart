@@ -1,8 +1,10 @@
+import 'package:bdopsApp/models/userProvider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:bdopsApp/views/login.dart';
 import 'package:bdopsApp/views/registration.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 String img =
     'https://scontent.fdac92-1.fna.fbcdn.net/v/t1.0-1/p160x160/81274313_2713009075458374_1342617067471241216_n.jpg?_nc_cat=110&_nc_sid=dbb9e7&_nc_ohc=sKljpgJAnN8AX9_f6gU&_nc_ht=scontent.fdac92-1.fna&_nc_tp=6&oh=edbcad16bb6a338788eb95ed1938a439&oe=5F4D2D53';
@@ -10,57 +12,65 @@ String img =
 class AppSideNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Drawer(
-        child: ListView(
-      children: [
-        UserAccountsDrawerHeader(
-          decoration: BoxDecoration(color: Colors.teal),
-          accountName: Text('Fahad'),
-          accountEmail: Text('fahad@gmail.com'),
-          currentAccountPicture: CircleAvatar(
-            backgroundImage: NetworkImage(img),
+    return Consumer<UserProvider>(
+      builder: (context, authData, _) => Drawer(
+          child: ListView(
+        children: [
+          UserAccountsDrawerHeader(
+            decoration: BoxDecoration(color: Colors.teal),
+            accountName: Text(authData.authUser == null
+                ? 'Guest'
+                : authData.authUser.user.username == null
+                    ? authData.authUser.user.email
+                    : authData.authUser.user.username),
+            accountEmail: Text(authData.authUser == null
+                ? 'Please Login'
+                : authData.authUser.user.email),
+            currentAccountPicture: CircleAvatar(
+              backgroundImage: NetworkImage(img),
+            ),
           ),
-        ),
-        Container(
-          padding: EdgeInsets.symmetric(horizontal: 10.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              RaisedButton(
-                color: Colors.yellow.shade700,
-                onPressed: () {
-                  Navigator.pushReplacementNamed(
-                      context, RegisterView.viewName);
-                },
-                child: Text(
-                  'Sign UP',
-                  style: xSideNavbuttonText,
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 10.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                RaisedButton(
+                  color: Colors.yellow.shade700,
+                  onPressed: () {
+                    Navigator.pushReplacementNamed(
+                        context, RegisterView.viewName);
+                  },
+                  child: Text(
+                    'Sign UP',
+                    style: xSideNavbuttonText,
+                  ),
                 ),
-              ),
-              RaisedButton(
-                color: Colors.teal,
-                child: Text(
-                  'Log In',
-                  style: xSideNavbuttonText,
-                ),
-                onPressed: () {
-                  Navigator.of(context)
-                      .pushReplacementNamed(LoginView.viewName);
-                },
-              )
-            ],
+                RaisedButton(
+                  color: Colors.teal,
+                  child: Text(
+                    'Log In',
+                    style: xSideNavbuttonText,
+                  ),
+                  onPressed: () {
+                    Navigator.of(context)
+                        .pushReplacementNamed(LoginView.viewName);
+                  },
+                )
+              ],
+            ),
           ),
-        ),
-        SideNavOption(
-          navName: 'Cluster',
-          iconData: Icons.map,
-          iconColor: Colors.teal,
-          onPress: () {
-            Navigator.of(context).pushReplacementNamed(ClusterView.viewName);
-          },
-        ),
-      ],
-    ));
+          SideNavOption(
+            navName: 'Cluster',
+            iconData: Icons.map,
+            iconColor: Colors.teal,
+            onPress: () {
+              Navigator.of(context).pushReplacementNamed(ClusterView.viewName);
+            },
+          ),
+        ],
+      )),
+    );
   }
 }
 

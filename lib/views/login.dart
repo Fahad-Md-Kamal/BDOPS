@@ -1,7 +1,13 @@
+import 'package:bdopsApp/models/userProvider.dart';
+import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:bdopsApp/widgets/form_inputfield.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:bdopsApp/widgets/sidenav.dart';
 import 'package:flutter/material.dart';
+import 'package:progress_dialog/progress_dialog.dart';
+import 'package:provider/provider.dart';
+
+ProgressDialog pr;
 
 class LoginView extends StatefulWidget {
   static String viewName = 'LoginView';
@@ -18,12 +24,18 @@ class _LoginViewState extends State<LoginView> {
 
   @override
   Widget build(BuildContext context) {
+    pr = ProgressDialog(
+      context,
+      showLogs: Provider.of<UserProvider>(context).loading,
+    );
+    pr.style(message: 'Fetching User data');
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.teal,
         centerTitle: true,
         title: Text(
-          'Log In',
+          'LOG IN',
           style: TextStyle(
             fontSize: 25.0,
             fontWeight: FontWeight.bold,
@@ -77,18 +89,25 @@ class _LoginViewState extends State<LoginView> {
                   height: 10.0,
                 ),
                 ReUseableRoundedButton(
-                  buttonText: 'LOG IN',
+                  buttonText: 'Login',
                   onPressed: () {
                     if (!_formKey.currentState.validate()) {
                       return;
                     }
-
                     _formKey.currentState.save();
-                    print(_email);
-                    print('pass $_password');
-                    _formKey.currentState.reset();
+                    pr.show();
+                    Provider.of<UserProvider>(context, listen: false)
+                        .fetchUser(_email, _password)
+                        .then((value) => {
+                              if (value)
+                                {
+                                  _formKey.currentState.reset(),
+                                  Navigator.pushReplacementNamed(
+                                      context, ClusterView.viewName),
+                                }
+                            });
                   },
-                )
+                ),
               ],
             ),
           ),
