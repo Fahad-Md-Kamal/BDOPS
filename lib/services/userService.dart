@@ -8,10 +8,17 @@ class AuthService {
     @required String email,
     @required String password,
   }) async {
-    print('Requesting');
     return await http.post('$url/user/login/', body: {
       'email': '$email',
       'password': '$password',
     });
+  }
+
+  Future<http.Response> getAUser(userId) async {
+    return await http.get('$url/user/$userId/');
+  }
+
+  Future<http.Response> getAllUsers() async {
+    return await http.get('$url/user/list/');
   }
 }

@@ -1,4 +1,4 @@
-import 'package:bdopsApp/models/userProvider.dart';
+import 'package:bdopsApp/providers/userProvider.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:bdopsApp/views/login.dart';
 import 'package:bdopsApp/views/registration.dart';

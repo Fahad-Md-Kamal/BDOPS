@@ -1,4 +1,4 @@
-import 'package:bdopsApp/models/userProvider.dart';
+import 'package:bdopsApp/providers/userProvider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:bdopsApp/views/login.dart';
@@ -20,12 +20,12 @@ class AppSideNav extends StatelessWidget {
             decoration: BoxDecoration(color: Colors.teal),
             accountName: Text(authData.authUser == null
                 ? 'Guest'
-                : authData.authUser.user.username == null
-                    ? authData.authUser.user.email
-                    : authData.authUser.user.username),
+                : authData.authUser.username == null
+                    ? authData.authUser.email
+                    : authData.authUser.username),
             accountEmail: Text(authData.authUser == null
                 ? 'Please Login'
-                : authData.authUser.user.email),
+                : authData.authUser.email),
             currentAccountPicture: CircleAvatar(
               backgroundImage: NetworkImage(img),
             ),

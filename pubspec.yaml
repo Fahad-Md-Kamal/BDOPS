@@ -17,6 +17,7 @@ dependencies:
   shared_preferences: ^0.5.8
   progress_dialog: ^1.2.4
   fluttertoast: ^7.0.2
+  jwt_decode_token: ^1.0.0
 
 dev_dependencies:
   flutter_test:

@@ -1,8 +1,8 @@
-// To parse this JSON data, do
-//
-//     final User = UserFromJson(jsonString);
-
 import 'dart:convert';
+
+User userFromJson(String str) => User.fromJson(json.decode(str));
+
+String userToJson(User data) => json.encode(data.toJson());
 
 class User {
   User({
@@ -23,7 +23,7 @@ class User {
   String url;
   int id;
   String profilePic;
-  dynamic username;
+  String username;
   String nid;
   String email;
   dynamic firstName;
@@ -33,17 +33,13 @@ class User {
   bool isAuthority;
   bool isGeneralUser;
 
-  factory User.fromRawJson(String str) => User.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
   factory User.fromJson(Map<String, dynamic> json) => User(
         url: json["url"] == null ? null : json["url"],
         id: json["id"] == null ? null : json["id"],
         profilePic: json["profile_pic"] == null ? null : json["profile_pic"],
-        username: json["username"],
-        nid: json["nid"],
-        email: json["email"],
+        username: json["username"] == null ? null : json["username"],
+        nid: json["nid"] == null ? null : json["nid"],
+        email: json["email"] == null ? null : json["email"],
         firstName: json["first_name"],
         lastName: json["last_name"],
         isActive: json["is_active"] == null ? null : json["is_active"],
@@ -57,7 +53,7 @@ class User {
         "url": url == null ? null : url,
         "id": id == null ? null : id,
         "profile_pic": profilePic == null ? null : profilePic,
-        "username": username,
+        "username": username == null ? null : username,
         "nid": nid == null ? null : nid,
         "email": email == null ? null : email,
         "first_name": firstName,
