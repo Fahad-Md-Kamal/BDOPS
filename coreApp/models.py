@@ -37,6 +37,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     is_superuser = models.BooleanField(default=False)
     is_staff = models.BooleanField(default=False)
     is_authority = models.BooleanField(default=False)
+    is_specialist = models.BooleanField(default=False)
     is_general_user = models.BooleanField(default=False)
 
     timestamps = models.DateTimeField(auto_now_add=True)
