@@ -14,19 +14,19 @@ class UserProvider with ChangeNotifier {
   bool _loading = false;
 
   Future<bool> fetchUser(String email, String password) async {
-    setLoading(true);
+    _setLoading(true);
 
     var data = await AuthService().loginUser(email: email, password: password);
     if (data.statusCode == 200) {
-      setTokens(authTokensFromJson(data.body));
+      _setTokens(authTokensFromJson(data.body));
       // Getting Authenticated user's data by decoding the JWT token
       User user = await fetchSingeUser(decodeJwt(_tokens.access)['user_id']);
       // Populating authenticated user's data with provided data;
-      setAuthUser(user);
-      setLoading(false);
+      _setAuthUser(user);
+      _setLoading(false);
     } else {
       decodeErrorMessage(data);
-      setLoading(false);
+      _setLoading(false);
     }
     return isUser();
   }
@@ -56,30 +56,37 @@ class UserProvider with ChangeNotifier {
     }
   }
 
+  void logoutUser() {
+    _setAuthUser(null);
+    _setTokens(null);
+    _setLoading(false);
+    _setMessage('You are being logged out.');
+  }
+
   // decoding API messages
   void decodeErrorMessage(Response data) {
     Map<String, dynamic> list = jsonDecode(data.body);
     list.forEach((key, value) {
-      value is String ? setMessage(value) : setMessage(value[0]);
+      value is String ? _setMessage(value) : _setMessage(value[0]);
     });
   }
 
-  void setTokens(value) {
+  void _setTokens(value) {
     _tokens = value;
     notifyListeners();
   }
 
-  void setLoading(value) {
+  void _setLoading(value) {
     _loading = value;
     notifyListeners();
   }
 
-  void setAuthUser(value) {
+  void _setAuthUser(value) {
     _authUser = value;
     notifyListeners();
   }
 
-  void setMessage(value) {
+  void _setMessage(value) {
     _errorMessage = value;
     notifyListeners();
   }
