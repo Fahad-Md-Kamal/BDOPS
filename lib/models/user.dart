@@ -12,6 +12,7 @@ class User {
     this.username,
     this.nid,
     this.email,
+    this.password,
     this.firstName,
     this.lastName,
     this.isActive,
@@ -26,6 +27,7 @@ class User {
   String username;
   String nid;
   String email;
+  String password;
   dynamic firstName;
   dynamic lastName;
   bool isActive;
@@ -40,6 +42,7 @@ class User {
         username: json["username"] == null ? null : json["username"],
         nid: json["nid"] == null ? null : json["nid"],
         email: json["email"] == null ? null : json["email"],
+        password: json["password"] == null ? null : json["password"],
         firstName: json["first_name"],
         lastName: json["last_name"],
         isActive: json["is_active"] == null ? null : json["is_active"],

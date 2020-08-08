@@ -18,14 +18,14 @@ class AppSideNav extends StatelessWidget {
         children: [
           UserAccountsDrawerHeader(
             decoration: BoxDecoration(color: Colors.teal),
-            accountName: Text(authData.authUser == null
+            accountName: Text(authData.getAuthUser() == null
                 ? 'Guest'
-                : authData.authUser.username == null
-                    ? authData.authUser.email
-                    : authData.authUser.username),
-            accountEmail: Text(authData.authUser == null
+                : authData.getAuthUser().username == null
+                    ? authData.getAuthUser().email
+                    : authData.getAuthUser().username),
+            accountEmail: Text(authData.getAuthUser() == null
                 ? 'Please Login'
-                : authData.authUser.email),
+                : authData.getAuthUser().email),
             currentAccountPicture: CircleAvatar(
               backgroundImage: NetworkImage(img),
             ),

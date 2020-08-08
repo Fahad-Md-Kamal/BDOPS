@@ -4,33 +4,34 @@ import 'package:bdopsApp/models/authData.dart';
 import 'package:bdopsApp/models/user.dart';
 import 'package:bdopsApp/services/userService.dart';
 import 'package:flutter/foundation.dart';
+import 'package:http/http.dart';
 import 'package:jwt_decode_token/jwt_decode_token.dart';
 
 class UserProvider with ChangeNotifier {
-  User authUser;
-  AuthTokens tokens;
-  String errorMessage;
-  bool loading = false;
+  User _authUser;
+  AuthTokens _tokens;
+  String _errorMessage;
+  bool _loading = false;
 
-  Future<bool> fetchUser(email, password) async {
+  Future<bool> fetchUser(String email, String password) async {
     setLoading(true);
 
     var data = await AuthService().loginUser(email: email, password: password);
     if (data.statusCode == 200) {
       setTokens(authTokensFromJson(data.body));
       // Getting Authenticated user's data by decoding the JWT token
-      User user = await fetchSingeUser(decodeJwt(tokens.access)['user_id']);
+      User user = await fetchSingeUser(decodeJwt(_tokens.access)['user_id']);
       // Populating authenticated user's data with provided data;
       setAuthUser(user);
       setLoading(false);
     } else {
-      setMessage(authErrorFromJson(data.body).nonFieldErrors[0]);
+      decodeErrorMessage(data);
       setLoading(false);
     }
     return isUser();
   }
 
-  Future<User> fetchSingeUser(userId) async {
+  Future<User> fetchSingeUser(int userId) async {
     var resp = await AuthService().getAUser(userId);
     if (resp.statusCode == 200) {
       return userFromJson(resp.body);
@@ -45,43 +46,61 @@ class UserProvider with ChangeNotifier {
     return userFromJson(resp.body);
   }
 
+  Future<Response> registerUser(User user) async {
+    var resp = await AuthService().registerUser(user);
+    if (resp.statusCode == 201) {
+      return resp;
+    } else {
+      decodeErrorMessage(resp);
+      return resp;
+    }
+  }
+
+  // decoding API messages
+  void decodeErrorMessage(Response data) {
+    Map<String, dynamic> list = jsonDecode(data.body);
+    list.forEach((key, value) {
+      value is String ? setMessage(value) : setMessage(value[0]);
+    });
+  }
+
   void setTokens(value) {
-    tokens = value;
+    _tokens = value;
     notifyListeners();
   }
 
   void setLoading(value) {
-    loading = value;
+    _loading = value;
     notifyListeners();
   }
 
   void setAuthUser(value) {
-    authUser = value;
+    _authUser = value;
     notifyListeners();
   }
 
   void setMessage(value) {
-    errorMessage = value;
+    _errorMessage = value;
     notifyListeners();
   }
 
   AuthTokens getTokens(value) {
-    return tokens;
+    return _tokens;
   }
 
   bool getLoading() {
-    return loading;
+    return _loading;
   }
 
-  User getAuthUser(value) {
-    return authUser;
+  User getAuthUser() {
+    return _authUser;
   }
 
-  String getMessage(value) {
-    return errorMessage;
+  String getMessage() {
+    return _errorMessage;
   }
 
   bool isUser() {
-    return authUser != null ? true : false;
+    return _authUser != null ? true : false;
   }
 }

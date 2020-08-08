@@ -4,6 +4,7 @@ import 'package:bdopsApp/widgets/form_inputfield.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:bdopsApp/widgets/sidenav.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:progress_dialog/progress_dialog.dart';
 import 'package:provider/provider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -45,8 +46,10 @@ class _LoginViewState extends State<LoginView> {
       drawer: AppSideNav(),
       body: Consumer<UserProvider>(
         builder: (context, providerData, _) => Container(
-          alignment: Alignment.center,
-          margin: EdgeInsets.all(24.0),
+          padding: EdgeInsets.symmetric(
+            horizontal: 24.0,
+            vertical: 50.0,
+          ),
           child: SingleChildScrollView(
             child: Form(
               key: _formKey,
@@ -54,9 +57,10 @@ class _LoginViewState extends State<LoginView> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Image(
-                    image: AssetImage('images/mosquito-stop.png'),
-                    height: 100.0,
+                  Icon(
+                    FontAwesomeIcons.userSecret,
+                    size: 100.0,
+                    color: Colors.teal.shade600,
                   ),
                   ReUseableFormInputField(
                     labelText: 'Email',
@@ -77,6 +81,7 @@ class _LoginViewState extends State<LoginView> {
                   ReUseableFormInputField(
                     labelText: 'Password',
                     validators: (value) {
+                      _password = value;
                       if (value.isEmpty) {
                         return 'Password is Required';
                       }
@@ -87,7 +92,7 @@ class _LoginViewState extends State<LoginView> {
                     obsecureText: true,
                   ),
                   SizedBox(
-                    height: 10.0,
+                    height: 20.0,
                   ),
                   ReUseableRoundedButton(
                     buttonText: 'Login',
@@ -97,9 +102,7 @@ class _LoginViewState extends State<LoginView> {
                       }
                       _formKey.currentState.save();
                       await pr.show();
-                      Provider.of<UserProvider>(context, listen: false)
-                          .fetchUser(_email, _password)
-                          .then(
+                      await providerData.fetchUser(_email, _password).then(
                             (value) => {
                               value
                                   ? {
@@ -119,7 +122,7 @@ class _LoginViewState extends State<LoginView> {
                                   : {
                                       pr.hide(),
                                       Fluttertoast.showToast(
-                                          msg: providerData.errorMessage,
+                                          msg: providerData.getMessage(),
                                           toastLength: Toast.LENGTH_SHORT,
                                           gravity: ToastGravity.BOTTOM,
                                           timeInSecForIosWeb: 2,

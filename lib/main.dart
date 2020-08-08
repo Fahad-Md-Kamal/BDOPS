@@ -24,7 +24,7 @@ class Bdops extends StatelessWidget {
       theme: ThemeData(
         primaryColor: Colors.teal,
       ),
-      initialRoute: ClusterView.viewName,
+      initialRoute: RegisterView.viewName,
       routes: {
         ClusterView.viewName: (context) => ClusterView(),
         RegisterView.viewName: (context) => RegisterView(),
