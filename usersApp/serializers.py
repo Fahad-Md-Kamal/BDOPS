@@ -58,6 +58,13 @@ class UserCreateSerializer(UserAdminDetailSerializers):
         user.set_password(validated_data['password'])
         user.save()
         return user
+    
+    def validate(self, data):
+        if len(data.get('nid')) < 13:
+            raise serializers.ValidationError({'nid':'NID number should be 13 characters long'})
+        if len(data.get('password')) < 6:
+            raise serializers.ValidationError({'password':'Password should be atleast 6 characters long'})
+        return data
 
 
 
