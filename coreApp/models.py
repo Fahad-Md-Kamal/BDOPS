@@ -32,7 +32,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     date_of_birth = models.DateTimeField(blank=True, null=True)
     first_name = models.CharField(max_length=50, blank=True, null=True)
     last_name = models.CharField(max_length=50, blank=True, null=True)
-    profile_pic = models.FileField(upload_to=FileManager.photo_path, default='default-profile.png')
+    image = models.FileField(upload_to=FileManager.photo_path, null=True, blank=True)
     is_active = models.BooleanField(default=False)
     is_superuser = models.BooleanField(default=False)
     is_staff = models.BooleanField(default=False)
@@ -53,11 +53,12 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     def save(self, *args, **kwargs):
         super(User, self).save(*args, **kwargs)
-        img = Image.open(self.profile_pic.path)
-        if img.height > 200 or img.width > 200:
-            output_size = (200, 200)
-            img.thumbnail(output_size)
-            img.save(self.profile_pic.path)
+        if self.image:
+            img = Image.open(self.image.path)
+            if img.height > 200 or img.width > 200:
+                output_size = (200, 200)
+                img.thumbnail(output_size)
+                img.save(self.image.path)
 
 
 class BlogPost(models.Model):

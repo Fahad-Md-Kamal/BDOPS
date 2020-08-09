@@ -14,7 +14,7 @@ class UserAdminDetailSerializers(serializers.HyperlinkedModelSerializer):
         model = User
         fields = (  'url',
                     'id',
-                    'profile_pic',
+                    'image',
                     'username',
                     'nid',
                     'email',
@@ -30,6 +30,7 @@ class UserAdminDetailSerializers(serializers.HyperlinkedModelSerializer):
         instance.username = validated_data.get('username', instance.username)
         instance.first_name = validated_data.get('first_name', instance.first_name)
         instance.last_name = validated_data.get('last_name', instance.last_name)
+        instance.image = validated_data.get('image', instance.image)
         instance.is_active = validated_data.get('is_active', instance.is_active)
         instance.is_staff = validated_data.get('is_staff', instance.is_staff)
         instance.is_authority = validated_data.get('is_authority', instance.is_authority)
@@ -77,7 +78,7 @@ class UserDetailSerializer(UserAdminDetailSerializers):
         model = User
         fields = (  'url',
                     'id', 
-                    'profile_pic',
+                    'image',
                     'username',
                     'nid',
                     'email', 
@@ -100,6 +101,7 @@ class UserDetailSerializer(UserAdminDetailSerializers):
         instance.username = validated_data.get('username', instance.username)
         instance.first_name = validated_data.get('first_name', instance.first_name)
         instance.last_name = validated_data.get('last_name', instance.last_name)
+        instance.image = validated_data.get('image', instance.image)
         instance.save()
         return instance
     
@@ -112,6 +114,6 @@ class UserListSerializer(UserAdminDetailSerializers):
         model = User
         fields = (  'url',
                     'id',
-                    'profile_pic',
+                    'image',
                     'email',
                     'nid',)
