@@ -1,17 +1,11 @@
-import 'dart:ffi';
-
 import 'package:bdopsApp/models/user.dart';
 import 'package:bdopsApp/providers/userProvider.dart';
-import 'package:bdopsApp/services/userService.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
-import 'package:bdopsApp/views/login.dart';
 import 'package:bdopsApp/widgets/form_inputfield.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:bdopsApp/widgets/sidenav.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:http/http.dart';
 import 'package:progress_dialog/progress_dialog.dart';
 import 'package:provider/provider.dart';
 

@@ -102,7 +102,7 @@ class _LoginViewState extends State<LoginView> {
                       }
                       _formKey.currentState.save();
                       await pr.show();
-                      await providerData.fetchUser(_email, _password).then(
+                      await providerData.loginUser(_email, _password).then(
                             (value) => {
                               value
                                   ? {

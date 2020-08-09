@@ -1,5 +1,6 @@
 import 'package:bdopsApp/providers/userProvider.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
+import 'package:bdopsApp/views/loading_screen.dart';
 import 'package:bdopsApp/views/login.dart';
 import 'package:bdopsApp/views/profile.dart';
 import 'package:bdopsApp/views/registration.dart';
@@ -31,6 +32,7 @@ class Bdops extends StatelessWidget {
         RegisterView.viewName: (context) => RegisterView(),
         LoginView.viewName: (context) => LoginView(),
         Profile.viewName: (context) => Profile(),
+        LoadingScreen.viewName: (context) => LoadingScreen(),
       },
     );
   }

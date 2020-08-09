@@ -6,12 +6,14 @@ class ReUseableFormInputField extends StatelessWidget {
   final Function onChanged;
   final String labelText;
   final bool obsecureText;
+  final TextEditingController controller;
 
   ReUseableFormInputField({
     @required this.labelText,
-    @required this.validators,
+    this.validators,
     this.onSaved,
     this.onChanged,
+    this.controller,
     this.obsecureText = false,
   });
 
@@ -23,6 +25,7 @@ class ReUseableFormInputField extends StatelessWidget {
       validator: validators,
       onSaved: onSaved,
       onChanged: onChanged,
+      controller: controller,
     );
   }
 }

@@ -18,6 +18,8 @@ dependencies:
   progress_dialog: ^1.2.4
   fluttertoast: ^7.0.2
   jwt_decode_token: ^1.0.0
+  image_picker: ^0.6.7+4
+  flutter_spinkit: "^4.1.2"
 
 dev_dependencies:
   flutter_test:

@@ -8,7 +8,7 @@ class User {
   User({
     this.url,
     this.id,
-    this.profilePic,
+    this.image,
     this.username,
     this.nid,
     this.email,
@@ -23,7 +23,7 @@ class User {
 
   String url;
   int id;
-  String profilePic;
+  String image;
   String username;
   String nid;
   String email;
@@ -38,7 +38,7 @@ class User {
   factory User.fromJson(Map<String, dynamic> json) => User(
         url: json["url"] == null ? null : json["url"],
         id: json["id"] == null ? null : json["id"],
-        profilePic: json["profile_pic"] == null ? null : json["profile_pic"],
+        image: json["image"] == null ? null : json["image"],
         username: json["username"] == null ? null : json["username"],
         nid: json["nid"] == null ? null : json["nid"],
         email: json["email"] == null ? null : json["email"],
@@ -55,7 +55,7 @@ class User {
   Map<String, dynamic> toJson() => {
         "url": url == null ? null : url,
         "id": id == null ? null : id,
-        "profile_pic": profilePic == null ? null : profilePic,
+        "image": image == null ? null : image,
         "username": username == null ? null : username,
         "nid": nid == null ? null : nid,
         "email": email == null ? null : email,

@@ -1,10 +1,11 @@
+import 'dart:io';
 import 'package:bdopsApp/models/user.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 const String url = 'http://192.168.0.100:8000';
 
-class AuthService {
+class UserService {
   Future<http.Response> loginUser({
     @required String email,
     @required String password,
@@ -37,5 +38,18 @@ class AuthService {
         'password': '${user.password}',
       },
     );
+  }
+
+  Future<http.StreamedResponse> updateProfile(User user, File image) async {
+    final uri = Uri.parse('$url/user/${user.id}/');
+    var request = http.MultipartRequest('PUT', uri);
+    request.fields['username'] = user.username;
+    request.fields['first_name'] = user.firstName;
+    request.fields['last_name'] = user.lastName;
+    if (image != null) {
+      var pic = await http.MultipartFile.fromPath('image', image.path);
+      request.files.add(pic);
+    }
+    return await request.send();
   }
 }

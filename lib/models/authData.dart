@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'package:bdopsApp/models/user.dart';
 
 AuthTokens authTokensFromJson(String str) =>
     AuthTokens.fromJson(json.decode(str));

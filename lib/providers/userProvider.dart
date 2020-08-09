@@ -1,5 +1,5 @@
 import 'dart:convert';
-
+import 'dart:io';
 import 'package:bdopsApp/models/authData.dart';
 import 'package:bdopsApp/models/user.dart';
 import 'package:bdopsApp/services/userService.dart';
@@ -13,15 +13,13 @@ class UserProvider with ChangeNotifier {
   String _errorMessage;
   bool _loading = false;
 
-  Future<bool> fetchUser(String email, String password) async {
+  Future<bool> loginUser(String email, String password) async {
     _setLoading(true);
 
-    var data = await AuthService().loginUser(email: email, password: password);
+    var data = await UserService().loginUser(email: email, password: password);
     if (data.statusCode == 200) {
       _setTokens(authTokensFromJson(data.body));
-      // Getting Authenticated user's data by decoding the JWT token
       User user = await fetchSingeUser(decodeJwt(_tokens.access)['user_id']);
-      // Populating authenticated user's data with provided data;
       _setAuthUser(user);
       _setLoading(false);
     } else {
@@ -32,28 +30,43 @@ class UserProvider with ChangeNotifier {
   }
 
   Future<User> fetchSingeUser(int userId) async {
-    var resp = await AuthService().getAUser(userId);
+    var resp = await UserService().getAUser(userId);
     if (resp.statusCode == 200) {
       return userFromJson(resp.body);
     } else {
+      decodeErrorMessage(resp);
       return null;
     }
   }
 
   Future<User> fetchUsersList() async {
-    var resp = await AuthService().getAllUsers();
+    var resp = await UserService().getAllUsers();
     // TODO: Modify it to serialize all users
     return userFromJson(resp.body);
   }
 
   Future<Response> registerUser(User user) async {
-    var resp = await AuthService().registerUser(user);
+    var resp = await UserService().registerUser(user);
     if (resp.statusCode == 201) {
       return resp;
     } else {
       decodeErrorMessage(resp);
       return resp;
     }
+  }
+
+  Future<StreamedResponse> updateProfile({
+    @required User user,
+    File image,
+  }) async {
+    var resp = await UserService().updateProfile(user, image);
+
+    if (resp.statusCode == 200) {
+      _authUser = await fetchSingeUser(_authUser.id);
+    } else {
+      _setMessage('Could not Update Profile');
+    }
+    return resp;
   }
 
   void logoutUser() {

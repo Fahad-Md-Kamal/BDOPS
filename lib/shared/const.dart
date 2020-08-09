@@ -11,3 +11,8 @@ const TextStyle xSideNavTileText = TextStyle(
   fontWeight: FontWeight.bold,
   fontSize: 22.0,
 );
+
+const TextStyle _xLabelStyle = TextStyle(
+  fontSize: 20.0,
+  color: Colors.teal,
+);
