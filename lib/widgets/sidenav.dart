@@ -5,6 +5,7 @@ import 'package:bdopsApp/views/loading_screen.dart';
 import 'package:bdopsApp/views/login.dart';
 import 'package:bdopsApp/views/profile.dart';
 import 'package:bdopsApp/views/registration.dart';
+import 'package:bdopsApp/views/staff_list.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
@@ -145,6 +146,14 @@ class AppSideNav extends StatelessWidget {
             iconColor: Colors.teal,
             onPress: () {
               Navigator.of(context).pushReplacementNamed(ClusterView.viewName);
+            },
+          ),
+          SideNavOption(
+            navName: 'Staffs',
+            iconData: FontAwesomeIcons.users,
+            iconColor: Colors.teal,
+            onPress: () {
+              Navigator.of(context).pushReplacementNamed(StaffView.viewName);
             },
           ),
         ],
