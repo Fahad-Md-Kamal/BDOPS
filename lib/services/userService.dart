@@ -2,8 +2,9 @@ import 'dart:io';
 import 'package:bdopsApp/models/user.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import '../shared/const.dart';
 
-const String url = 'http://192.168.0.100:8000';
+// const String url = 'http://192.168.0.100:8000';
 
 class UserService {
   Future<http.Response> loginUser({
@@ -11,7 +12,7 @@ class UserService {
     @required String password,
   }) async {
     return await http.post(
-      '$url/user/login/',
+      '$baseUrl/user/login/',
       body: {
         'email': '$email',
         'password': '$password',
@@ -21,17 +22,17 @@ class UserService {
 
   Future<http.Response> getAUser(userId) async {
     return await http.get(
-      '$url/user/$userId/',
+      '$baseUrl/user/$userId/',
     );
   }
 
   Future<http.Response> getAllUsers() async {
-    return await http.get('$url/user/list/');
+    return await http.get('$baseUrl/user/list/');
   }
 
   Future<http.Response> registerUser(User user) async {
     return await http.post(
-      '$url/user/join/',
+      '$baseUrl/user/join/',
       body: {
         'email': '${user.email}',
         'nid': '${user.nid}',
@@ -41,7 +42,7 @@ class UserService {
   }
 
   Future<http.StreamedResponse> updateProfile(User user, File image) async {
-    final uri = Uri.parse('$url/user/${user.id}/');
+    final uri = Uri.parse('$baseUrl/user/${user.id}/');
     var request = http.MultipartRequest('PUT', uri);
     request.fields['username'] = user.username;
     request.fields['first_name'] = user.firstName;

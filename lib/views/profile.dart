@@ -88,8 +88,17 @@ class _ProfileState extends State<Profile> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
+                      IconButton(
+                        onPressed: _getImage,
+                        tooltip: 'Pick Image',
+                        icon: Icon(
+                          FontAwesomeIcons.upload,
+                          color: Colors.yellow.shade700,
+                        ),
+                      ),
                       Container(
-                        margin: EdgeInsets.only(bottom: 30.0, left: 80.0),
+                        margin: EdgeInsets.only(bottom: 30.0),
+                        alignment: Alignment.center,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(100.0),
                           boxShadow: [
@@ -121,17 +130,9 @@ class _ProfileState extends State<Profile> {
                                     ),
                                   ),
                       ),
-                      IconButton(
-                        onPressed: _getImage,
-                        tooltip: 'Pick Image',
-                        icon: Icon(
-                          FontAwesomeIcons.upload,
-                          color: Colors.teal.shade500,
-                        ),
-                      ),
                       _image == null
                           ? SizedBox(
-                              width: 40.0,
+                              width: 70.0,
                             )
                           : IconButton(
                               onPressed: () {
@@ -142,7 +143,7 @@ class _ProfileState extends State<Profile> {
                               tooltip: 'Pick Image',
                               icon: Icon(
                                 Icons.cancel,
-                                color: Colors.teal.shade500,
+                                color: Colors.red.shade500,
                               ),
                             ),
                     ],
@@ -151,15 +152,23 @@ class _ProfileState extends State<Profile> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      ReadOnlyTextField(text: 'NID: ' + _user.nid),
-                      ReadOnlyTextField(text: 'Email: ' + _user.email),
+                      ReadOnlyTextField(
+                        text: _user.email,
+                        colors: Colors.teal.shade700,
+                        fontSize: 22.0,
+                      ),
+                      ReadOnlyTextField(
+                        text: 'NID: ' + _user.nid,
+                        colors: Colors.grey.shade600,
+                        fontSize: 16.0,
+                      ),
                     ],
                   ),
                   Divider(
-                    color: Colors.teal.shade600,
-                    thickness: 3.0,
-                    indent: 20.0,
-                    endIndent: 20.0,
+                    color: Colors.yellow.shade600,
+                    thickness: 6.0,
+                    // indent: 20.0,
+                    // endIndent: 20.0,
                   ),
                   ReUserableTextControllarField(
                     labelText: 'Username',
@@ -223,17 +232,23 @@ class _ProfileState extends State<Profile> {
 }
 
 class ReadOnlyTextField extends StatelessWidget {
-  ReadOnlyTextField({this.text});
+  ReadOnlyTextField({
+    this.text,
+    this.colors,
+    this.fontSize,
+  });
 
   final String text;
+  final Color colors;
+  final double fontSize;
 
   @override
   Widget build(BuildContext context) {
     return Text(
       text,
       style: TextStyle(
-        color: Colors.teal.shade500,
-        fontSize: 18.0,
+        color: colors,
+        fontSize: fontSize,
         fontWeight: FontWeight.w500,
       ),
     );
