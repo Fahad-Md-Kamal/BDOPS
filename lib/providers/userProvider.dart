@@ -9,6 +9,7 @@ import 'package:jwt_decode_token/jwt_decode_token.dart';
 
 class UserProvider with ChangeNotifier {
   User _authUser;
+  List<User> _usersList;
   AuthTokens _tokens;
   String _errorMessage;
   bool _loading = false;
@@ -39,10 +40,14 @@ class UserProvider with ChangeNotifier {
     }
   }
 
-  Future<User> fetchUsersList() async {
+  Future<List<User>> fetchUsersList() async {
     var resp = await UserService().getAllUsers();
-    // TODO: Modify it to serialize all users
-    return userFromJson(resp.body);
+    if (resp.statusCode == 200) {
+      return userListFromJson(resp.body);
+    } else {
+      decodeErrorMessage(resp);
+      return _usersList = [];
+    }
   }
 
   Future<Response> registerUser(User user) async {
@@ -84,23 +89,12 @@ class UserProvider with ChangeNotifier {
     });
   }
 
+  bool isUser() {
+    return _authUser != null ? true : false;
+  }
+
   void _setTokens(value) {
     _tokens = value;
-    notifyListeners();
-  }
-
-  void _setLoading(value) {
-    _loading = value;
-    notifyListeners();
-  }
-
-  void _setAuthUser(value) {
-    _authUser = value;
-    notifyListeners();
-  }
-
-  void _setMessage(value) {
-    _errorMessage = value;
     notifyListeners();
   }
 
@@ -108,19 +102,39 @@ class UserProvider with ChangeNotifier {
     return _tokens;
   }
 
+  void _setLoading(value) {
+    _loading = value;
+    notifyListeners();
+  }
+
   bool getLoading() {
     return _loading;
+  }
+
+  void _setAuthUser(value) {
+    _authUser = value;
+    notifyListeners();
   }
 
   User getAuthUser() {
     return _authUser;
   }
 
+  void _setMessage(value) {
+    _errorMessage = value;
+    notifyListeners();
+  }
+
   String getMessage() {
     return _errorMessage;
   }
 
-  bool isUser() {
-    return _authUser != null ? true : false;
+  void _setUsersList(value) {
+    _usersList = value;
+    notifyListeners();
+  }
+
+  List<User> getUsersList() {
+    return _usersList;
   }
 }

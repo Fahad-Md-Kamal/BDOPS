@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:bdopsApp/models/user.dart';
 import 'package:bdopsApp/providers/userProvider.dart';
+import 'package:bdopsApp/widgets/readonly_text.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:bdopsApp/widgets/sidenav.dart';
 import 'package:flutter/material.dart';
@@ -226,30 +227,6 @@ class _ProfileState extends State<Profile> {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class ReadOnlyTextField extends StatelessWidget {
-  ReadOnlyTextField({
-    this.text,
-    this.colors,
-    this.fontSize,
-  });
-
-  final String text;
-  final Color colors;
-  final double fontSize;
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      text,
-      style: TextStyle(
-        color: colors,
-        fontSize: fontSize,
-        fontWeight: FontWeight.w500,
       ),
     );
   }
