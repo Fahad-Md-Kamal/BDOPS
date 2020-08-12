@@ -70,4 +70,20 @@ class User {
         "is_authority": isAuthority == null ? null : isAuthority,
         "is_general_user": isGeneralUser == null ? null : isGeneralUser,
       };
+
+  void toggleActive() {
+    isActive = !isActive;
+  }
+
+  void toggleStaff() {
+    isStaff = !isStaff;
+  }
+
+  void toggleAuthority() {
+    isAuthority = !isAuthority;
+  }
+
+  void toggleGeneralUser() {
+    isGeneralUser = !isGeneralUser;
+  }
 }

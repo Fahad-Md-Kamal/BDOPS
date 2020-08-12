@@ -43,7 +43,7 @@ class _ProfileState extends State<Profile> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _user = Provider.of<UserProvider>(context).getAuthUser();
+    _user = Provider.of<UserProvider>(context).getAuthUser;
   }
 
   @override
@@ -63,8 +63,7 @@ class _ProfileState extends State<Profile> {
           backgroundColor: Colors.teal,
           centerTitle: true,
           title: Text(
-            providerData.getAuthUser().username ??
-                providerData.getAuthUser().email,
+            providerData.getAuthUser.username ?? providerData.getAuthUser.email,
             style: TextStyle(
               fontSize: 25.0,
               fontWeight: FontWeight.bold,
@@ -117,7 +116,7 @@ class _ProfileState extends State<Profile> {
                                 backgroundImage: FileImage(_image),
                               )
                             // Check if the user's profile pic is empty
-                            : providerData.getAuthUser().image == null
+                            : providerData.getAuthUser.image == null
                                 ? Icon(
                                     FontAwesomeIcons.userCircle,
                                     size: 150,
@@ -127,7 +126,7 @@ class _ProfileState extends State<Profile> {
                                 : CircleAvatar(
                                     maxRadius: 80.0,
                                     backgroundImage: NetworkImage(
-                                      providerData.getAuthUser().image,
+                                      providerData.getAuthUser.image,
                                     ),
                                   ),
                       ),
@@ -168,8 +167,6 @@ class _ProfileState extends State<Profile> {
                   Divider(
                     color: Colors.yellow.shade600,
                     thickness: 6.0,
-                    // indent: 20.0,
-                    // endIndent: 20.0,
                   ),
                   ReUserableTextControllarField(
                     labelText: 'Username',
@@ -211,7 +208,7 @@ class _ProfileState extends State<Profile> {
                         );
                       } else {
                         Fluttertoast.showToast(
-                          msg: providerData.getMessage(),
+                          msg: providerData.getMessage,
                           toastLength: Toast.LENGTH_SHORT,
                           gravity: ToastGravity.BOTTOM,
                           timeInSecForIosWeb: 2,

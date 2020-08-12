@@ -1,6 +1,7 @@
 import 'package:bdopsApp/models/user.dart';
 import 'package:bdopsApp/providers/userProvider.dart';
-import 'package:bdopsApp/views/profile.dart';
+import 'package:bdopsApp/shared/ScreenArguments.dart';
+import 'package:bdopsApp/views/user_detail.dart';
 import 'package:bdopsApp/widgets/readonly_text.dart';
 import 'package:bdopsApp/widgets/sidenav.dart';
 import 'package:flutter/material.dart';
@@ -22,7 +23,18 @@ class _StaffViewState extends State<StaffView> {
   List<User> _userList = List<User>();
 
   @override
+  void initState() {
+    super.initState();
+    Future.microtask(() => context.read<UserProvider>().fetchUsersList());
+  }
+
+  @override
   Widget build(BuildContext context) {
+    pr = ProgressDialog(
+      context,
+    );
+    pr.style(message: 'Fetching data');
+
     return Consumer<UserProvider>(
       builder: (context, providerData, _) => FutureBuilder(
         future: providerData.fetchUsersList(),
@@ -121,8 +133,13 @@ class _StaffViewState extends State<StaffView> {
               itemBuilder: (context, index) {
                 return GestureDetector(
                   onTap: () {
-                    // TODO: Nevigate to the profile
-                    print(_userList[index].id);
+                    Navigator.pushReplacementNamed(
+                      context,
+                      UserDetailView.viewName,
+                      arguments: ScreenArguments(
+                        id: _userList[index].id,
+                      ),
+                    );
                   },
                   child: Card(
                     elevation: 7.0,
@@ -194,28 +211,6 @@ class _StaffViewState extends State<StaffView> {
                         )
                       ],
                     ),
-                    // ListTile(
-                    //   dense: false,
-                    //   tileColor: Colors.teal.shade50,
-                    //   leading: _userList[index].image == null
-                    //       ? Icon(
-                    //           FontAwesomeIcons.userAlt,
-                    //           size: 50.0,
-                    //           color: Colors.lightBlueAccent,
-                    //         )
-                    //       : CircleAvatar(
-                    //           maxRadius: 50,
-                    //           backgroundImage:
-                    //               NetworkImage(_userList[index].image),
-                    //         ),
-                    //   title: Center(child: Text(_userList[index].email)),
-                    //   subtitle: Center(child: Text(_userList[index].nid)),
-                    //   trailing: Text('Admin'),
-                    //   contentPadding: EdgeInsets.symmetric(horizontal: 20.0),
-                    //   visualDensity: VisualDensity.adaptivePlatformDensity,
-                    //   isThreeLine: false,
-                    //   onTap: () {},
-                    // ),
                   ),
                 );
               },

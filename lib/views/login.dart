@@ -1,4 +1,5 @@
 import 'package:bdopsApp/providers/userProvider.dart';
+import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:bdopsApp/widgets/form_inputfield.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
@@ -37,10 +38,7 @@ class _LoginViewState extends State<LoginView> {
         centerTitle: true,
         title: Text(
           'LOG IN',
-          style: TextStyle(
-            fontSize: 25.0,
-            fontWeight: FontWeight.bold,
-          ),
+          style: xAppBardTitle,
         ),
       ),
       drawer: AppSideNav(),
@@ -122,7 +120,7 @@ class _LoginViewState extends State<LoginView> {
                                   : {
                                       pr.hide(),
                                       Fluttertoast.showToast(
-                                          msg: providerData.getMessage(),
+                                          msg: providerData.getMessage,
                                           toastLength: Toast.LENGTH_SHORT,
                                           gravity: ToastGravity.BOTTOM,
                                           timeInSecForIosWeb: 2,

@@ -9,6 +9,7 @@ import 'package:jwt_decode_token/jwt_decode_token.dart';
 
 class UserProvider with ChangeNotifier {
   User _authUser;
+  User _detailUser;
   List<User> _usersList;
   AuthTokens _tokens;
   String _errorMessage;
@@ -74,6 +75,11 @@ class UserProvider with ChangeNotifier {
     return resp;
   }
 
+  // Future<User> detailUser(userId) async {
+  //   var resp = await fetchSingeUser(userId);
+
+  // }
+
   void logoutUser() {
     _setAuthUser(null);
     _setTokens(null);
@@ -98,7 +104,7 @@ class UserProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  AuthTokens getTokens(value) {
+  AuthTokens get getTokens {
     return _tokens;
   }
 
@@ -107,7 +113,7 @@ class UserProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  bool getLoading() {
+  bool get getLoading {
     return _loading;
   }
 
@@ -116,8 +122,12 @@ class UserProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  User getAuthUser() {
+  User get getAuthUser {
     return _authUser;
+  }
+
+  User get getUserDetail {
+    return _detailUser;
   }
 
   void _setMessage(value) {
@@ -125,7 +135,7 @@ class UserProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  String getMessage() {
+  String get getMessage {
     return _errorMessage;
   }
 
@@ -134,7 +144,7 @@ class UserProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  List<User> getUsersList() {
+  List<User> get getUsersList {
     return _usersList;
   }
 }

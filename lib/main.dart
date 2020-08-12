@@ -5,6 +5,7 @@ import 'package:bdopsApp/views/login.dart';
 import 'package:bdopsApp/views/profile.dart';
 import 'package:bdopsApp/views/registration.dart';
 import 'package:bdopsApp/views/staff_list.dart';
+import 'package:bdopsApp/views/user_detail.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -35,6 +36,7 @@ class Bdops extends StatelessWidget {
         Profile.viewName: (context) => Profile(),
         LoadingScreen.viewName: (context) => LoadingScreen(),
         StaffView.viewName: (context) => StaffView(),
+        UserDetailView.viewName: (context) => UserDetailView(),
       },
     );
   }

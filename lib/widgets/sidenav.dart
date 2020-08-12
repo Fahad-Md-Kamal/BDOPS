@@ -6,6 +6,7 @@ import 'package:bdopsApp/views/login.dart';
 import 'package:bdopsApp/views/profile.dart';
 import 'package:bdopsApp/views/registration.dart';
 import 'package:bdopsApp/views/staff_list.dart';
+import 'package:bdopsApp/views/user_detail.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
@@ -22,7 +23,7 @@ class AppSideNav extends StatelessWidget {
             decoration: BoxDecoration(
               color: Colors.teal,
             ),
-            child: providerData.getAuthUser() == null
+            child: providerData.getAuthUser == null
                 ? Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -53,7 +54,7 @@ class AppSideNav extends StatelessWidget {
                     },
                     child: Column(
                       children: [
-                        providerData.getAuthUser().image == null
+                        providerData.getAuthUser.image == null
                             ? Icon(
                                 FontAwesomeIcons.userAstronaut,
                                 size: 100.0,
@@ -62,7 +63,7 @@ class AppSideNav extends StatelessWidget {
                             : CircleAvatar(
                                 maxRadius: 100.0,
                                 backgroundImage: NetworkImage(
-                                    providerData.getAuthUser().image),
+                                    providerData.getAuthUser.image),
                               ),
                         Container(
                           padding: EdgeInsets.only(left: 100.0),
@@ -74,11 +75,11 @@ class AppSideNav extends StatelessWidget {
                         ),
                         SizedBox(height: 15.0),
                         Text(
-                          providerData.getAuthUser() == null
+                          providerData.getAuthUser == null
                               ? 'Guest'
-                              : providerData.getAuthUser().username == null
-                                  ? providerData.getAuthUser().email
-                                  : providerData.getAuthUser().username,
+                              : providerData.getAuthUser.username == null
+                                  ? providerData.getAuthUser.email
+                                  : providerData.getAuthUser.username,
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 22.0,
@@ -86,9 +87,9 @@ class AppSideNav extends StatelessWidget {
                         ),
                         SizedBox(height: 10.0),
                         Text(
-                          providerData.getAuthUser() == null
+                          providerData.getAuthUser == null
                               ? 'Please Login'
-                              : providerData.getAuthUser().email,
+                              : providerData.getAuthUser.email,
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 16.0,
@@ -100,7 +101,7 @@ class AppSideNav extends StatelessWidget {
           ),
           Container(
             padding: EdgeInsets.symmetric(horizontal: 10.0),
-            child: providerData.getAuthUser() != null
+            child: providerData.getAuthUser != null
                 ? RaisedButton(
                     color: Colors.yellow.shade700,
                     onPressed: () {

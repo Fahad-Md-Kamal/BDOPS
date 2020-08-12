@@ -140,7 +140,7 @@ class _RegisterViewState extends State<RegisterView> {
                         } else {
                           pr.hide();
                           Fluttertoast.showToast(
-                            msg: providerData.getMessage(),
+                            msg: providerData.getMessage,
                             toastLength: Toast.LENGTH_SHORT,
                             gravity: ToastGravity.BOTTOM,
                             timeInSecForIosWeb: 2,
