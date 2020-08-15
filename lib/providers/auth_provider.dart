@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:bdopsApp/models/authData.dart';
 import 'package:bdopsApp/models/user.dart';
@@ -25,11 +26,13 @@ class AuthProvider with ChangeNotifier {
   }
 
   Future<bool> registerUser(User user) async {
+    print('Called');
     var resp = await ApIService().registerUser(user);
     if (resp.statusCode == 201) {
       return true;
     } else {
-      _setMessage(AuthError().decodeErrorMessage(resp));
+      print(jsonDecode(resp.body));
+      // _setMessage(AuthError().decodeErrorMessage(resp));
       return false;
     }
   }

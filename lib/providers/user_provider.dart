@@ -2,7 +2,6 @@ import 'package:bdopsApp/models/authData.dart';
 import 'package:bdopsApp/models/user.dart';
 import 'package:bdopsApp/services/userService.dart';
 import 'package:flutter/foundation.dart';
-import 'package:http/http.dart';
 
 enum ViewState { Busy, Idle }
 
@@ -41,16 +40,6 @@ class UserProvider with ChangeNotifier {
     }
   }
 
-  Future<Response> registerUser(User user) async {
-    var resp = await ApIService().registerUser(user);
-    if (resp.statusCode == 201) {
-      return resp;
-    } else {
-      AuthError().decodeErrorMessage(resp);
-      return resp;
-    }
-  }
-
   void _setUserDetail(data) {
     _detailUser = data;
     notifyListeners();
@@ -78,4 +67,29 @@ class UserProvider with ChangeNotifier {
   }
 
   ViewState get state => _state;
+
+  void toggleActive(User user) {
+    user.isActive = !user.isActive;
+    notifyListeners();
+  }
+
+  void toggleStaff(User user) {
+    user.isStaff = !user.isStaff;
+    notifyListeners();
+  }
+
+  void toggleAuthority(User user) {
+    user.isAuthority = !user.isAuthority;
+    notifyListeners();
+  }
+
+  void toggleSpecialistUser(User user) {
+    user.isSpecialist = !user.isSpecialist;
+    notifyListeners();
+  }
+
+  void toggleGeneralUser(User user) {
+    user.isGeneralUser = !user.isGeneralUser;
+    notifyListeners();
+  }
 }

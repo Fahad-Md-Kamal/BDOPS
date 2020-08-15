@@ -9,19 +9,16 @@ import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:bdopsApp/widgets/sidenav.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:progress_dialog/progress_dialog.dart';
 import 'package:provider/provider.dart';
 
 class UserDetailView extends StatefulWidget {
   static const viewName = 'UserListView';
-  UserDetailView({int id});
 
   @override
   _UserDetailViewState createState() => _UserDetailViewState();
 }
 
 class _UserDetailViewState extends State<UserDetailView> {
-  User _user;
   int _userId;
 
   @override
@@ -36,20 +33,16 @@ class _UserDetailViewState extends State<UserDetailView> {
   Widget build(BuildContext context) {
     ScreenArguments _arguments = ModalRoute.of(context).settings.arguments;
     _userId = _arguments.id;
-    setState(() {
-      _user = Provider.of<UserProvider>(context).getUserDetail;
-    });
     return Consumer<UserProvider>(
       builder: (context, dataProvider, child) => Scaffold(
           appBar: AppBar(
             title: Text(
-              'B-DOPS',
+              'Profile',
               style: xAppBardTitle,
             ),
             centerTitle: true,
           ),
-          drawer: AppSideNav(),
-          body: _user == null
+          body: dataProvider.getUserDetail == null
               ? Container(
                   child: Center(
                     child: SpinKitFadingCircle(
@@ -58,7 +51,7 @@ class _UserDetailViewState extends State<UserDetailView> {
                     ),
                   ),
                 )
-              : UserDetailForm(user: _user)),
+              : UserDetailForm(user: dataProvider.getUserDetail)),
     );
   }
 }
@@ -90,7 +83,7 @@ class UserDetailForm extends StatelessWidget {
             ReadOnlyTextField(
               colors: Colors.teal.shade600,
               text: user.email,
-              fontSize: 30.0,
+              fontSize: 25.0,
             ),
             SizedBox(height: 10.0),
             ReadOnlyTextField(
@@ -114,46 +107,7 @@ class UserDetailForm extends StatelessWidget {
                     labelText: 'Last name',
                     controller: _lastnameController,
                   ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        alignment: Alignment.center,
-                        color: Colors.teal,
-                        padding: EdgeInsets.symmetric(vertical: 5.0),
-                        margin: EdgeInsets.only(top: 20),
-                        child: Text(
-                          'Permissions',
-                          style: xAppBardTitle.copyWith(
-                            color: Colors.white,
-                            fontSize: 30.0,
-                          ),
-                        ),
-                      ),
-                      ReUseableCheckboxTile(
-                        role: user.isAuthority,
-                        roleName: 'Authority',
-                        checkBoxCallback: (value) {
-                          user.isActive = value;
-                          print(user.isActive);
-                        },
-                      ),
-                      ReUseableCheckboxTile(
-                        role: user.isStaff,
-                        roleName: 'Staff',
-                        checkBoxCallback: (value) {
-                          user.isActive = value;
-                        },
-                      ),
-                      ReUseableCheckboxTile(
-                        role: user.isGeneralUser,
-                        roleName: 'General User',
-                        checkBoxCallback: (value) {
-                          user.isActive = value;
-                        },
-                      ),
-                    ],
-                  ),
+                  UserPermissions(user: user),
                   SizedBox(
                     height: 20.0,
                   ),
@@ -167,6 +121,68 @@ class UserDetailForm extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class UserPermissions extends StatelessWidget {
+  const UserPermissions({
+    Key key,
+    @required this.user,
+  }) : super(key: key);
+
+  final User user;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          alignment: Alignment.center,
+          color: Colors.teal,
+          padding: EdgeInsets.symmetric(vertical: 5.0),
+          margin: EdgeInsets.only(top: 20),
+          child: Text(
+            'Permissions',
+            style: xAppBardTitle.copyWith(
+              color: Colors.white,
+              fontSize: 30.0,
+            ),
+          ),
+        ),
+        ReUseableCheckboxTile(
+          role: user.isAuthority,
+          roleName: 'Authority',
+          checkBoxCallback: (checkboxState) {
+            Provider.of<UserProvider>(context, listen: false)
+                .toggleAuthority(user);
+          },
+        ),
+        ReUseableCheckboxTile(
+          role: user.isStaff,
+          roleName: 'Staff',
+          checkBoxCallback: (checkboxState) {
+            Provider.of<UserProvider>(context, listen: false).toggleStaff(user);
+          },
+        ),
+        ReUseableCheckboxTile(
+          role: user.isSpecialist,
+          roleName: 'Specialist',
+          checkBoxCallback: (checkboxState) {
+            Provider.of<UserProvider>(context, listen: false)
+                .toggleSpecialistUser(user);
+          },
+        ),
+        ReUseableCheckboxTile(
+          role: user.isGeneralUser,
+          roleName: 'General User',
+          checkBoxCallback: (checkboxState) {
+            Provider.of<UserProvider>(context, listen: false)
+                .toggleGeneralUser(user);
+          },
+        ),
+      ],
     );
   }
 }

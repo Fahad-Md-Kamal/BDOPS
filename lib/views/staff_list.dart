@@ -1,6 +1,7 @@
 import 'package:bdopsApp/models/user.dart';
 import 'package:bdopsApp/providers/user_provider.dart';
 import 'package:bdopsApp/shared/ScreenArguments.dart';
+import 'package:bdopsApp/views/registration.dart';
 import 'package:bdopsApp/views/user_detail.dart';
 import 'package:bdopsApp/widgets/readonly_text.dart';
 import 'package:bdopsApp/widgets/sidenav.dart';
@@ -36,7 +37,7 @@ class _StaffViewState extends State<StaffView> {
       builder: (__, providerData, _) => Scaffold(
         appBar: AppBar(
           title: _searchaMode == false
-              ? Text('Staff\s List')
+              ? Text('User\s List')
               : TextField(
                   autofocus: true,
                   cursorColor: Colors.white,
@@ -90,7 +91,9 @@ class _StaffViewState extends State<StaffView> {
                     ),
                   ),
             RaisedButton.icon(
-              onPressed: () async {},
+              onPressed: () {
+                Navigator.pushNamed(context, RegisterView.viewName);
+              },
               color: Colors.yellow.shade900,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.only(
@@ -130,7 +133,7 @@ class _StaffViewState extends State<StaffView> {
                 itemBuilder: (context, index) {
                   return GestureDetector(
                     onTap: () {
-                      Navigator.pushReplacementNamed(
+                      Navigator.pushNamed(
                         context,
                         UserDetailView.viewName,
                         arguments: ScreenArguments(

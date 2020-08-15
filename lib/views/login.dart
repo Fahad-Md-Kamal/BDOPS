@@ -42,7 +42,7 @@ class _LoginViewState extends State<LoginView> {
           style: xAppBardTitle,
         ),
       ),
-      drawer: AppSideNav(),
+      // drawer: AppSideNav(),
       body: Consumer<AuthProvider>(
         builder: (context, providerData, _) => Container(
           padding: EdgeInsets.symmetric(

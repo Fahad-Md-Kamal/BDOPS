@@ -1,5 +1,5 @@
 import 'package:bdopsApp/models/user.dart';
-import 'package:bdopsApp/providers/user_provider.dart';
+import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:bdopsApp/widgets/form_inputfield.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
@@ -25,13 +25,11 @@ class _RegisterViewState extends State<RegisterView> {
 
   @override
   Widget build(BuildContext context) {
-    pr = ProgressDialog(
-      context,
-    );
+    pr = ProgressDialog(context);
     pr.style(message: 'Fetching User data');
 
     return Scaffold(
-      drawer: AppSideNav(),
+      // drawer: AppSideNav(),
       appBar: AppBar(
         backgroundColor: Colors.teal,
         centerTitle: true,
@@ -43,7 +41,7 @@ class _RegisterViewState extends State<RegisterView> {
           ),
         ),
       ),
-      body: Consumer<UserProvider>(
+      body: Consumer<AuthProvider>(
         builder: (context, providerData, _) => Container(
           margin: EdgeInsets.all(24.0),
           child: SingleChildScrollView(
@@ -119,37 +117,38 @@ class _RegisterViewState extends State<RegisterView> {
                   ReUseableRoundedButton(
                     buttonText: 'SIGN UP',
                     onPressed: () async {
-                      await pr.show();
-
-                      if (_formKey.currentState.validate()) {
-                        _formKey.currentState.save();
-                        var resp = await providerData.registerUser(user);
-                        if (resp.statusCode == 201) {
-                          Fluttertoast.showToast(
-                            msg: 'Please wait for approval',
-                            toastLength: Toast.LENGTH_SHORT,
-                            gravity: ToastGravity.BOTTOM,
-                            timeInSecForIosWeb: 2,
-                            backgroundColor: Colors.green.shade700,
-                            textColor: Colors.white,
-                            fontSize: 16.0,
-                          );
-                          _formKey.currentState.reset();
-                          Navigator.pushReplacementNamed(
-                              context, ClusterView.viewName);
-                        } else {
-                          pr.hide();
-                          Fluttertoast.showToast(
-                            msg: providerData.getMessage,
-                            toastLength: Toast.LENGTH_SHORT,
-                            gravity: ToastGravity.BOTTOM,
-                            timeInSecForIosWeb: 2,
-                            backgroundColor: Colors.red.shade300,
-                            textColor: Colors.white,
-                            fontSize: 16.0,
-                          );
-                        }
+                      if (!_formKey.currentState.validate()) {
+                        return;
                       }
+                      _formKey.currentState.save();
+                      await pr.show();
+                      var resp = await providerData.registerUser(user);
+                      if (resp == true) {
+                        _formKey.currentState.reset();
+                        Navigator.pushReplacementNamed(
+                            context, ClusterView.viewName);
+
+                        Fluttertoast.showToast(
+                          msg: 'Please wait for approval',
+                          toastLength: Toast.LENGTH_SHORT,
+                          gravity: ToastGravity.BOTTOM,
+                          timeInSecForIosWeb: 2,
+                          backgroundColor: Colors.green.shade700,
+                          textColor: Colors.white,
+                          fontSize: 16.0,
+                        );
+                      } else {
+                        Fluttertoast.showToast(
+                          msg: providerData.getMessage,
+                          toastLength: Toast.LENGTH_SHORT,
+                          gravity: ToastGravity.BOTTOM,
+                          timeInSecForIosWeb: 2,
+                          backgroundColor: Colors.red.shade300,
+                          textColor: Colors.white,
+                          fontSize: 16.0,
+                        );
+                      }
+                      pr.hide();
                     },
                   )
                 ],

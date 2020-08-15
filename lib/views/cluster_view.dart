@@ -25,6 +25,7 @@ class _ClusterViewState extends State<ClusterView> {
           ),
         ),
       ),
+      drawer: AppSideNav(),
       body: Card(
         child: SingleChildScrollView(
           child: Column(
@@ -77,7 +78,6 @@ class _ClusterViewState extends State<ClusterView> {
           ),
         ),
       ),
-      drawer: AppSideNav(),
     );
   }
 }

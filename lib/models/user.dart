@@ -22,6 +22,7 @@ class User {
     this.isActive,
     this.isStaff,
     this.isAuthority,
+    this.isSpecialist,
     this.isGeneralUser,
   });
 
@@ -37,6 +38,7 @@ class User {
   bool isActive;
   bool isStaff;
   bool isAuthority;
+  bool isSpecialist;
   bool isGeneralUser;
 
   factory User.fromJson(Map<String, dynamic> json) => User(
@@ -49,11 +51,11 @@ class User {
         password: json["password"] == null ? null : json["password"],
         firstName: json["first_name"],
         lastName: json["last_name"],
-        isActive: json["is_active"] == null ? null : json["is_active"],
-        isStaff: json["is_staff"] == null ? null : json["is_staff"],
-        isAuthority: json["is_authority"] == null ? null : json["is_authority"],
-        isGeneralUser:
-            json["is_general_user"] == null ? null : json["is_general_user"],
+        isActive: json["is_active"],
+        isStaff: json["is_staff"],
+        isAuthority: json["is_authority"],
+        isSpecialist: json["is_specialist"],
+        isGeneralUser: json["is_general_user"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -65,10 +67,11 @@ class User {
         "email": email == null ? null : email,
         "first_name": firstName,
         "last_name": lastName,
-        "is_active": isActive == null ? null : isActive,
-        "is_staff": isStaff == null ? null : isStaff,
-        "is_authority": isAuthority == null ? null : isAuthority,
-        "is_general_user": isGeneralUser == null ? null : isGeneralUser,
+        "is_active": isActive == false ? false : isActive,
+        "is_staff": isStaff == false ? false : isStaff,
+        "is_authority": isAuthority == false ? false : isAuthority,
+        "is_specialist": isSpecialist == false ? false : isSpecialist,
+        "is_general_user": isGeneralUser == false ? false : isGeneralUser,
       };
 
   void toggleActive() {
@@ -81,6 +84,10 @@ class User {
 
   void toggleAuthority() {
     isAuthority = !isAuthority;
+  }
+
+  void toggleSpecialistUser() {
+    isSpecialist = !isSpecialist;
   }
 
   void toggleGeneralUser() {

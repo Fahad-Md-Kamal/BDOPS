@@ -118,8 +118,7 @@ class AppSideNav extends StatelessWidget {
                       RaisedButton(
                         color: Colors.yellow.shade700,
                         onPressed: () {
-                          Navigator.pushReplacementNamed(
-                              context, RegisterView.viewName);
+                          Navigator.pushNamed(context, RegisterView.viewName);
                         },
                         child: Text(
                           'Sign UP',
@@ -133,8 +132,7 @@ class AppSideNav extends StatelessWidget {
                           style: xSideNavbuttonText,
                         ),
                         onPressed: () {
-                          Navigator.of(context)
-                              .pushReplacementNamed(LoginView.viewName);
+                          Navigator.of(context).pushNamed(LoginView.viewName);
                         },
                       )
                     ],
