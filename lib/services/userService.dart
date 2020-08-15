@@ -1,12 +1,11 @@
 import 'dart:io';
 import 'package:bdopsApp/models/user.dart';
+import 'package:bdopsApp/providers/user_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../shared/const.dart';
 
-// const String url = 'http://192.168.0.100:8000';
-
-class UserService {
+class ApIService {
   Future<http.Response> loginUser({
     @required String email,
     @required String password,

@@ -1,6 +1,5 @@
-import 'package:bdopsApp/providers/userProvider.dart';
+import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
-import 'package:bdopsApp/views/loading_screen.dart';
 import 'package:bdopsApp/views/login.dart';
 import 'package:bdopsApp/views/profile.dart';
 import 'package:bdopsApp/views/registration.dart';
@@ -9,11 +8,14 @@ import 'package:bdopsApp/views/user_detail.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'providers/user_provider.dart';
+
 void main() {
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider<UserProvider>(create: (_) => UserProvider())
+        ChangeNotifierProvider<AuthProvider>(create: (_) => AuthProvider()),
+        ChangeNotifierProvider<UserProvider>(create: (_) => UserProvider()),
       ],
       child: Bdops(),
     ),
@@ -34,7 +36,6 @@ class Bdops extends StatelessWidget {
         RegisterView.viewName: (context) => RegisterView(),
         LoginView.viewName: (context) => LoginView(),
         Profile.viewName: (context) => Profile(),
-        LoadingScreen.viewName: (context) => LoadingScreen(),
         StaffView.viewName: (context) => StaffView(),
         UserDetailView.viewName: (context) => UserDetailView(),
       },

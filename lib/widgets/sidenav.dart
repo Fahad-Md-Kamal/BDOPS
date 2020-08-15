@@ -1,12 +1,10 @@
-import 'package:bdopsApp/providers/userProvider.dart';
+import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
-import 'package:bdopsApp/views/loading_screen.dart';
 import 'package:bdopsApp/views/login.dart';
 import 'package:bdopsApp/views/profile.dart';
 import 'package:bdopsApp/views/registration.dart';
 import 'package:bdopsApp/views/staff_list.dart';
-import 'package:bdopsApp/views/user_detail.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
@@ -14,7 +12,7 @@ import 'package:provider/provider.dart';
 class AppSideNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Consumer<UserProvider>(
+    return Consumer<AuthProvider>(
       builder: (context, providerData, _) => Drawer(
           child: ListView(
         children: [
@@ -105,8 +103,9 @@ class AppSideNav extends StatelessWidget {
                 ? RaisedButton(
                     color: Colors.yellow.shade700,
                     onPressed: () {
+                      providerData.logoutUser();
                       Navigator.pushReplacementNamed(
-                          context, LoadingScreen.viewName);
+                          context, LoginView.viewName);
                     },
                     child: Text(
                       'Log out',

@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:bdopsApp/models/user.dart';
-import 'package:bdopsApp/providers/userProvider.dart';
+import 'package:bdopsApp/providers/auth_provider.dart';
+import 'package:bdopsApp/providers/user_provider.dart';
 import 'package:bdopsApp/widgets/readonly_text.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:bdopsApp/widgets/sidenav.dart';
@@ -43,7 +44,7 @@ class _ProfileState extends State<Profile> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _user = Provider.of<UserProvider>(context).getAuthUser;
+    _user = Provider.of<AuthProvider>(context).getAuthUser;
   }
 
   @override
@@ -57,7 +58,7 @@ class _ProfileState extends State<Profile> {
     );
     pr.style(message: 'Updating Profile');
 
-    return Consumer<UserProvider>(
+    return Consumer<AuthProvider>(
       builder: (context, providerData, _) => Scaffold(
         appBar: AppBar(
           backgroundColor: Colors.teal,

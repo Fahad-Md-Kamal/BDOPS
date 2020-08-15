@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:http/http.dart';
+
 AuthTokens authTokensFromJson(String str) =>
     AuthTokens.fromJson(json.decode(str));
 
@@ -44,4 +46,12 @@ class AuthError {
   Map<String, dynamic> toJson() => {
         "non_field_errors": List<dynamic>.from(nonFieldErrors.map((x) => x)),
       };
+
+  String decodeErrorMessage(Response data) {
+    Map<String, dynamic> list = jsonDecode(data.body);
+    list.forEach((key, value) {
+      return value == String ? value : value[0];
+    });
+    return 'Could not perform the action';
+  }
 }

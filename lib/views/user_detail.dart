@@ -1,5 +1,5 @@
 import 'package:bdopsApp/models/user.dart';
-import 'package:bdopsApp/providers/userProvider.dart';
+import 'package:bdopsApp/providers/user_provider.dart';
 import 'package:bdopsApp/shared/ScreenArguments.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/widgets/circular_avator.dart';
@@ -8,44 +8,57 @@ import 'package:bdopsApp/widgets/readonly_text.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:bdopsApp/widgets/sidenav.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:progress_dialog/progress_dialog.dart';
 import 'package:provider/provider.dart';
 
 class UserDetailView extends StatefulWidget {
   static const viewName = 'UserListView';
+  UserDetailView({int id});
 
   @override
   _UserDetailViewState createState() => _UserDetailViewState();
 }
 
 class _UserDetailViewState extends State<UserDetailView> {
-  User _user = User();
+  User _user;
+  int _userId;
+
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(
+      () => context.read<UserProvider>().fetchSingeUser(_userId),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final ScreenArguments args = ModalRoute.of(context).settings.arguments;
+    ScreenArguments _arguments = ModalRoute.of(context).settings.arguments;
+    _userId = _arguments.id;
+    setState(() {
+      _user = Provider.of<UserProvider>(context).getUserDetail;
+    });
     return Consumer<UserProvider>(
       builder: (context, dataProvider, child) => Scaffold(
-        appBar: AppBar(
-          title: Text(
-            'B-DOPS',
-            style: xAppBardTitle,
+          appBar: AppBar(
+            title: Text(
+              'B-DOPS',
+              style: xAppBardTitle,
+            ),
+            centerTitle: true,
           ),
-          centerTitle: true,
-        ),
-        drawer: AppSideNav(),
-        body: FutureBuilder(
-          future: dataProvider.fetchSingeUser(args.id),
-          builder: (context, snapshot) {
-            if (snapshot.connectionState != ConnectionState.done) {
-              return Text('Loading Data');
-            }
-
-            _user = snapshot.data;
-
-            return UserDetailForm(user: _user);
-          },
-        ),
-      ),
+          drawer: AppSideNav(),
+          body: _user == null
+              ? Container(
+                  child: Center(
+                    child: SpinKitFadingCircle(
+                      color: Colors.orange.shade900,
+                      size: 150.0,
+                    ),
+                  ),
+                )
+              : UserDetailForm(user: _user)),
     );
   }
 }

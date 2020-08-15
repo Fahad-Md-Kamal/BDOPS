@@ -1,5 +1,5 @@
 import 'package:bdopsApp/models/user.dart';
-import 'package:bdopsApp/providers/userProvider.dart';
+import 'package:bdopsApp/providers/user_provider.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:bdopsApp/widgets/form_inputfield.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';

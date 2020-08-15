@@ -1,4 +1,5 @@
-import 'package:bdopsApp/providers/userProvider.dart';
+import 'package:bdopsApp/providers/auth_provider.dart';
+import 'package:bdopsApp/providers/user_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:bdopsApp/widgets/form_inputfield.dart';
@@ -42,7 +43,7 @@ class _LoginViewState extends State<LoginView> {
         ),
       ),
       drawer: AppSideNav(),
-      body: Consumer<UserProvider>(
+      body: Consumer<AuthProvider>(
         builder: (context, providerData, _) => Container(
           padding: EdgeInsets.symmetric(
             horizontal: 24.0,
