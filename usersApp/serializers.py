@@ -21,8 +21,9 @@ class UserAdminDetailSerializers(serializers.HyperlinkedModelSerializer):
                     'first_name',
                     'last_name',
                     'is_active', 
-                    'is_staff', 
+                    'is_staff',
                     'is_authority',
+                    'is_specialist',
                     'is_general_user'
                     )
 
@@ -34,6 +35,7 @@ class UserAdminDetailSerializers(serializers.HyperlinkedModelSerializer):
         instance.is_active = validated_data.get('is_active', instance.is_active)
         instance.is_staff = validated_data.get('is_staff', instance.is_staff)
         instance.is_authority = validated_data.get('is_authority', instance.is_authority)
+        instance.is_specialist = validated_data.get('is_specialist', instance.is_specialist)
         instance.is_general_user = validated_data.get('is_general_user', instance.is_general_user)
         instance.save()
         return instance
@@ -87,6 +89,7 @@ class UserDetailSerializer(UserAdminDetailSerializers):
                     'is_active', 
                     'is_staff', 
                     'is_authority',
+                    'is_specialist',
                     'is_general_user')
         read_only_fields = [
             'nid',
@@ -94,6 +97,7 @@ class UserDetailSerializer(UserAdminDetailSerializers):
             'is_active',
             'is_staff',
             'is_authority',
+            'is_specialist',
             'is_general_user',
         ]
 
