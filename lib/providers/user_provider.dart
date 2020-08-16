@@ -28,6 +28,16 @@ class UserProvider with ChangeNotifier {
     }
   }
 
+  Future<bool> updateUserDetail(User user) async {
+    var resp = await ApIService().updateUserDetail(user: user);
+    if (resp.statusCode == 200) {
+      _setUserDetail(userFromJson(resp.body));
+      return true;
+    }
+    _setMessage(authErrorFromJson(resp.body));
+    return false;
+  }
+
   Future<bool> fetchUsersList() async {
     var resp = await ApIService().getAllUsers();
     if (resp.statusCode == 200) {

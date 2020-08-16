@@ -6,7 +6,6 @@ import 'package:bdopsApp/widgets/circular_avator.dart';
 import 'package:bdopsApp/widgets/form_inputfield.dart';
 import 'package:bdopsApp/widgets/readonly_text.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
-import 'package:bdopsApp/widgets/sidenav.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
@@ -51,15 +50,13 @@ class _UserDetailViewState extends State<UserDetailView> {
                     ),
                   ),
                 )
-              : UserDetailForm(user: dataProvider.getUserDetail)),
+              : UserDetailForm()),
     );
   }
 }
 
 class UserDetailForm extends StatelessWidget {
-  UserDetailForm({@required this.user});
-
-  final User user;
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _firstnameController = TextEditingController();
@@ -67,60 +64,80 @@ class UserDetailForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    _usernameController.text = user.username;
-    _firstnameController.text = user.firstName;
-    _lastnameController.text = user.lastName;
-    return SingleChildScrollView(
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 30),
-        alignment: Alignment.center,
-        child: Column(
-          children: [
-            ReUseableCircularAvaterImage(
-              imageLink: user.image,
-            ),
-            SizedBox(height: 10.0),
-            ReadOnlyTextField(
-              colors: Colors.teal.shade600,
-              text: user.email,
-              fontSize: 25.0,
-            ),
-            SizedBox(height: 10.0),
-            ReadOnlyTextField(
-              colors: Colors.grey.shade500,
-              text: 'NID: ' + user.nid,
-              fontSize: 20.0,
-            ),
-            Form(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  ReUseableFormInputField(
-                    labelText: 'Username',
-                    controller: _usernameController,
+    return Consumer<UserProvider>(
+      builder: (__, dataProvider, _) {
+        User _user = dataProvider.getUserDetail;
+        _usernameController.text = _user.username;
+        _firstnameController.text = _user.firstName;
+        _lastnameController.text = _user.lastName;
+        return SingleChildScrollView(
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 30),
+            alignment: Alignment.center,
+            child: Column(
+              children: [
+                ReUseableCircularAvaterImage(
+                  imageLink: _user.image,
+                ),
+                SizedBox(height: 10.0),
+                ReadOnlyTextField(
+                  colors: Colors.teal.shade600,
+                  text: _user.email,
+                  fontSize: 25.0,
+                ),
+                SizedBox(height: 10.0),
+                ReadOnlyTextField(
+                  colors: Colors.grey.shade500,
+                  text: 'NID: ' + _user.nid,
+                  fontSize: 20.0,
+                ),
+                Form(
+                  key: _formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ReUseableFormInputField(
+                        labelText: 'Username',
+                        controller: _usernameController,
+                        onChanged: (value) {
+                          _user.username = _usernameController.text;
+                        },
+                      ),
+                      ReUseableFormInputField(
+                        labelText: 'First name',
+                        controller: _firstnameController,
+                        onSaved: (value) {
+                          _user.firstName = _firstnameController.text;
+                        },
+                        onChanged: (value) {
+                          _user.firstName = value;
+                        },
+                      ),
+                      ReUseableFormInputField(
+                        labelText: 'Last name',
+                        controller: _lastnameController,
+                        onChanged: (value) {
+                          _user.lastName = _lastnameController.text;
+                        },
+                      ),
+                      UserPermissions(user: _user),
+                      SizedBox(
+                        height: 20.0,
+                      ),
+                      ReUseableRoundedButton(
+                        buttonText: 'Update',
+                        onPressed: () {
+                          dataProvider.updateUserDetail(_user);
+                        },
+                      )
+                    ],
                   ),
-                  ReUseableFormInputField(
-                    labelText: 'First name',
-                    controller: _firstnameController,
-                  ),
-                  ReUseableFormInputField(
-                    labelText: 'Last name',
-                    controller: _lastnameController,
-                  ),
-                  UserPermissions(user: user),
-                  SizedBox(
-                    height: 20.0,
-                  ),
-                  ReUseableRoundedButton(
-                    buttonText: 'Update',
-                    onPressed: () {},
-                  )
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }

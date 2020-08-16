@@ -41,7 +41,7 @@ class AuthProvider with ChangeNotifier {
     @required User user,
     File image,
   }) async {
-    var resp = await ApIService().updateProfile(user, image);
+    var resp = await ApIService().updateProfile(user: user, image: image);
 
     if (resp.statusCode == 200) {
       _authUser = await UserProvider().fetchSingeUser(_authUser.id);
