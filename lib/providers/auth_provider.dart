@@ -7,6 +7,7 @@ import 'package:bdopsApp/services/userService.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart';
 import 'package:jwt_decode_token/jwt_decode_token.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthProvider with ChangeNotifier {
   User _authUser;
@@ -26,7 +27,6 @@ class AuthProvider with ChangeNotifier {
   }
 
   Future<bool> registerUser(User user) async {
-    print('Called');
     var resp = await ApIService().registerUser(user);
     if (resp.statusCode == 201) {
       return true;
@@ -42,7 +42,7 @@ class AuthProvider with ChangeNotifier {
     File image,
   }) async {
     var resp = await ApIService().updateProfile(user: user, image: image);
-
+    print(resp.statusCode);
     if (resp.statusCode == 200) {
       _authUser = await UserProvider().fetchSingeUser(_authUser.id);
     } else {
@@ -51,20 +51,29 @@ class AuthProvider with ChangeNotifier {
     return resp;
   }
 
-  void logoutUser() {
-    _setAuthUser(null);
-    _setTokens(null);
+  void logoutUser() async {
+    _authUser = null;
+    _tokens = null;
     _setMessage('You are being logged out.');
     notifyListeners();
+    SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
+    sharedPreferences.clear();
   }
 
   bool isUser() {
     return _authUser != null ? true : false;
   }
 
-  void _setTokens(value) {
+  void _setTokens(value) async {
     _tokens = value;
     notifyListeners();
+    _storeTokenLocally();
+  }
+
+  void _storeTokenLocally() async {
+    SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
+    sharedPreferences.setString('accessToken', _tokens.access);
+    sharedPreferences.setString('refreshToken', _tokens.refresh);
   }
 
   AuthTokens get getTokens {

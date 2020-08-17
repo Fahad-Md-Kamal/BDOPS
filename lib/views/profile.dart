@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'package:bdopsApp/models/user.dart';
 import 'package:bdopsApp/providers/auth_provider.dart';
-import 'package:bdopsApp/providers/user_provider.dart';
 import 'package:bdopsApp/widgets/readonly_text.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:bdopsApp/widgets/sidenav.dart';
@@ -53,9 +52,7 @@ class _ProfileState extends State<Profile> {
     _firstnameController.text = _user.firstName;
     _lastnameController.text = _user.lastName;
 
-    pr = ProgressDialog(
-      context,
-    );
+    pr = ProgressDialog(context);
     pr.style(message: 'Updating Profile');
 
     return Consumer<AuthProvider>(
@@ -193,8 +190,7 @@ class _ProfileState extends State<Profile> {
                       _user.lastName = _lastnameController.text;
                       StreamedResponse resp = await providerData.updateProfile(
                           user: _user, image: _image);
-                      if (resp.statusCode == 200) {
-                        pr.hide();
+                      if (resp.statusCode == 201) {
                         setState(() {
                           _image = null;
                         });
@@ -218,6 +214,7 @@ class _ProfileState extends State<Profile> {
                           fontSize: 16.0,
                         );
                       }
+                      pr.hide();
                     },
                   ),
                 ],

@@ -6,7 +6,6 @@ import 'package:bdopsApp/views/user_detail.dart';
 import 'package:bdopsApp/widgets/readonly_text.dart';
 import 'package:bdopsApp/widgets/sidenav.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 
@@ -19,7 +18,6 @@ class StaffView extends StatefulWidget {
 
 class _StaffViewState extends State<StaffView> {
   bool _searchaMode = false;
-  List<User> _userList = List<User>();
 
   @override
   void initState() {
@@ -29,104 +27,104 @@ class _StaffViewState extends State<StaffView> {
 
   @override
   Widget build(BuildContext context) {
-    setState(() {
-      _userList = Provider.of<UserProvider>(context).getUsersList;
-    });
-
-    return Consumer<UserProvider>(
-      builder: (__, providerData, _) => Scaffold(
-        appBar: AppBar(
-          title: _searchaMode == false
-              ? Text('User\s List')
-              : TextField(
-                  autofocus: true,
-                  cursorColor: Colors.white,
-                  onSubmitted: (String value) async {
-                    await showDialog<void>(
-                      context: context,
-                      builder: (BuildContext context) {
-                        return AlertDialog(
-                          title: const Text('Thanks!'),
-                          content: Text('You typed "$value".'),
-                          actions: <Widget>[
-                            FlatButton(
-                              onPressed: () {
-                                Navigator.pop(context);
-                              },
-                              child: const Text('OK'),
-                            ),
-                          ],
-                        );
-                      },
-                    );
-                  },
-                  style: TextStyle(
-                    color: Colors.white,
-                  ),
-                  decoration: InputDecoration(
-                    hintText: 'Search . . .',
-                    hintStyle: TextStyle(color: Colors.white),
-                    border: InputBorder.none,
-                  ),
-                ),
-          actions: [
-            _searchaMode == false
-                ? IconButton(
-                    onPressed: () {
-                      setState(() {
-                        _searchaMode = true;
-                      });
+    return Scaffold(
+      appBar: AppBar(
+        title: _searchaMode == false
+            ? Text('User\s List')
+            : TextField(
+                autofocus: true,
+                cursorColor: Colors.white,
+                onSubmitted: (String value) async {
+                  await showDialog<void>(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return AlertDialog(
+                        title: const Text('Thanks!'),
+                        content: Text('You typed "$value".'),
+                        actions: <Widget>[
+                          FlatButton(
+                            onPressed: () {
+                              Navigator.pop(context);
+                            },
+                            child: const Text('OK'),
+                          ),
+                        ],
+                      );
                     },
-                    icon: Icon(Icons.search),
-                  )
-                : IconButton(
-                    onPressed: () {
-                      setState(() {
-                        _searchaMode = false;
-                      });
-                    },
-                    icon: Icon(
-                      Icons.cancel,
-                      color: Colors.tealAccent,
-                    ),
-                  ),
-            RaisedButton.icon(
-              onPressed: () {
-                Navigator.pushNamed(context, RegisterView.viewName);
-              },
-              color: Colors.yellow.shade900,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(100.0),
-                  topLeft: Radius.circular(100.0),
-                ),
-              ),
-              icon: Icon(
-                Icons.add,
-                size: 25.0,
-                color: Colors.white,
-              ),
-              label: Text(
-                'Add User',
+                  );
+                },
                 style: TextStyle(
-                  fontSize: 15.0,
-                  fontWeight: FontWeight.bold,
                   color: Colors.white,
                 ),
+                decoration: InputDecoration(
+                  hintText: 'Search . . .',
+                  hintStyle: TextStyle(color: Colors.white),
+                  border: InputBorder.none,
+                ),
               ),
-            ),
-          ],
-        ),
-        drawer: AppSideNav(),
-        body: _userList == null
-            ? Container(
-                child: Center(
-                  child: SpinKitDoubleBounce(
-                    color: Colors.orange.shade900,
-                    size: 150.0,
+        actions: [
+          _searchaMode == false
+              ? IconButton(
+                  onPressed: () {
+                    setState(() {
+                      _searchaMode = true;
+                    });
+                  },
+                  icon: Icon(Icons.search),
+                )
+              : IconButton(
+                  onPressed: () {
+                    setState(() {
+                      _searchaMode = false;
+                    });
+                  },
+                  icon: Icon(
+                    Icons.cancel,
+                    color: Colors.tealAccent,
                   ),
                 ),
-              )
+          RaisedButton.icon(
+            onPressed: () {
+              Navigator.pushNamed(context, RegisterView.viewName);
+            },
+            color: Colors.yellow.shade900,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.only(
+                bottomLeft: Radius.circular(100.0),
+                topLeft: Radius.circular(100.0),
+              ),
+            ),
+            icon: Icon(
+              Icons.add,
+              size: 25.0,
+              color: Colors.white,
+            ),
+            label: Text(
+              'Add User',
+              style: TextStyle(
+                fontSize: 15.0,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+          ),
+        ],
+      ),
+      drawer: AppSideNav(),
+      body: UsersListView(),
+    );
+  }
+}
+
+class UsersListView extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Consumer<UserProvider>(
+      builder: (_, providerData, __) {
+        var _userList = providerData.getUsersList;
+
+        return _userList == null
+            ? Container()
             : ListView.builder(
                 padding: EdgeInsets.symmetric(vertical: 20.0),
                 itemCount: _userList.length,
@@ -188,9 +186,7 @@ class _StaffViewState extends State<StaffView> {
                                         NetworkImage(_userList[index].image),
                                   ),
                           ),
-                          SizedBox(
-                            width: 30.0,
-                          ),
+                          SizedBox(width: 30.0),
                           Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -198,9 +194,7 @@ class _StaffViewState extends State<StaffView> {
                                   text: _userList[index].email,
                                   fontSize: 18.0,
                                   colors: Colors.teal),
-                              SizedBox(
-                                height: 10.0,
-                              ),
+                              SizedBox(height: 10.0),
                               ReadOnlyTextField(
                                   text: _userList[index].nid,
                                   fontSize: 15.0,
@@ -212,8 +206,8 @@ class _StaffViewState extends State<StaffView> {
                     ),
                   );
                 },
-              ),
-      ),
+              );
+      },
     );
   }
 }

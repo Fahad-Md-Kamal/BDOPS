@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:bdopsApp/models/authData.dart';
 import 'package:bdopsApp/models/user.dart';
 import 'package:bdopsApp/services/userService.dart';
@@ -10,6 +12,7 @@ class UserProvider with ChangeNotifier {
   List<User> _usersList;
   String _errorMessage;
   ViewState _state = ViewState.Idle;
+  int _statusCode;
 
   Future<User> fetchSingeUser(int userId) async {
     setState(ViewState.Busy);
@@ -45,9 +48,18 @@ class UserProvider with ChangeNotifier {
       _setUsersList(userListFromJson(resp.body));
       return true;
     } else {
-      _setMessage(AuthError().decodeErrorMessage(resp));
+      _setMessage(jsonDecode(resp.body)['detail']);
+      _setStatusCode(resp.statusCode);
       return false;
     }
+  }
+
+  void _setStatusCode(value) {
+    _statusCode = value;
+  }
+
+  int get getStatusCode {
+    return _statusCode;
   }
 
   void _setUserDetail(data) {

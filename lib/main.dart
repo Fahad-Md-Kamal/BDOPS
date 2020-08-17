@@ -10,6 +10,9 @@ import 'package:provider/provider.dart';
 
 import 'providers/user_provider.dart';
 
+// TODO: Notify User's when logged out.
+// TODO: Notify User's for for profile and user detail update.
+
 void main() {
   runApp(
     MultiProvider(
