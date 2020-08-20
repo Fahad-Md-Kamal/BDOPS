@@ -1,9 +1,7 @@
-import 'dart:convert';
-
-import 'package:bdopsApp/models/authData.dart';
 import 'package:bdopsApp/models/user.dart';
-import 'package:bdopsApp/services/userService.dart';
+import 'package:bdopsApp/services/ApiService.dart';
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 enum ViewState { Busy, Idle }
 
@@ -12,54 +10,54 @@ class UserProvider with ChangeNotifier {
   List<User> _usersList;
   String _errorMessage;
   ViewState _state = ViewState.Idle;
-  int _statusCode;
 
   Future<User> fetchSingeUser(int userId) async {
-    setState(ViewState.Busy);
-
-    var resp = await ApIService().getAUser(userId);
-
-    setState(ViewState.Idle);
-
-    if (resp.statusCode == 200) {
-      var user = (userFromJson(resp.body));
-      _setUserDetail(user);
-      return user;
-    } else {
-      AuthError().decodeErrorMessage(resp);
+    _setState(ViewState.Busy);
+    try {
+      var response = await UserApiService().getUserDetail(userId);
+      _setUserDetail(User.fromJson(response.data));
+      return getUserDetail;
+    } catch (e) {
+      // TODO: Dynamic error message
+      _setMessage('Could not Fetch User');
+      _setState(ViewState.Idle);
       return null;
     }
   }
 
-  Future<bool> updateUserDetail(User user) async {
-    var resp = await ApIService().updateUserDetail(user: user);
-    if (resp.statusCode == 200) {
-      _setUserDetail(userFromJson(resp.body));
-      return true;
-    }
-    _setMessage(authErrorFromJson(resp.body));
-    return false;
-  }
+  Future<bool> updateUserDetail({@required User user}) async {
+    try {
+      _setState(ViewState.Busy);
+      var response = await UserApiService().updateProfile(user: user);
+      _setState(ViewState.Idle);
 
-  Future<bool> fetchUsersList() async {
-    var resp = await ApIService().getAllUsers();
-    if (resp.statusCode == 200) {
-      userListFromJson(resp.body);
-      _setUsersList(userListFromJson(resp.body));
+      _setUserDetail(User.fromJson(response.data));
+
       return true;
-    } else {
-      _setMessage(jsonDecode(resp.body)['detail']);
-      _setStatusCode(resp.statusCode);
+    } catch (e) {
+      // TODO: Dynamic Error message
+      _setMessage('Could not update profile');
       return false;
     }
   }
 
-  void _setStatusCode(value) {
-    _statusCode = value;
-  }
-
-  int get getStatusCode {
-    return _statusCode;
+  Future<bool> fetchUsersList() async {
+    _setState(ViewState.Busy);
+    try {
+      var response = await UserApiService().getAllUsers();
+      _setState(ViewState.Idle);
+      List<User> _users = [];
+      for (var item in response.data) {
+        _users.add(User.fromJson(item));
+      }
+      _setUsersList(_users);
+      return true;
+    } catch (e) {
+      //  TODO: Set error message dynamically;
+      _setMessage('Could not Fetch data');
+      _setState(ViewState.Idle);
+      return false;
+    }
   }
 
   void _setUserDetail(data) {
@@ -83,12 +81,12 @@ class UserProvider with ChangeNotifier {
 
   List<User> get getUsersList => _usersList;
 
-  void setState(ViewState viewState) {
+  void _setState(ViewState viewState) {
     _state = viewState;
     notifyListeners();
   }
 
-  ViewState get state => _state;
+  ViewState get getSate => _state;
 
   void toggleActive(User user) {
     user.isActive = !user.isActive;

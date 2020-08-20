@@ -2,29 +2,23 @@ import 'dart:convert';
 
 import 'package:http/http.dart';
 
-AuthTokens authTokensFromJson(String str) =>
-    AuthTokens.fromJson(json.decode(str));
-
-String authTokensToJson(AuthTokens data) => json.encode(data.toJson());
-
 class AuthTokens {
-  AuthTokens({
-    this.refresh,
-    this.access,
-  });
-
   String refresh;
   String access;
 
-  factory AuthTokens.fromJson(Map<String, dynamic> json) => AuthTokens(
-        refresh: json["refresh"] == null ? null : json["refresh"],
-        access: json["access"] == null ? null : json["access"],
-      );
+  AuthTokens({this.refresh, this.access});
 
-  Map<String, dynamic> toJson() => {
-        "refresh": refresh == null ? null : refresh,
-        "access": access == null ? null : access,
-      };
+  AuthTokens.fromJson(Map<String, dynamic> json) {
+    refresh = json['refresh'];
+    access = json['access'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['refresh'] = this.refresh;
+    data['access'] = this.access;
+    return data;
+  }
 }
 
 AuthError authErrorFromJson(String str) => AuthError.fromJson(json.decode(str));

@@ -1,8 +1,10 @@
-import 'package:bdopsApp/models/user.dart';
 import 'package:bdopsApp/providers/user_provider.dart';
+import 'package:bdopsApp/services/ApiService.dart';
 import 'package:bdopsApp/shared/ScreenArguments.dart';
+import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/views/registration.dart';
 import 'package:bdopsApp/views/user_detail.dart';
+import 'package:bdopsApp/widgets/api_fail_view.dart';
 import 'package:bdopsApp/widgets/readonly_text.dart';
 import 'package:bdopsApp/widgets/sidenav.dart';
 import 'package:flutter/material.dart';
@@ -124,7 +126,7 @@ class UsersListView extends StatelessWidget {
         var _userList = providerData.getUsersList;
 
         return _userList == null
-            ? Container()
+            ? ApiFailedData(message: providerData.getMessage)
             : ListView.builder(
                 padding: EdgeInsets.symmetric(vertical: 20.0),
                 itemCount: _userList.length,

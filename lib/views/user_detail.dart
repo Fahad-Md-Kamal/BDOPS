@@ -8,6 +8,7 @@ import 'package:bdopsApp/widgets/readonly_text.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
 class UserDetailView extends StatefulWidget {
@@ -120,14 +121,29 @@ class UserDetailForm extends StatelessWidget {
                           _user.lastName = _lastnameController.text;
                         },
                       ),
-                      UserPermissions(user: _user),
+                      _user.isAuthority == false
+                          ? Container()
+                          : UserPermissions(user: _user),
                       SizedBox(
                         height: 20.0,
                       ),
                       ReUseableRoundedButton(
                         buttonText: 'Update',
-                        onPressed: () {
-                          dataProvider.updateUserDetail(_user);
+                        onPressed: () async {
+                          var result = await dataProvider.updateUserDetail(
+                            user: _user,
+                          );
+                          if (result == true) {
+                            Fluttertoast.showToast(
+                              msg: 'User Detail Updated Successfully',
+                              toastLength: Toast.LENGTH_SHORT,
+                              gravity: ToastGravity.BOTTOM,
+                              timeInSecForIosWeb: 2,
+                              backgroundColor: Colors.green,
+                              textColor: Colors.white,
+                              fontSize: 16.0,
+                            );
+                          }
                         },
                       )
                     ],

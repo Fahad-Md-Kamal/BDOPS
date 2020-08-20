@@ -1,63 +1,87 @@
-import 'dart:convert';
 import 'dart:io';
 import 'package:bdopsApp/models/authData.dart';
 import 'package:bdopsApp/models/user.dart';
 import 'package:bdopsApp/providers/user_provider.dart';
-import 'package:bdopsApp/services/userService.dart';
+import 'package:bdopsApp/services/ApiService.dart';
 import 'package:flutter/foundation.dart';
-import 'package:http/http.dart';
 import 'package:jwt_decode_token/jwt_decode_token.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+enum ViewState { Busy, Idle }
 
 class AuthProvider with ChangeNotifier {
   User _authUser;
   AuthTokens _tokens;
   String _errorMessage;
-
-  Future<bool> loginUser(String email, String password) async {
-    var data = await ApIService().loginUser(email: email, password: password);
-    if (data.statusCode == 200) {
-      _setTokens(authTokensFromJson(data.body));
-      _setAuthUser(await UserProvider()
-          .fetchSingeUser(decodeJwt(_tokens.access)['user_id']));
-    } else {
-      AuthError().decodeErrorMessage(data);
-    }
-    return isUser();
-  }
+  ViewState _state = ViewState.Idle;
 
   Future<bool> registerUser(User user) async {
-    var resp = await ApIService().registerUser(user);
-    if (resp.statusCode == 201) {
+    try {
+      setState(ViewState.Busy);
+      var response = await UserApiService().registerUser(user);
+      setState(ViewState.Idle);
+
+      if (response.statusCode == 201) {
+        _setMessage('Go to your email to confirm the account');
+      }
       return true;
-    } else {
-      print(jsonDecode(resp.body));
-      // _setMessage(AuthError().decodeErrorMessage(resp));
+    } catch (e) {
+      // TODO: Dynamic Error message
+      _setMessage('Could not register this moment');
       return false;
     }
   }
 
-  Future<StreamedResponse> updateProfile({
+  Future<bool> loginUser(String email, String password) async {
+    try {
+      setState(ViewState.Busy);
+
+      var response = await UserApiService().loginUser(
+        email: email,
+        password: password,
+      );
+      setState(ViewState.Idle);
+      _setTokens(AuthTokens.fromJson(response.data));
+      _setAuthUser();
+      return true;
+    } catch (e) {
+      // TODO: set dynamic error message
+      _setMessage('Faild to login with the provided credentials');
+      return false;
+    }
+  }
+
+  Future<bool> updateProfile({
     @required User user,
     File image,
   }) async {
-    var resp = await ApIService().updateProfile(user: user, image: image);
-    print(resp.statusCode);
-    if (resp.statusCode == 200) {
-      _authUser = await UserProvider().fetchSingeUser(_authUser.id);
-    } else {
-      _setMessage('Could not Update Profile');
+    try {
+      await UserApiService().updateProfile(
+        user: user,
+        image: image,
+      );
+      _setAuthUser();
+      return true;
+    } catch (e) {
+      // TODO: Dynamic Error message
+      _setMessage('Could not update profile');
+      return false;
     }
-    return resp;
+  }
+
+  void _setAuthUser() async {
+    int userId = decodeJwt(_tokens.access)['user_id'];
+    _authUser = await UserProvider().fetchSingeUser(userId);
+    notifyListeners();
   }
 
   void logoutUser() async {
     _authUser = null;
     _tokens = null;
     _setMessage('You are being logged out.');
-    notifyListeners();
     SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
     sharedPreferences.clear();
+    notifyListeners();
   }
 
   bool isUser() {
@@ -66,23 +90,14 @@ class AuthProvider with ChangeNotifier {
 
   void _setTokens(value) async {
     _tokens = value;
-    notifyListeners();
-    _storeTokenLocally();
-  }
-
-  void _storeTokenLocally() async {
     SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
     sharedPreferences.setString('accessToken', _tokens.access);
     sharedPreferences.setString('refreshToken', _tokens.refresh);
+    notifyListeners();
   }
 
   AuthTokens get getTokens {
     return _tokens;
-  }
-
-  void _setAuthUser(value) {
-    _authUser = value;
-    notifyListeners();
   }
 
   User get getAuthUser {
@@ -97,4 +112,11 @@ class AuthProvider with ChangeNotifier {
   String get getMessage {
     return _errorMessage;
   }
+
+  void setState(ViewState viewState) {
+    _state = viewState;
+    notifyListeners();
+  }
+
+  ViewState get state => _state;
 }
