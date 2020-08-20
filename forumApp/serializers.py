@@ -1,10 +1,10 @@
-from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
-from usersApp.serializers import UserListSerializer
-from forumApp.commentAPI.serializers import CommentDetailSerializer
+from userApp.serializers import UserListSerializer
+from forumApp.commentApp.serializers import CommentDetailSerializer
 
-from coreApp.models import BlogPost, Comment
+from forumApp.models import BlogPost
+from forumApp.commentApp.models import Comment
 
 
 class BlogPostUserSerializer(serializers.HyperlinkedModelSerializer):
@@ -18,29 +18,33 @@ class BlogPostUserSerializer(serializers.HyperlinkedModelSerializer):
 
     class Meta:
         model = BlogPost
-        fields = (  'url',
-                    'id',
-                    'title',
-                    'content', 
-                    'content_image',
-                    'comments',
-                    'author')
+        fields = ('url',
+                  'id',
+                  'title',
+                  'content',
+                  'content_image',
+                  'comments',
+                  'author')
 
     def validate(self, data):
         if data.get('content') is None and data.get('content_image') is None:
-            raise serializers.ValidationError({'message':'No-content or Content image were provided'})
+            raise serializers.ValidationError(
+                {'message': 'No-content or Content image were provided'})
         return data
 
     def get_comments(self, obj):
-        request  = self.context.get('request')
+        request = self.context.get('request')
         comments = Comment.objects.filter(blog=obj, parent=None)
         data = {
             'total-replays': comments.count(),
-            'comments': CommentDetailSerializer(comments, many=True, context={'request':request}).data
+            'comments': CommentDetailSerializer(
+                comments,
+                many=True,
+                context={'request': request}
+            ).data
         }
         return data
 
-    
 
 class BlogPostAdminSerializer(BlogPostUserSerializer):
     '''
@@ -51,21 +55,24 @@ class BlogPostAdminSerializer(BlogPostUserSerializer):
 
     class Meta:
         model = BlogPost
-        fields = (  'url',
-                    'id', 
-                    'title',
-                    'content', 
-                    'content_image',
-                    'is_approved', 
-                    'author',
-                    'comments')
+        fields = ('url',
+                  'id',
+                  'title',
+                  'content',
+                  'content_image',
+                  'is_approved',
+                  'author',
+                  'comments')
 
     def get_comments(self, obj):
-        request  = self.context.get('request')
+        request = self.context.get('request')
         comments = Comment.objects.filter(blog=obj, parent=None)
         data = {
             'total-replays': Comment.objects.filter(blog=obj).count(),
-            'comments': CommentDetailSerializer(comments, many=True, context={'request':request}).data
+            'comments': CommentDetailSerializer(
+                comments,
+                many=True,
+                context={'request': request}
+            ).data
         }
         return data
-    

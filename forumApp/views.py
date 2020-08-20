@@ -1,6 +1,5 @@
-from django.shortcuts import render
 from rest_framework import generics
-from coreApp.models import BlogPost
+from forumApp.models import BlogPost
 from . import serializers
 
 
@@ -11,6 +10,7 @@ class BlogListAPIView(generics.ListAPIView):
     serializer_class = serializers.BlogPostUserSerializer
     queryset = BlogPost.objects.all()
 
+
 class BlogCreateAPIView(generics.CreateAPIView):
     '''
     Responsible for creating blog
@@ -20,7 +20,6 @@ class BlogCreateAPIView(generics.CreateAPIView):
 
     def perform_create(self, serializer):
         serializer.save(author=self.request.user)
-
 
 
 class BlogRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
