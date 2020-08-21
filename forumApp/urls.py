@@ -5,12 +5,12 @@ from forumApp import views
 
 urlpatterns = [
     path(
-        'blog-list',
+        'blog/list/',
         views.BlogListAPIView.as_view(),
         name='blogpost-list'
     ),
     path(
-        'write-blog',
+        'blog/write/',
         views.BlogCreateAPIView.as_view(),
         name='write-blog'
     ),
@@ -20,7 +20,7 @@ urlpatterns = [
         name='blogpost-detail'
     ),
     path(
-        'comment/',
+        'blog/comment/',
         include('forumApp.commentApp.urls')
     ),
 ]

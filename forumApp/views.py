@@ -7,7 +7,7 @@ class BlogListAPIView(generics.ListAPIView):
     '''
     Responsible for representing blog list view
     '''
-    serializer_class = serializers.BlogPostUserSerializer
+    serializer_class = serializers.BlogListSerializer
     queryset = BlogPost.objects.all()
 
 

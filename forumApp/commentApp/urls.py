@@ -5,7 +5,7 @@ from forumApp.commentApp import views
 
 urlpatterns = [
     path(
-        'create/',
+        'write/',
         views.CommentCreateAPIView.as_view(),
         name='comment'
     ),

@@ -1,7 +1,6 @@
 from django.contrib import admin
 
-from .models import BlogPost
-from forumApp.commentApp.models import Comment
+from .models import BlogPost, Comment
 
 
 @admin.register(BlogPost)

@@ -2,10 +2,10 @@ from rest_framework import serializers
 
 from userApp.serializers import UserListSerializer
 
-from forumApp.commentApp.models import Comment
+from forumApp.models import Comment
 
 
-class CommentCreateSerializer(serializers.HyperlinkedModelSerializer):
+class CommentCreateSerializer(serializers.ModelSerializer):
     '''
     Responsible for serializing Comments
     '''
@@ -20,12 +20,18 @@ class CommentCreateSerializer(serializers.HyperlinkedModelSerializer):
                   'parent',
                   'content')
 
+    # def validate_parent(self, value):
+    #     if value.blog.id != self.id:
+    #         raise serializers.ValidationError(
+    #             'Invalid comment creation attempt')
+    #     return value
+
 
 class CommentChildSerializer(serializers.HyperlinkedModelSerializer):
     '''
     Responsible for serializing Comments
     '''
-    # author = UserListSerializer(many=False, read_only=True)
+    author = UserListSerializer(many=False, read_only=True)
 
     class Meta:
         model = Comment
@@ -42,19 +48,14 @@ class CommentDetailSerializer(serializers.HyperlinkedModelSerializer):
     Responsible for serializing Comments
     '''
     author = UserListSerializer(many=False, read_only=True)
-    replies = serializers.SerializerMethodField()
+    replays = CommentChildSerializer(many=True)
 
     class Meta:
         model = Comment
         fields = ('url',
                   'id',
-                  'author',
                   'content',
                   'blog',
-                  'replies')
-
-    def get_replies(self, obj):
-        request = self.context.get('request')
-        comments = CommentChildSerializer(
-            obj.children(), many=True, context={'request': request}).data
-        return comments
+                  'author',
+                  'total_replays',
+                  'replays')

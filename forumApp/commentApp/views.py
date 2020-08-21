@@ -1,7 +1,7 @@
 from rest_framework import generics
 
 from forumApp.commentApp import serializers
-from forumApp.commentApp.models import Comment
+from forumApp.models import Comment
 
 
 class CommentCreateAPIView(generics.CreateAPIView):
@@ -23,7 +23,7 @@ class CommentListAPIView(generics.ListAPIView):
     queryset = Comment.objects.all()
 
 
-class CommentDetailAPIView(generics.RetrieveAPIView):
+class CommentDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
     '''
     Responsible for creating and showing list of comments.
     '''
