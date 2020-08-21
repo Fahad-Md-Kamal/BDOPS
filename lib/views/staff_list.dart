@@ -1,12 +1,10 @@
 import 'package:bdopsApp/providers/user_provider.dart';
-import 'package:bdopsApp/services/ApiService.dart';
 import 'package:bdopsApp/shared/ScreenArguments.dart';
-import 'package:bdopsApp/shared/const.dart';
+import 'package:bdopsApp/shared/sidenav.dart';
 import 'package:bdopsApp/views/registration.dart';
 import 'package:bdopsApp/views/user_detail.dart';
 import 'package:bdopsApp/widgets/api_fail_view.dart';
 import 'package:bdopsApp/widgets/readonly_text.dart';
-import 'package:bdopsApp/widgets/sidenav.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
@@ -26,6 +24,8 @@ class _StaffViewState extends State<StaffView> {
     super.initState();
     Future.microtask(() => context.read<UserProvider>().fetchUsersList());
   }
+
+  // TODO: Delete user from the list on Long press
 
   @override
   Widget build(BuildContext context) {

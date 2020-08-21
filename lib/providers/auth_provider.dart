@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:bdopsApp/models/authData.dart';
 import 'package:bdopsApp/models/user.dart';
 import 'package:bdopsApp/providers/user_provider.dart';
-import 'package:bdopsApp/services/ApiService.dart';
+import 'package:bdopsApp/services/users_api_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:jwt_decode_token/jwt_decode_token.dart';
 import 'package:shared_preferences/shared_preferences.dart';

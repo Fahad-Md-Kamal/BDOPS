@@ -1,5 +1,6 @@
 import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
+import 'package:bdopsApp/views/blogs_list.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:bdopsApp/views/login.dart';
 import 'package:bdopsApp/views/profile.dart';
@@ -152,6 +153,14 @@ class AppSideNav extends StatelessWidget {
             iconColor: Colors.teal,
             onPress: () {
               Navigator.of(context).pushReplacementNamed(StaffView.viewName);
+            },
+          ),
+          SideNavOption(
+            navName: 'Forum',
+            iconData: Icons.forum,
+            iconColor: Colors.teal,
+            onPress: () {
+              Navigator.of(context).pushReplacementNamed(BlogListView.viewName);
             },
           ),
         ],

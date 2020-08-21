@@ -1,10 +1,10 @@
 import 'dart:io';
 import 'package:bdopsApp/models/user.dart';
 import 'package:bdopsApp/providers/auth_provider.dart';
+import 'package:bdopsApp/shared/sidenav.dart';
 import 'package:bdopsApp/widgets/api_fail_view.dart';
 import 'package:bdopsApp/widgets/readonly_text.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
-import 'package:bdopsApp/widgets/sidenav.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';

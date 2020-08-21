@@ -1,7 +1,6 @@
 import 'package:bdopsApp/models/user.dart';
-import 'package:bdopsApp/services/ApiService.dart';
+import 'package:bdopsApp/services/users_api_service.dart';
 import 'package:flutter/foundation.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 enum ViewState { Busy, Idle }
 

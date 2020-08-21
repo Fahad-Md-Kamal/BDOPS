@@ -1,4 +1,6 @@
 import 'package:bdopsApp/providers/auth_provider.dart';
+import 'package:bdopsApp/providers/forum_provider.dart';
+import 'package:bdopsApp/views/blogs_list.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:bdopsApp/views/login.dart';
 import 'package:bdopsApp/views/profile.dart';
@@ -19,6 +21,7 @@ void main() {
       providers: [
         ChangeNotifierProvider<AuthProvider>(create: (_) => AuthProvider()),
         ChangeNotifierProvider<UserProvider>(create: (_) => UserProvider()),
+        ChangeNotifierProvider<ForumProvider>(create: (_) => ForumProvider()),
       ],
       child: Bdops(),
     ),
@@ -41,6 +44,7 @@ class Bdops extends StatelessWidget {
         Profile.viewName: (context) => Profile(),
         StaffView.viewName: (context) => StaffView(),
         UserDetailView.viewName: (context) => UserDetailView(),
+        BlogListView.viewName: (context) => BlogListView(),
       },
     );
   }

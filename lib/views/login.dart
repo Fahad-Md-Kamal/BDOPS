@@ -1,10 +1,8 @@
 import 'package:bdopsApp/providers/auth_provider.dart';
-import 'package:bdopsApp/providers/user_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:bdopsApp/widgets/form_inputfield.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
-import 'package:bdopsApp/widgets/sidenav.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:progress_dialog/progress_dialog.dart';
