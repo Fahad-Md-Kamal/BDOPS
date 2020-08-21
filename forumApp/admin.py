@@ -13,7 +13,7 @@ class BlogPostAdmin(admin.ModelAdmin):
 
 @admin.register(Comment)
 class BlogCommentAdmin(admin.ModelAdmin):
-    list_display = ('author',)
+    list_display = ('content',)
     list_filter = ('author',)
     search_fields = ('content',)
     ordering = ('timestamp',)

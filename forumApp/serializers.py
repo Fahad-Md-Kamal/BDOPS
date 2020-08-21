@@ -1,3 +1,5 @@
+from django.utils.timezone import now
+
 from rest_framework import serializers
 
 from userApp.serializers import UserListSerializer
@@ -39,6 +41,7 @@ class BlogPostAdminSerializer(BlogPostUserSerializer):
     Will be serializing blog post's data for Admin
     '''
     author = UserListSerializer(read_only=True)
+    posted_since = serializers.SerializerMethodField()
 
     class Meta:
         model = BlogPost
@@ -48,10 +51,15 @@ class BlogPostAdminSerializer(BlogPostUserSerializer):
                   'content',
                   'content_image',
                   'is_approved',
+                  'updated_on',
+                  'posted_since',
                   'author',
                   'total_comments',
                   'comments',
                   )
+
+    def get_posted_since(self, obj):
+        return (now() - obj.timestamp).days
 
 
 class BlogListSerializer(BlogPostUserSerializer):
@@ -68,4 +76,5 @@ class BlogListSerializer(BlogPostUserSerializer):
                   'content_image',
                   'total_comments',
                   'author',
-                  )
+                  'updated_on',
+                  'timestamp',)

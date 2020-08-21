@@ -17,7 +17,7 @@ class CommentCreateSerializer(serializers.ModelSerializer):
                   'id',
                   'author',
                   'blog',
-                  'parent',
+                  'parent_comment',
                   'content')
 
     # def validate_parent(self, value):
@@ -48,7 +48,7 @@ class CommentDetailSerializer(serializers.HyperlinkedModelSerializer):
     Responsible for serializing Comments
     '''
     author = UserListSerializer(many=False, read_only=True)
-    replays = CommentChildSerializer(many=True)
+    replies = CommentChildSerializer(many=True, required=False)
 
     class Meta:
         model = Comment
@@ -57,5 +57,5 @@ class CommentDetailSerializer(serializers.HyperlinkedModelSerializer):
                   'content',
                   'blog',
                   'author',
-                  'total_replays',
-                  'replays')
+                  'total_replies',
+                  'replies',)

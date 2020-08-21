@@ -41,7 +41,8 @@ class BlogPost(models.Model):
 
     @property
     def comments(self):
-        return Comment.objects.filter(blog=self.id, parent__isnull=True)
+        return Comment.objects.filter(blog=self.id,
+                                      parent_comment__isnull=True)
 
     @property
     def total_comments(self):
@@ -76,23 +77,23 @@ class Comment(models.Model):
     blog = models.ForeignKey(BlogPost,
                              on_delete=models.CASCADE,
                              related_name='blog_comment')
-    parent = models.ForeignKey('Comment',
-                               on_delete=models.CASCADE,
-                               related_name='parent_comment',
-                               null=True,
-                               blank=True)
+    parent_comment = models.ForeignKey('Comment',
+                                       on_delete=models.CASCADE,
+                                       related_name='comment_replies',
+                                       null=True,
+                                       blank=True)
     content = models.TextField(max_length=300, blank=True, null=True)
 
     updated = models.DateTimeField(auto_now=True)
     timestamp = models.DateTimeField(auto_now_add=True)
 
     @property
-    def replays(self):
-        return Comment.objects.filter(parent=self.id)
+    def replies(self):
+        return Comment.objects.filter(parent_comment=self.id)
 
     @property
-    def total_replays(self):
-        return Comment.objects.filter(parent=self.id).count()
+    def total_replies(self):
+        return Comment.objects.filter(parent_comment=self.id).count()
 
     def __str__(self):
         return self.content[:15]
