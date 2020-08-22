@@ -18,3 +18,14 @@ const TextStyle xSideNavTileText = TextStyle(
   fontWeight: FontWeight.bold,
   fontSize: 22.0,
 );
+
+class XLayoutDesignConsts {
+  static BoxShadow boxShadow() {
+    return BoxShadow(
+      color: Colors.grey.withOpacity(0.5),
+      blurRadius: 5,
+      spreadRadius: 0,
+      offset: Offset(-1, 5),
+    );
+  }
+}

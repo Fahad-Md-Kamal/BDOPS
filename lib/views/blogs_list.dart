@@ -1,5 +1,9 @@
+import 'package:bdopsApp/models/blog_data.dart';
 import 'package:bdopsApp/providers/forum_provider.dart';
+import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/shared/sidenav.dart';
+import 'package:bdopsApp/views/blog_detail.dart';
+import 'package:bdopsApp/widgets/api_fail_view.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -15,6 +19,7 @@ class _BlogListViewState extends State<BlogListView> {
   @override
   void initState() {
     super.initState();
+    Future.microtask(() => context.read<ForumProvider>().emptydata());
     Future.microtask(() => context.read<ForumProvider>().fetchAllBlogs());
   }
 
@@ -36,7 +41,7 @@ class _BlogListViewState extends State<BlogListView> {
                       return AlertDialog(
                         title: const Text('Thanks!'),
                         content: Text('You typed "$value".'),
-                        actions: <Widget>[
+                        actions: [
                           FlatButton(
                             onPressed: () {
                               Navigator.pop(context);
@@ -80,6 +85,7 @@ class _BlogListViewState extends State<BlogListView> {
                 ),
           RaisedButton.icon(
             onPressed: () {
+              // TODO: Blog Creation Form
               // Navigator.pushNamed(context, RegisterView.viewName);
             },
             color: Colors.yellow.shade900,
@@ -106,14 +112,145 @@ class _BlogListViewState extends State<BlogListView> {
         ],
       ),
       drawer: AppSideNav(),
-      // body: UsersListView(),
+      body: BlogPostListView(),
     );
   }
 }
 
-class ToggleAbleAppBar extends StatelessWidget {
+String imgUrl =
+    'https://lh3.googleusercontent.com/a-/AOh14GhUT0Fa_KLh3ZrHazptoBeI_K7ABOh6XWoXkDPh=s88';
+
+class BlogPostListView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return AppBar();
+    return Consumer<ForumProvider>(
+      builder: (_, providerData, __) {
+        var _blogPostList = providerData.getBlogList;
+        return _blogPostList == null
+            ? ApiFailedData(message: providerData.getMessge)
+            : ListView.builder(
+                padding: EdgeInsets.symmetric(vertical: 20.0),
+                itemCount: _blogPostList.length,
+                itemBuilder: (context, index) {
+                  BlogPost blogPost = _blogPostList[index];
+                  return GestureDetector(
+                    onTap: () {
+                      Navigator.pushNamed(context, BlogPostDetailView.viewName);
+                    },
+                    child: Container(
+                      margin: EdgeInsets.symmetric(
+                        horizontal: 10.0,
+                        vertical: 5.0,
+                      ),
+                      child: Card(
+                        elevation: 3.0,
+                        child: Column(
+                          children: [
+                            Row(
+                              children: [
+                                Container(
+                                  padding: EdgeInsets.all(6.0),
+                                  margin: EdgeInsets.only(right: 20.0),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(80.0),
+                                    boxShadow: [
+                                      BoxShadow(
+                                          color: Colors.teal.withOpacity(.2),
+                                          blurRadius: 10,
+                                          spreadRadius: 0.1,
+                                          offset: Offset(0, 1)),
+                                    ],
+                                  ),
+                                  child: CircleAvatar(
+                                    backgroundImage:
+                                        NetworkImage(blogPost.author.image),
+                                    radius: 30.0,
+                                  ),
+                                ),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      blogPost.author.email,
+                                      style: xAppBardTitle.copyWith(
+                                        fontSize: 15.0,
+                                        color: Colors.teal.shade800,
+                                      ),
+                                    ),
+                                    Text(
+                                      blogPost.timestamp,
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                            PostSeperator(),
+                            Text(
+                              blogPost.title,
+                              style: xAppBardTitle.copyWith(
+                                fontSize: 18.0,
+                                color: Colors.orange.shade600,
+                              ),
+                            ),
+                            PostSeperator(),
+                            blogPost.contentImage != null
+                                ? Column(
+                                    children: <Widget>[
+                                      Container(
+                                        margin: EdgeInsets.symmetric(
+                                            vertical: 5.0, horizontal: 5.0),
+                                        child: Image.network(
+                                            blogPost.contentImage),
+                                      ),
+                                    ],
+                                  )
+                                : Container(),
+                            blogPost.content != null
+                                ? Container(
+                                    padding: const EdgeInsets.all(10.0),
+                                    margin: EdgeInsets.symmetric(vertical: 5.0),
+                                    child: Text(blogPost.content),
+                                  )
+                                : Container(),
+                            blogPost.totalComments > 0
+                                ? Container(
+                                    padding: EdgeInsets.only(
+                                        right: 20.0, bottom: 5.0),
+                                    alignment: Alignment.topRight,
+                                    child: Text(
+                                      'Replies ( ${blogPost.totalComments.toString()} )',
+                                      style: xAppBardTitle.copyWith(
+                                        fontSize: 15.0,
+                                        color: Colors.orange.shade700,
+                                      ),
+                                    ),
+                                  )
+                                : Container(),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              );
+      },
+    );
+  }
+}
+
+class PostSeperator extends StatelessWidget {
+  const PostSeperator({
+    Key key,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Divider(
+      color: Colors.grey.shade400,
+      thickness: 1.0,
+      indent: 5,
+      height: 10,
+      endIndent: 5,
+    );
   }
 }
