@@ -73,6 +73,7 @@ class BlogListSerializer(BlogPostUserSerializer):
         fields = ('url',
                   'id',
                   'title',
+                  'content',
                   'content_image',
                   'total_comments',
                   'author',
