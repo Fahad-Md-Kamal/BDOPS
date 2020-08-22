@@ -16,10 +16,24 @@ class ForumProvider with ChangeNotifier {
           _setBlogList(BlogPost.fromJson(blogPost));
         },
       );
-      _setErrorMessage('Data loaded successfully');
+      _setMessage('Data loaded successfully');
       return true;
     } catch (e) {
-      _setErrorMessage('Could not fetch data');
+      _setMessage('Could not fetch data');
+      return false;
+    }
+  }
+
+  Future<bool> fetchSingleBlog(blogId) async {
+    try {
+      var response = await ForumApiService().getAPost(blogId);
+
+      _setBlogDetail(BlogPost.fromJson(response.data));
+
+      _setMessage('Blog Detail Fetched');
+      return true;
+    } catch (e) {
+      _setMessage('Could not fetch data');
       return false;
     }
   }
@@ -30,12 +44,19 @@ class ForumProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  void _setBlogDetail(value) {
+    _blogPostDetail = value;
+    notifyListeners();
+  }
+
+  BlogPost get getBlogPostDetail => _blogPostDetail;
+
   void _setBlogList(value) {
     _blogPostList.add(value);
     notifyListeners();
   }
 
-  void _setErrorMessage(value) {
+  void _setMessage(value) {
     _errorMessage = value;
     notifyListeners();
   }

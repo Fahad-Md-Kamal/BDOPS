@@ -85,6 +85,8 @@ class _BlogListViewState extends State<BlogListView> {
                 ),
           RaisedButton.icon(
             onPressed: () {
+              // Provider.of<ForumProvider>(context, listen: false)
+              //     .fetchSingleBlog();
               // TODO: Blog Creation Form
               // Navigator.pushNamed(context, RegisterView.viewName);
             },
@@ -132,9 +134,10 @@ class BlogPostListView extends StatelessWidget {
                 padding: EdgeInsets.symmetric(vertical: 20.0),
                 itemCount: _blogPostList.length,
                 itemBuilder: (context, index) {
-                  BlogPost blogPost = _blogPostList[index];
+                  BlogPost _blogPost = _blogPostList[index];
                   return GestureDetector(
                     onTap: () {
+                      providerData.fetchSingleBlog(_blogPost.id);
                       Navigator.pushNamed(context, BlogPostDetailView.viewName);
                     },
                     child: Container(
@@ -163,7 +166,7 @@ class BlogPostListView extends StatelessWidget {
                                   ),
                                   child: CircleAvatar(
                                     backgroundImage:
-                                        NetworkImage(blogPost.author.image),
+                                        NetworkImage(_blogPost.author.image),
                                     radius: 30.0,
                                   ),
                                 ),
@@ -171,14 +174,14 @@ class BlogPostListView extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      blogPost.author.email,
+                                      _blogPost.author.email,
                                       style: xAppBardTitle.copyWith(
                                         fontSize: 15.0,
                                         color: Colors.teal.shade800,
                                       ),
                                     ),
                                     Text(
-                                      blogPost.timestamp,
+                                      _blogPost.timestamp,
                                     ),
                                   ],
                                 ),
@@ -186,39 +189,39 @@ class BlogPostListView extends StatelessWidget {
                             ),
                             PostSeperator(),
                             Text(
-                              blogPost.title,
+                              _blogPost.title,
                               style: xAppBardTitle.copyWith(
                                 fontSize: 18.0,
                                 color: Colors.orange.shade600,
                               ),
                             ),
                             PostSeperator(),
-                            blogPost.contentImage != null
+                            _blogPost.contentImage != null
                                 ? Column(
                                     children: <Widget>[
                                       Container(
                                         margin: EdgeInsets.symmetric(
                                             vertical: 5.0, horizontal: 5.0),
                                         child: Image.network(
-                                            blogPost.contentImage),
+                                            _blogPost.contentImage),
                                       ),
                                     ],
                                   )
                                 : Container(),
-                            blogPost.content != null
+                            _blogPost.content != null
                                 ? Container(
                                     padding: const EdgeInsets.all(10.0),
                                     margin: EdgeInsets.symmetric(vertical: 5.0),
-                                    child: Text(blogPost.content),
+                                    child: Text(_blogPost.content),
                                   )
                                 : Container(),
-                            blogPost.totalComments > 0
+                            _blogPost.totalComments > 0
                                 ? Container(
                                     padding: EdgeInsets.only(
                                         right: 20.0, bottom: 5.0),
                                     alignment: Alignment.topRight,
                                     child: Text(
-                                      'Replies ( ${blogPost.totalComments.toString()} )',
+                                      'Replies ( ${_blogPost.totalComments.toString()} )',
                                       style: xAppBardTitle.copyWith(
                                         fontSize: 15.0,
                                         color: Colors.orange.shade700,
