@@ -27,7 +27,7 @@ class BlogPostUserSerializer(serializers.HyperlinkedModelSerializer):
                   'author',
                   'total_comments',
                   'comments',
-                  )
+                  'timestamp',)
 
     def validate(self, data):
         if data.get('content') is None and data.get('content_image') is None:
@@ -56,7 +56,7 @@ class BlogPostAdminSerializer(BlogPostUserSerializer):
                   'author',
                   'total_comments',
                   'comments',
-                  )
+                  'timestamp',)
 
     def get_posted_since(self, obj):
         return (now() - obj.timestamp).days

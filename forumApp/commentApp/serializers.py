@@ -39,6 +39,7 @@ class CommentChildSerializer(serializers.HyperlinkedModelSerializer):
                   'id',
                   'content',
                   'blog',
+                  'parent_comment',
                   'author',
                   'blog',)
 
@@ -56,6 +57,7 @@ class CommentDetailSerializer(serializers.HyperlinkedModelSerializer):
                   'id',
                   'content',
                   'blog',
+                  'parent_comment',
                   'author',
                   'total_replies',
                   'replies',)
