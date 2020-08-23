@@ -19,6 +19,11 @@ const TextStyle xSideNavTileText = TextStyle(
   fontSize: 22.0,
 );
 
+const xHighligtedText = TextStyle(
+  color: Colors.teal,
+  fontWeight: FontWeight.w600,
+);
+
 class XLayoutDesignConsts {
   static BoxShadow boxShadow() {
     return BoxShadow(
@@ -26,6 +31,23 @@ class XLayoutDesignConsts {
       blurRadius: 5,
       spreadRadius: 0,
       offset: Offset(-1, 5),
+    );
+  }
+}
+
+class ReUseAbleSeperator extends StatelessWidget {
+  const ReUseAbleSeperator({
+    Key key,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Divider(
+      color: Colors.grey.shade400,
+      thickness: 1.0,
+      indent: 5,
+      height: 10,
+      endIndent: 5,
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:bdopsApp/models/blog_data.dart';
+import 'package:bdopsApp/models/comments.dart';
 import 'package:bdopsApp/services/forum_api_service.dart';
 import 'package:flutter/widgets.dart';
 
@@ -6,6 +7,9 @@ class ForumProvider with ChangeNotifier {
   String _errorMessage;
   BlogPost _blogPostDetail = BlogPost();
   List<BlogPost> _blogPostList = [];
+
+  CommentModel _commentDetail = CommentModel();
+  List<CommentModel> _commentList = [];
 
   Future<bool> fetchAllBlogs() async {
     try {
@@ -25,10 +29,16 @@ class ForumProvider with ChangeNotifier {
   }
 
   Future<bool> fetchSingleBlog(blogId) async {
+    List<CommentModel> comments = [];
     try {
       var response = await ForumApiService().getAPost(blogId);
 
-      _setBlogDetail(BlogPost.fromJson(response.data));
+      BlogPost _blog = (BlogPost.fromJson(response.data));
+      for (var comment in _blog.comments) {
+        comments.add(comment);
+      }
+      _setBlogDetail(_blog);
+      _setCommenList(comments);
 
       _setMessage('Blog Detail Fetched');
       return true;
@@ -43,6 +53,14 @@ class ForumProvider with ChangeNotifier {
     _blogPostList.clear();
     notifyListeners();
   }
+
+  void _setCommenList(value) {
+    _commentList = value;
+
+    notifyListeners();
+  }
+
+  List<CommentModel> get getCommentList => _commentList;
 
   void _setBlogDetail(value) {
     _blogPostDetail = value;

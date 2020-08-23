@@ -5,6 +5,7 @@ import 'package:bdopsApp/shared/sidenav.dart';
 import 'package:bdopsApp/views/blog_detail.dart';
 import 'package:bdopsApp/widgets/api_fail_view.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 
 class BlogListView extends StatefulWidget {
@@ -164,11 +165,17 @@ class BlogPostListView extends StatelessWidget {
                                           offset: Offset(0, 1)),
                                     ],
                                   ),
-                                  child: CircleAvatar(
-                                    backgroundImage:
-                                        NetworkImage(_blogPost.author.image),
-                                    radius: 30.0,
-                                  ),
+                                  child: _blogPost.author.image == null
+                                      ? Icon(
+                                          FontAwesomeIcons.userCircle,
+                                          size: 55.0,
+                                          color: Colors.teal,
+                                        )
+                                      : CircleAvatar(
+                                          backgroundImage: NetworkImage(
+                                              _blogPost.author.image),
+                                          radius: 30.0,
+                                        ),
                                 ),
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -187,7 +194,7 @@ class BlogPostListView extends StatelessWidget {
                                 ),
                               ],
                             ),
-                            PostSeperator(),
+                            ReUseAbleSeperator(),
                             Text(
                               _blogPost.title,
                               style: xAppBardTitle.copyWith(
@@ -195,7 +202,7 @@ class BlogPostListView extends StatelessWidget {
                                 color: Colors.orange.shade600,
                               ),
                             ),
-                            PostSeperator(),
+                            ReUseAbleSeperator(),
                             _blogPost.contentImage != null
                                 ? Column(
                                     children: <Widget>[
@@ -237,23 +244,6 @@ class BlogPostListView extends StatelessWidget {
                 },
               );
       },
-    );
-  }
-}
-
-class PostSeperator extends StatelessWidget {
-  const PostSeperator({
-    Key key,
-  }) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return Divider(
-      color: Colors.grey.shade400,
-      thickness: 1.0,
-      indent: 5,
-      height: 10,
-      endIndent: 5,
     );
   }
 }

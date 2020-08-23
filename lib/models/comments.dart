@@ -8,6 +8,7 @@ class CommentModel {
   String parentComment;
   User author;
   int totalReplies;
+
   List<Reply> replies;
 
   CommentModel(
