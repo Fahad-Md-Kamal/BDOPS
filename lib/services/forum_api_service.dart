@@ -41,12 +41,14 @@ class ForumApiService {
     );
   }
 
-  Future<http_dio.Response> updateBlogPost(
-      {@required BlogPost blogPost, File image}) async {
+  Future<http_dio.Response> updateBlogPost({
+    @required BlogPost blogPost,
+    File image,
+  }) async {
     final preferences = await SharedPreferences.getInstance();
     http_dio.FormData formData = http_dio.FormData.fromMap(
       {
-        // 'title': blogPost.title,
+        'title': blogPost.title,
         'content': blogPost.content,
         'content_image': image == null
             ? null

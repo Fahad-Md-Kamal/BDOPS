@@ -40,7 +40,6 @@ class _LoginViewState extends State<LoginView> {
           style: xAppBardTitle,
         ),
       ),
-      // drawer: AppSideNav(),
       body: Consumer<AuthProvider>(
         builder: (context, providerData, _) => Container(
           padding: EdgeInsets.symmetric(
@@ -113,8 +112,11 @@ class _LoginViewState extends State<LoginView> {
                                               Colors.green.shade700,
                                           textColor: Colors.white,
                                           fontSize: 16.0),
-                                      Navigator.pushReplacementNamed(
-                                          context, ClusterView.viewName),
+                                      Navigator.of(context)
+                                          .pushNamedAndRemoveUntil(
+                                        ClusterView.viewName,
+                                        (route) => false,
+                                      )
                                     }
                                   : {
                                       pr.hide(),

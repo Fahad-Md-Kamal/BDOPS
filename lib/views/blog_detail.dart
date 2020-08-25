@@ -4,9 +4,10 @@ import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/providers/forum_provider.dart';
 import 'package:bdopsApp/shared/ScreenArguments.dart';
 import 'package:bdopsApp/shared/const.dart';
+import 'package:bdopsApp/shared/sidenav.dart';
 import 'package:bdopsApp/views/blog_form.dart';
+import 'package:bdopsApp/views/blog_update_form.dart';
 import 'package:bdopsApp/views/blogs_list.dart';
-import 'package:bdopsApp/widgets/two_button_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -132,37 +133,41 @@ class BlogHeaderSection extends StatelessWidget {
                 Text(_blogDetail.timestamp),
               ],
             ),
-            (_authUser != null && _authUser.id == _blogDetail.author.id) ||
-                    (_authUser != null && _authUser.isStaff == true)
-                ? IconButton(
-                    icon: Icon(Icons.more_vert),
-                    onPressed: () async {
-                      await showDialog<void>(
-                        context: context,
-                        builder: (BuildContext context) {
-                          return TwoButtonConfirmationDialog(
-                            dialogTitle: 'Please Select an action',
-                            redBtnTitle: 'Delete Post',
-                            tealBtnTitle: 'Update Post',
-                            redBtnOnpress: () async {
-                              Provider.of<ForumProvider>(
-                                context,
-                                listen: false,
-                              ).deleteBlogPost(_blogDetail.id);
-                            },
-                            tealBtnOnpress: () {
-                              Navigator.pushNamed(
-                                context,
-                                BlogPostCreateView.viewName,
-                                arguments: ScreenArguments(update: true),
-                              );
-                            },
-                          );
-                        },
-                      );
-                    },
-                  )
-                : Container(width: 100),
+            // (_authUser != null && _authUser.id == _blogDetail.author.id) ||
+            //         (_authUser != null && _authUser.isStaff == true)
+            //     ?
+            Row(
+              children: [
+                IconButton(
+                  icon: Icon(
+                    FontAwesomeIcons.edit,
+                    color: Colors.teal,
+                  ),
+                  onPressed: () {
+                    Navigator.pushNamed(
+                      context,
+                      BlogPostUpdateView.viewName,
+                    );
+                  },
+                ),
+                IconButton(
+                  icon: Icon(
+                    FontAwesomeIcons.trash,
+                    color: Colors.red,
+                  ),
+                  onPressed: () {
+                    Provider.of<ForumProvider>(context, listen: false)
+                        .deleteBlogPost(_blogDetail.id);
+                    Navigator.pushReplacementNamed(
+                      context,
+                      BlogListView.viewName,
+                    );
+                  },
+                ),
+                SizedBox(width: 10.0),
+              ],
+            )
+            // : Container(width: 100),
           ],
         );
       },
@@ -194,7 +199,7 @@ class CommentsSection extends StatelessWidget {
               margin: EdgeInsets.symmetric(horizontal: 10.0, vertical: 5.0),
               elevation: 10.0,
               child: Padding(
-                padding: const EdgeInsets.all(8.0),
+                padding: EdgeInsets.all(8.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -274,7 +279,7 @@ class CommentWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 30.0),
+      padding: EdgeInsets.only(left: 30.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[

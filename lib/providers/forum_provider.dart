@@ -56,7 +56,9 @@ class ForumProvider with ChangeNotifier {
         blogPost: blogPost,
         image: image,
       );
-      _setBlogDetail(BlogPost.fromJson(response.data));
+      var blog = BlogPost.fromJson(response.data);
+      _setBlogDetail(blog);
+      _addPostToList(blog);
       return true;
     } catch (e) {
       _setMessage('Could not Create Blog post because of $e');
@@ -71,7 +73,9 @@ class ForumProvider with ChangeNotifier {
         blogPost: blogPost,
         image: image,
       );
-      _setBlogDetail(BlogPost.fromJson(response.data));
+      var post = BlogPost.fromJson(response.data);
+      _setBlogDetail(post);
+      _deletePostFromList(post);
       return true;
     } catch (e) {
       _setMessage('Could not Update Blog post because of $e');
@@ -103,6 +107,21 @@ class ForumProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  void _deletePostFromList(BlogPost blogPost) {
+    BlogPost _blog = _blogPostList.firstWhere(
+      (element) => element.id == blogPost.id,
+    );
+    int idx = _blogPostList.indexOf(_blog);
+    _blogPostList.removeAt(idx);
+    _blogPostList.insert(idx, blogPost);
+    notifyListeners();
+  }
+
+  void _addPostToList(BlogPost blogPost) {
+    _blogPostList.add(blogPost);
+    notifyListeners();
+  }
+
   List<CommentModel> get getCommentList => _commentList;
 
   void _setBlogDetail(value) {
@@ -125,18 +144,3 @@ class ForumProvider with ChangeNotifier {
   List<BlogPost> get getBlogList => _blogPostList;
   String get getMessge => _errorMessage;
 }
-
-// data.forEach(
-//       (element) {
-//         print(BlogPost.fromJson(element).totalComments);
-//         // for (CommentModel c in BlogPost.fromJson(element).comments) {
-//         //   print('Comment id: ------ ' + c.id.toString());
-//         //   print('Comment content: ------ ' + c.content);
-//         //   print('Commentor : ------ ' + c.author.email);
-//         //   for (Reply r in c.replies) {
-//         //     print('Replay content: ------ ' + r.content);
-//         //     print('Replayor : ------ ' + r.author.email);
-//         //   }
-//         // }
-//       },
-//     );

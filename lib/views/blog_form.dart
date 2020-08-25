@@ -4,25 +4,14 @@ import 'package:bdopsApp/models/blog_data.dart';
 import 'package:bdopsApp/providers/forum_provider.dart';
 import 'package:bdopsApp/shared/ScreenArguments.dart';
 import 'package:bdopsApp/shared/const.dart';
+import 'package:bdopsApp/shared/sidenav.dart';
+import 'package:bdopsApp/views/blog_detail.dart';
 import 'package:bdopsApp/views/blogs_list.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
-
-// class BlogCreateView extends StatefulWidget {
-//   static const viewName = 'BlogCreateView';
-//   @override
-//   _BlogCreateViewState createState() => _BlogCreateViewState();
-// }
-
-// class _BlogCreateViewState extends State<BlogCreateView> {
-//   @override
-//   Widget build(BuildContext context) {
-//     return Container();
-//   }
-// }
 
 class BlogPostCreateView extends StatefulWidget {
   static const viewName = 'BlogPostCreateView';
@@ -32,12 +21,8 @@ class BlogPostCreateView extends StatefulWidget {
 }
 
 class _BlogPostCreateViewState extends State<BlogPostCreateView> {
-  bool _isUpdating = false;
   BlogPost _blogPost = BlogPost();
-  String _imageUrl;
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  TextEditingController _titleCtrl = TextEditingController();
-  TextEditingController _contentCtrl = TextEditingController();
 
   final picker = ImagePicker();
 
@@ -52,14 +37,6 @@ class _BlogPostCreateViewState extends State<BlogPostCreateView> {
 
   @override
   Widget build(BuildContext context) {
-    ScreenArguments _arguments = ModalRoute.of(context).settings.arguments;
-    if (_arguments != null) {
-      _blogPost = Provider.of<ForumProvider>(context).getBlogPostDetail;
-      _titleCtrl.text = _blogPost.title;
-      _contentCtrl.text = _blogPost.content;
-      _imageUrl = _blogPost.contentImage;
-      _isUpdating = true;
-    }
     return Scaffold(
       appBar: AppBar(
         elevation: 10,
@@ -75,7 +52,6 @@ class _BlogPostCreateViewState extends State<BlogPostCreateView> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 TextFormField(
-                  controller: _titleCtrl,
                   autofocus: true,
                   decoration: InputDecoration(
                     labelText: '* Blog Title',
@@ -93,7 +69,6 @@ class _BlogPostCreateViewState extends State<BlogPostCreateView> {
                 ),
                 SizedBox(height: 20.0),
                 TextFormField(
-                  controller: _contentCtrl,
                   keyboardType: TextInputType.multiline,
                   maxLines: null,
                   decoration: InputDecoration(
@@ -122,9 +97,7 @@ class _BlogPostCreateViewState extends State<BlogPostCreateView> {
                               color: Colors.white,
                             ),
                             label: Text(
-                              _imageUrl == null
-                                  ? 'Attach Image'
-                                  : 'Change Image',
+                              'Attach Image',
                               style: xAppBardTitle.copyWith(
                                 color: Colors.white,
                                 fontSize: 18.0,
@@ -143,9 +116,7 @@ class _BlogPostCreateViewState extends State<BlogPostCreateView> {
                               color: Colors.white,
                             ),
                             label: Text(
-                              _imageUrl == null
-                                  ? 'Remove Image'
-                                  : 'Keep Previous',
+                              'Remove Image',
                               style: xAppBardTitle.copyWith(
                                 color: Colors.white,
                                 fontSize: 18.0,
@@ -154,43 +125,24 @@ class _BlogPostCreateViewState extends State<BlogPostCreateView> {
                             color: Colors.orange.shade500,
                           ),
                     SizedBox(height: 10.0),
-                    _isUpdating == false
-                        ? _image == null
-                            ? Container(
-                                alignment: Alignment.center,
-                                child: Icon(Icons.image,
-                                    size: 100, color: Colors.grey.shade300),
-                              )
-                            : Center(
-                                child: Image(
-                                  image: FileImage(_image),
-                                ),
-                              )
-                        : _image == null && _imageUrl == null
-                            ? Container(
-                                alignment: Alignment.center,
-                                child: Icon(Icons.image,
-                                    size: 100, color: Colors.grey.shade300),
-                              )
-                            : _image == null
-                                ? Center(
-                                    child: Image(
-                                      image:
-                                          NetworkImage(_blogPost.contentImage),
-                                    ),
-                                  )
-                                : Center(
-                                    child: Image(
-                                      image: FileImage(_image),
-                                    ),
-                                  ),
+                    _image == null
+                        ? Container(
+                            alignment: Alignment.center,
+                            child: Icon(Icons.image,
+                                size: 100, color: Colors.grey.shade300),
+                          )
+                        : Center(
+                            child: Image(
+                              image: FileImage(_image),
+                            ),
+                          )
                   ],
                 ),
                 SizedBox(height: 50.0),
                 Consumer<ForumProvider>(
                   builder: (_, providerFunction, __) {
                     return ReUseableRoundedButton(
-                      buttonText: _isUpdating == true ? 'Update' : 'Submit',
+                      buttonText: 'Submit',
                       onPressed: () async {
                         bool result;
 
@@ -198,17 +150,10 @@ class _BlogPostCreateViewState extends State<BlogPostCreateView> {
                           return;
                         }
                         _formKey.currentState.save();
-                        if (_isUpdating == false) {
-                          result = await providerFunction.createABlogPost(
-                            _blogPost,
-                            _image,
-                          );
-                        } else {
-                          result = await providerFunction.updateBlogPost(
-                            _blogPost,
-                            _image,
-                          );
-                        }
+                        result = await providerFunction.createABlogPost(
+                          _blogPost,
+                          _image,
+                        );
                         if (result == true) {
                           setState(() {
                             _image = null;
@@ -225,6 +170,10 @@ class _BlogPostCreateViewState extends State<BlogPostCreateView> {
                           textColor: Colors.white,
                           fontSize: 16.0,
                         );
+                        Navigator.pushReplacementNamed(
+                          context,
+                          BlogPostDetailView.viewName,
+                        );
                       },
                     );
                   },
@@ -237,34 +186,3 @@ class _BlogPostCreateViewState extends State<BlogPostCreateView> {
     );
   }
 }
-
-//  _isUpdating == true
-//                         ? _imageUrl == null && _image == null
-//                             ? Container(
-//                                 alignment: Alignment.center,
-//                                 child: Icon(Icons.image,
-//                                     size: 100, color: Colors.grey.shade300),
-//                               )
-//                             : _imageUrl == null && _image != null
-//                                 ? Center(
-//                                     child: Image(
-//                                       image: FileImage(_image),
-//                                     ),
-//                                   )
-//                                 : Center(
-//                                     child: Image(
-//                                       image:
-//                                           NetworkImage(_blogPost.contentImage),
-//                                     ),
-//                                   )
-//                         : _image == null
-//                             ? Container(
-//                                 alignment: Alignment.center,
-//                                 child: Icon(Icons.image,
-//                                     size: 100, color: Colors.grey.shade300),
-//                               )
-//                             : Center(
-//                                 child: Image(
-//                                   image: FileImage(_image),
-//                                 ),
-//                               ),

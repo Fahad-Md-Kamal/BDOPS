@@ -163,7 +163,10 @@ class BlogPostListView extends StatelessWidget {
                   return GestureDetector(
                     onTap: () {
                       providerData.fetchSingleBlog(_blogPost.id);
-                      Navigator.pushNamed(context, BlogPostDetailView.viewName);
+                      Navigator.pushNamed(
+                        context,
+                        BlogPostDetailView.viewName,
+                      );
                     },
                     child: Container(
                       margin: EdgeInsets.symmetric(
