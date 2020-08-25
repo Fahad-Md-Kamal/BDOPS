@@ -1,8 +1,11 @@
 import 'package:bdopsApp/models/blog_data.dart';
+import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/providers/forum_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/shared/sidenav.dart';
 import 'package:bdopsApp/views/blog_detail.dart';
+import 'package:bdopsApp/views/blog_form.dart';
+import 'package:bdopsApp/views/login.dart';
 import 'package:bdopsApp/widgets/api_fail_view.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -84,34 +87,58 @@ class _BlogListViewState extends State<BlogListView> {
                     color: Colors.tealAccent,
                   ),
                 ),
-          RaisedButton.icon(
-            onPressed: () {
-              // Provider.of<ForumProvider>(context, listen: false)
-              //     .fetchSingleBlog();
-              // TODO: Blog Creation Form
-              // Navigator.pushNamed(context, RegisterView.viewName);
+          //
+          IconButton(
+            onPressed: () async {
+              var authUser =
+                  Provider.of<AuthProvider>(context, listen: false).getAuthUser;
+              if (authUser == null) {
+                await showDialog<void>(
+                  context: context,
+                  builder: (BuildContext context) {
+                    return AlertDialog(
+                      title: const Text(
+                        'Log In Required',
+                        style: xAppBardTitle,
+                      ),
+                      content: Text('Please, Login first to write a post.'),
+                      actions: [
+                        FlatButton(
+                          color: Colors.orange.shade100,
+                          onPressed: () {
+                            Navigator.pop(context);
+                          },
+                          child: const Text(
+                            'Cancel',
+                            style: xHighligtedText,
+                          ),
+                        ),
+                        FlatButton(
+                          color: Colors.teal.shade100,
+                          onPressed: () {
+                            Navigator.pushNamed(context, LoginView.viewName);
+                          },
+                          child: const Text(
+                            'Login',
+                            style: xHighligtedText,
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                );
+              } else {
+                Navigator.pushNamed(context, BlogPostCreateView.viewName);
+              }
             },
-            color: Colors.yellow.shade900,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(100.0),
-                topLeft: Radius.circular(100.0),
-              ),
-            ),
             icon: Icon(
-              Icons.reply_all,
-              size: 25.0,
-              color: Colors.white,
-            ),
-            label: Text(
-              'Announce',
-              style: TextStyle(
-                fontSize: 15.0,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-              ),
+              FontAwesomeIcons.comments,
+              size: 40.0,
             ),
           ),
+          SizedBox(
+            width: 30.0,
+          )
         ],
       ),
       drawer: AppSideNav(),
@@ -119,9 +146,6 @@ class _BlogListViewState extends State<BlogListView> {
     );
   }
 }
-
-String imgUrl =
-    'https://lh3.googleusercontent.com/a-/AOh14GhUT0Fa_KLh3ZrHazptoBeI_K7ABOh6XWoXkDPh=s88';
 
 class BlogPostListView extends StatelessWidget {
   @override

@@ -1,6 +1,7 @@
 import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/providers/forum_provider.dart';
 import 'package:bdopsApp/views/blog_detail.dart';
+import 'package:bdopsApp/views/blog_form.dart';
 import 'package:bdopsApp/views/blogs_list.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:bdopsApp/views/login.dart';
@@ -47,6 +48,7 @@ class Bdops extends StatelessWidget {
         UserDetailView.viewName: (context) => UserDetailView(),
         BlogListView.viewName: (context) => BlogListView(),
         BlogPostDetailView.viewName: (context) => BlogPostDetailView(),
+        BlogPostCreateView.viewName: (context) => BlogPostCreateView(),
       },
     );
   }

@@ -1,4 +1,8 @@
 class ScreenArguments {
   final int id;
-  ScreenArguments({this.id});
+  final bool update;
+  ScreenArguments({
+    this.id,
+    this.update,
+  });
 }

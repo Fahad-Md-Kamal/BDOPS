@@ -1,7 +1,12 @@
 import 'package:bdopsApp/models/blog_data.dart';
 import 'package:bdopsApp/models/comments.dart';
+import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/providers/forum_provider.dart';
+import 'package:bdopsApp/shared/ScreenArguments.dart';
 import 'package:bdopsApp/shared/const.dart';
+import 'package:bdopsApp/views/blog_form.dart';
+import 'package:bdopsApp/views/blogs_list.dart';
+import 'package:bdopsApp/widgets/two_button_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -14,6 +19,7 @@ class BlogPostDetailView extends StatelessWidget {
     return Consumer<ForumProvider>(
       builder: (__, providerData, _) {
         var _blogDetail = providerData.getBlogPostDetail;
+
         return Scaffold(
           appBar: AppBar(
             title: Text('Blog Detail'),
@@ -38,43 +44,7 @@ class BlogPostDetailView extends StatelessWidget {
                         elevation: 4.0,
                         child: Column(
                           children: <Widget>[
-                            Row(
-                              children: [
-                                Container(
-                                  padding: EdgeInsets.all(6.0),
-                                  margin: EdgeInsets.only(right: 20.0),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(80.0),
-                                    boxShadow: [
-                                      BoxShadow(
-                                          color: Colors.teal.withOpacity(.2),
-                                          blurRadius: 10,
-                                          spreadRadius: 0.1,
-                                          offset: Offset(0, 1)),
-                                    ],
-                                  ),
-                                  child: CircleAvatar(
-                                    backgroundImage:
-                                        NetworkImage(_blogDetail.author.image),
-                                    radius: 30.0,
-                                  ),
-                                ),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      _blogDetail.author.email,
-                                      style: xAppBardTitle.copyWith(
-                                        fontSize: 15.0,
-                                        color: Colors.teal.shade800,
-                                      ),
-                                    ),
-                                    SizedBox(height: 5.0),
-                                    Text(_blogDetail.timestamp),
-                                  ],
-                                ),
-                              ],
-                            ),
+                            BlogHeaderSection(blogDetail: _blogDetail),
                             ReUseAbleSeperator(),
                             _blogDetail.contentImage != null
                                 ? Column(
@@ -107,6 +77,93 @@ class BlogPostDetailView extends StatelessWidget {
                     ],
                   ),
                 ),
+        );
+      },
+    );
+  }
+}
+
+class BlogHeaderSection extends StatelessWidget {
+  const BlogHeaderSection({
+    Key key,
+    @required BlogPost blogDetail,
+  })  : _blogDetail = blogDetail,
+        super(key: key);
+
+  final BlogPost _blogDetail;
+
+  @override
+  Widget build(BuildContext context) {
+    return Consumer<AuthProvider>(
+      builder: (_, providerData, __) {
+        var _authUser = providerData.getAuthUser;
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Container(
+              padding: EdgeInsets.all(6.0),
+              margin: EdgeInsets.only(right: 20.0),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(80.0),
+                boxShadow: [
+                  BoxShadow(
+                      color: Colors.teal.withOpacity(.2),
+                      blurRadius: 10,
+                      spreadRadius: 0.1,
+                      offset: Offset(0, 1)),
+                ],
+              ),
+              child: CircleAvatar(
+                backgroundImage: NetworkImage(_blogDetail.author.image),
+                radius: 30.0,
+              ),
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  _blogDetail.author.email,
+                  style: xAppBardTitle.copyWith(
+                    fontSize: 15.0,
+                    color: Colors.teal.shade800,
+                  ),
+                ),
+                SizedBox(height: 5.0),
+                Text(_blogDetail.timestamp),
+              ],
+            ),
+            (_authUser != null && _authUser.id == _blogDetail.author.id) ||
+                    (_authUser != null && _authUser.isStaff == true)
+                ? IconButton(
+                    icon: Icon(Icons.more_vert),
+                    onPressed: () async {
+                      await showDialog<void>(
+                        context: context,
+                        builder: (BuildContext context) {
+                          return TwoButtonConfirmationDialog(
+                            dialogTitle: 'Please Select an action',
+                            redBtnTitle: 'Delete Post',
+                            tealBtnTitle: 'Update Post',
+                            redBtnOnpress: () async {
+                              Provider.of<ForumProvider>(
+                                context,
+                                listen: false,
+                              ).deleteBlogPost(_blogDetail.id);
+                            },
+                            tealBtnOnpress: () {
+                              Navigator.pushNamed(
+                                context,
+                                BlogPostCreateView.viewName,
+                                arguments: ScreenArguments(update: true),
+                              );
+                            },
+                          );
+                        },
+                      );
+                    },
+                  )
+                : Container(width: 100),
+          ],
         );
       },
     );

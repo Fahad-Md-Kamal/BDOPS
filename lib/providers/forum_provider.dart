@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:bdopsApp/models/blog_data.dart';
 import 'package:bdopsApp/models/comments.dart';
 import 'package:bdopsApp/services/forum_api_service.dart';
@@ -38,12 +40,53 @@ class ForumProvider with ChangeNotifier {
         comments.add(comment);
       }
       _setBlogDetail(_blog);
-      _setCommenList(comments);
+      _setCommentList(comments);
 
       _setMessage('Blog Detail Fetched');
       return true;
     } catch (e) {
       _setMessage('Could not fetch data');
+      return false;
+    }
+  }
+
+  Future<bool> createABlogPost(BlogPost blogPost, File image) async {
+    try {
+      var response = await ForumApiService().createBlogPost(
+        blogPost: blogPost,
+        image: image,
+      );
+      _setBlogDetail(BlogPost.fromJson(response.data));
+      return true;
+    } catch (e) {
+      _setMessage('Could not Create Blog post because of $e');
+      print(e);
+      return false;
+    }
+  }
+
+  Future<bool> updateBlogPost(BlogPost blogPost, File image) async {
+    try {
+      var response = await ForumApiService().updateBlogPost(
+        blogPost: blogPost,
+        image: image,
+      );
+      _setBlogDetail(BlogPost.fromJson(response.data));
+      return true;
+    } catch (e) {
+      _setMessage('Could not Update Blog post because of $e');
+      print(e);
+      return false;
+    }
+  }
+
+  Future<bool> deleteBlogPost(blogId) async {
+    try {
+      await ForumApiService().deleteBlogPost(blogId);
+      return true;
+    } catch (e) {
+      _setMessage('Could not Update Blog post because of $e');
+      print(e);
       return false;
     }
   }
@@ -54,7 +97,7 @@ class ForumProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void _setCommenList(value) {
+  void _setCommentList(value) {
     _commentList = value;
 
     notifyListeners();
