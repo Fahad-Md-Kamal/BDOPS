@@ -1,6 +1,7 @@
 import 'package:bdopsApp/models/blog_data.dart';
 import 'package:bdopsApp/models/comments.dart';
 import 'package:bdopsApp/providers/forum_provider.dart';
+import 'package:bdopsApp/shared/const.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -27,7 +28,10 @@ class PopUpDialogForm {
                     Navigator.pop(context);
                   },
                   child: CircleAvatar(
-                    child: Icon(Icons.close),
+                    child: Icon(
+                      Icons.close,
+                      color: Colors.white,
+                    ),
                     backgroundColor: Colors.red,
                   ),
                 ),
@@ -37,6 +41,10 @@ class PopUpDialogForm {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
+                    Text(
+                      'Write Your Comments',
+                      style: xHighligtedText,
+                    ),
                     Padding(
                       padding: EdgeInsets.all(8.0),
                       child: TextFormField(
@@ -55,7 +63,13 @@ class PopUpDialogForm {
                     Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: RaisedButton(
-                        child: Text("Submit Reply"),
+                        color: Colors.orange.shade800,
+                        child: Text(
+                          "Submit",
+                          style: xAppBardTitle.copyWith(
+                            color: Colors.white,
+                          ),
+                        ),
                         onPressed: () async {
                           if (_formKey.currentState.validate()) {
                             _formKey.currentState.save();

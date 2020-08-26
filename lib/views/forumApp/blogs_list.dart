@@ -3,7 +3,7 @@ import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/providers/forum_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/shared/sidenav.dart';
-import 'package:bdopsApp/views/login.dart';
+import 'package:bdopsApp/views/authentication/login.dart';
 import 'package:bdopsApp/widgets/api_fail_view.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -100,33 +100,41 @@ class _BlogListViewState extends State<BlogListView> {
                   context: context,
                   builder: (BuildContext context) {
                     return AlertDialog(
-                      title: const Text(
+                      title: Text(
                         'Log In Required',
-                        style: xAppBardTitle,
+                        style: xAppBardTitle.copyWith(
+                          color: Colors.orange.shade900,
+                        ),
                       ),
                       content: Text('Please, Login first to write a post.'),
                       actions: [
-                        FlatButton(
-                          color: Colors.orange.shade100,
+                        RaisedButton.icon(
+                          color: Colors.teal,
                           onPressed: () {
                             Navigator.pop(context);
                           },
-                          child: const Text(
+                          icon: Icon(FontAwesomeIcons.signInAlt),
+                          label: Text(
                             'Cancel',
-                            style: xHighligtedText,
+                            style: xAppBardTitle.copyWith(
+                              color: Colors.white,
+                            ),
                           ),
                         ),
-                        FlatButton(
-                          color: Colors.teal.shade100,
+                        RaisedButton.icon(
+                          color: Colors.orange.shade800,
                           onPressed: () {
                             Navigator.pushNamed(
                               context,
                               LoginView.viewName,
                             );
                           },
-                          child: const Text(
+                          icon: Icon(FontAwesomeIcons.signInAlt),
+                          label: Text(
                             'Login',
-                            style: xHighligtedText,
+                            style: xAppBardTitle.copyWith(
+                              color: Colors.white,
+                            ),
                           ),
                         ),
                       ],

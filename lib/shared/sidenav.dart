@@ -1,11 +1,11 @@
 import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
+import 'package:bdopsApp/views/authentication/login.dart';
+import 'package:bdopsApp/views/authentication/profile.dart';
+import 'package:bdopsApp/views/authentication/registration.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:bdopsApp/views/forumApp/blogs_list.dart';
-import 'package:bdopsApp/views/login.dart';
-import 'package:bdopsApp/views/profile.dart';
-import 'package:bdopsApp/views/registration.dart';
-import 'package:bdopsApp/views/staff_list.dart';
+import 'package:bdopsApp/views/users/staff_list.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
@@ -49,7 +49,10 @@ class AppSideNav extends StatelessWidget {
                   )
                 : GestureDetector(
                     onTap: () {
-                      Navigator.pushReplacementNamed(context, Profile.viewName);
+                      Navigator.pushReplacementNamed(
+                        context,
+                        Profile.viewName,
+                      );
                     },
                     child: Column(
                       children: [
@@ -119,7 +122,10 @@ class AppSideNav extends StatelessWidget {
                       RaisedButton(
                         color: Colors.yellow.shade700,
                         onPressed: () {
-                          Navigator.pushNamed(context, RegisterView.viewName);
+                          Navigator.pushNamed(
+                            context,
+                            RegisterView.viewName,
+                          );
                         },
                         child: Text(
                           'Sign UP',
@@ -133,7 +139,9 @@ class AppSideNav extends StatelessWidget {
                           style: xSideNavbuttonText,
                         ),
                         onPressed: () {
-                          Navigator.of(context).pushNamed(LoginView.viewName);
+                          Navigator.of(context).pushNamed(
+                            LoginView.viewName,
+                          );
                         },
                       )
                     ],
@@ -144,7 +152,9 @@ class AppSideNav extends StatelessWidget {
             iconData: Icons.map,
             iconColor: Colors.teal,
             onPress: () {
-              Navigator.of(context).pushReplacementNamed(ClusterView.viewName);
+              Navigator.of(context).pushReplacementNamed(
+                ClusterView.viewName,
+              );
             },
           ),
           SideNavOption(
@@ -152,7 +162,9 @@ class AppSideNav extends StatelessWidget {
             iconData: FontAwesomeIcons.users,
             iconColor: Colors.teal,
             onPress: () {
-              Navigator.of(context).pushReplacementNamed(StaffView.viewName);
+              Navigator.of(context).pushReplacementNamed(
+                StaffView.viewName,
+              );
             },
           ),
           SideNavOption(

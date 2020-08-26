@@ -15,7 +15,7 @@ class BlogPost {
   int postedSince;
   User author;
   int totalComments;
-  List<CommentModel> comments;
+  List<CommentModel> comments = [];
 
   BlogPost(
       {this.url,

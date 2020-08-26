@@ -9,7 +9,7 @@ class CommentModel {
   User author;
   int totalReplies;
 
-  List<Reply> replies;
+  List<Reply> replies = [];
 
   CommentModel(
       {this.url,

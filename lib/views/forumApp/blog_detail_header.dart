@@ -82,9 +82,10 @@ class BlogHeaderSection extends StatelessWidget {
                         onPressed: () {
                           Provider.of<ForumProvider>(context, listen: false)
                               .deleteBlogPost(_blogDetail.id);
-                          Navigator.pushReplacementNamed(
+                          Navigator.pushNamedAndRemoveUntil(
                             context,
                             BlogListView.viewName,
+                            (route) => false,
                           );
                         },
                       ),

@@ -1,8 +1,8 @@
 import 'package:bdopsApp/providers/user_provider.dart';
 import 'package:bdopsApp/shared/ScreenArguments.dart';
 import 'package:bdopsApp/shared/sidenav.dart';
-import 'package:bdopsApp/views/registration.dart';
-import 'package:bdopsApp/views/user_detail.dart';
+import 'package:bdopsApp/views/authentication/registration.dart';
+import 'package:bdopsApp/views/users/user_detail.dart';
 import 'package:bdopsApp/widgets/api_fail_view.dart';
 import 'package:bdopsApp/widgets/readonly_text.dart';
 import 'package:flutter/material.dart';
