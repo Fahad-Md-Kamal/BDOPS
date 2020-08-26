@@ -10,9 +10,6 @@ class ForumProvider with ChangeNotifier {
   BlogPost _blogPostDetail = BlogPost();
   List<BlogPost> _blogPostList = [];
 
-  CommentModel _commentDetail = CommentModel();
-  List<CommentModel> _commentList = [];
-
   Future<bool> fetchAllBlogs() async {
     try {
       var response = await ForumApiService().getAllPosts();
@@ -106,8 +103,15 @@ class ForumProvider with ChangeNotifier {
         parentComment: parentComment,
       );
 
-      var comment = CommentModel.fromJson(response.data);
-      _addcommentToList(comment);
+      if (parentComment == null) {
+        _addcommentToList(CommentModel.fromJson(response.data));
+      } else {
+        _addReplyToList(
+          commentId: parentComment.id,
+          reply: Reply.fromJson(response.data),
+        );
+      }
+
       return true;
     } catch (e) {
       print(e);
@@ -126,10 +130,28 @@ class ForumProvider with ChangeNotifier {
     }
   }
 
+  Future<bool> deleteReply({@required commentId, @required replyId}) async {
+    try {
+      await ForumApiService().deleteComment(replyId);
+      _removeReplyFromCommentList(commentId: commentId, replyId: replyId);
+      return true;
+    } catch (e) {
+      print(e);
+      return false;
+    }
+  }
+
   void _removeCommentFromCommentList(commentId) {
     _blogPostDetail.comments.removeWhere(
       (element) => element.id == commentId,
     );
+    notifyListeners();
+  }
+
+  void _removeReplyFromCommentList({@required replyId, @required commentId}) {
+    CommentModel comment = _blogPostDetail.comments
+        .firstWhere((element) => element.id == commentId);
+    comment.replies.removeWhere((element) => element.id == replyId);
     notifyListeners();
   }
 
@@ -142,6 +164,13 @@ class ForumProvider with ChangeNotifier {
   void _addcommentToList(value) {
     _blogPostDetail.comments.add(value);
     _blogPostDetail.totalComment();
+    notifyListeners();
+  }
+
+  void _addReplyToList({commentId, reply}) {
+    CommentModel comment = _blogPostDetail.comments
+        .firstWhere((element) => element.id == commentId);
+    comment.replies.add(reply);
     notifyListeners();
   }
 

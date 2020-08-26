@@ -8,7 +8,7 @@ class PopUpDialogForm {
   static Future popupFormShowDialog(
     BuildContext context, {
     @required BlogPost blogPost,
-    CommentModel commentModel,
+    CommentModel parentCommentModel,
   }) {
     final _formKey = GlobalKey<FormState>();
     String _commentText;
@@ -64,6 +64,7 @@ class PopUpDialogForm {
                                 .createComment(
                               blogPost: blogPost,
                               commentText: _commentText,
+                              parentComment: parentCommentModel,
                             );
                             Navigator.pop(context);
                           }

@@ -59,7 +59,7 @@ class Reply {
   String url;
   int id;
   String content;
-  String blog;
+  int blog;
   User author;
 
   Reply({this.url, this.id, this.content, this.blog, this.author});

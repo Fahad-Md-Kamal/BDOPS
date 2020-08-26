@@ -86,8 +86,6 @@ class ForumApiService {
       },
     );
 
-    print(formData.fields);
-
     return await _dio.post(
       '$baseUrl/forum/blog/comment/write/',
       data: formData,

@@ -2,7 +2,8 @@ import 'package:bdopsApp/models/blog_data.dart';
 import 'package:bdopsApp/models/comments.dart';
 import 'package:bdopsApp/providers/forum_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
-import 'package:bdopsApp/widgets/two_button_dialog.dart';
+import 'package:bdopsApp/shared/pop_comment_form.dart';
+import 'package:bdopsApp/widgets/confirmation_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
@@ -84,48 +85,46 @@ class CommentRepresentation extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  GestureDetector(
-                    onTap: () {
-                      showDialog(
+                  IconButton(
+                    onPressed: () {
+                      ConfirmationDialog.confirmationDialog(
+                        dialogTitle: 'Delete Comment ?',
                         context: context,
-                        builder: (context) {
-                          return AlertDialog(
-                            content: Text(
-                              'Delete Comment?',
-                              style: xHighligtedText.copyWith(
-                                color: Colors.teal,
-                              ),
-                            ),
-                            actions: [
-                              IconButton(
-                                icon: Icon(
-                                  FontAwesomeIcons.trash,
-                                  color: Colors.red,
-                                ),
-                                onPressed: () {
-                                  Provider.of<ForumProvider>(context,
-                                          listen: false)
-                                      .deleteComment(comment.id);
-                                  Navigator.pop(context);
-                                },
-                              ),
-                            ],
-                          );
+                        comment: comment,
+                        redButtonPress: () {
+                          Provider.of<ForumProvider>(context, listen: false)
+                              .deleteComment(comment.id);
+                          Navigator.pop(context);
                         },
                       );
                     },
-                    child: Text(
-                      'Delete',
-                      style: xHighligtedText.copyWith(
-                          color: Colors.red, fontSize: 15.0),
+                    icon: Icon(
+                      FontAwesomeIcons.trashAlt,
+                      color: Colors.red,
                     ),
+                  ),
+                  IconButton(
+                    icon: Icon(
+                      FontAwesomeIcons.edit,
+                      color: Colors.teal,
+                    ),
+                    onPressed: () {
+                      PopUpDialogForm.popupFormShowDialog(
+                        context,
+                        blogPost: _blogDetail,
+                        parentCommentModel: comment,
+                      );
+                    },
                   ),
                 ],
               ),
               ReUseAbleSeperator(),
               if (comment.replies != null)
                 for (var reply in comment.replies)
-                  RepliesRepresentation(reply: reply, comment: comment)
+                  RepliesRepresentation(
+                    reply: reply,
+                    comment: comment,
+                  )
             ],
           ),
         ),
@@ -156,7 +155,7 @@ class RepliesRepresentation extends StatelessWidget {
               Flexible(
                 child: Text(
                   // TODO: Format the Data time
-                  'Replied By: ${reply.author.email} on {20-Jun-30} ',
+                  'Replied By: ${reply.author.email} on {20-Jun-30}',
                   style: xHighligtedText.copyWith(
                     color: Colors.orange.shade700,
                   ),
@@ -188,8 +187,13 @@ class RepliesRepresentation extends StatelessWidget {
                               color: Colors.red,
                             ),
                             onPressed: () {
-                              Provider.of<ForumProvider>(context, listen: false)
-                                  .deleteComment(reply.id);
+                              Provider.of<ForumProvider>(
+                                context,
+                                listen: false,
+                              ).deleteReply(
+                                commentId: comment.id,
+                                replyId: reply.id,
+                              );
                               Navigator.pop(context);
                             },
                           ),
