@@ -57,12 +57,6 @@ class BlogPost(models.Model):
                 img.thumbnail(output_size)
                 img.save(self.content_image.path)
 
-    class Meta:
-        unique_together = (
-            'author',
-            'title',
-        )
-
     def __str__(self):
         return self.title[:20]
 

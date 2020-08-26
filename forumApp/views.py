@@ -2,6 +2,8 @@ from rest_framework import generics
 from forumApp.models import BlogPost
 from . import serializers
 
+from rest_framework.permissions import IsAuthenticated
+
 
 class BlogListAPIView(generics.ListAPIView):
     '''
@@ -17,6 +19,7 @@ class BlogCreateAPIView(generics.CreateAPIView):
     '''
     serializer_class = serializers.BlogPostUserSerializer
     queryset = BlogPost.objects.all()
+    permission_classes = [IsAuthenticated]
 
     def perform_create(self, serializer):
         serializer.save(author=self.request.user)

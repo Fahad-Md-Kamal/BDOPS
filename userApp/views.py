@@ -1,5 +1,6 @@
 from django.contrib.auth import get_user_model
 from rest_framework import generics
+from rest_framework.permissions import IsAuthenticated
 
 from . import serializers
 
@@ -9,6 +10,7 @@ User = get_user_model()
 class UserListAPIView(generics.ListAPIView):
     queryset = User.objects.all()
     serializer_class = serializers.UserListSerializer
+    permission_classes = [IsAuthenticated]
 
 
 class UserDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
