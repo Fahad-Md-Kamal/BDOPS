@@ -47,20 +47,20 @@ class ForumProvider with ChangeNotifier {
   }
 
   Future<bool> createABlogPost(BlogPost blogPost, File image) async {
-    // try {
-    var response = await ForumApiService().createBlogPost(
-      blogPost: blogPost,
-      image: image,
-    );
-    var blog = BlogPost.fromJson(response.data);
-    _setBlogDetail(blog);
-    _addPostToList(blog);
-    return true;
-    // } catch (e) {
-    // _setMessage('Could not Create Blog post because of $e');
-    // print(e);
-    return false;
-    // }
+    try {
+      var response = await ForumApiService().createBlogPost(
+        blogPost: blogPost,
+        image: image,
+      );
+      var blog = BlogPost.fromJson(response.data);
+      _setBlogDetail(blog);
+      _addPostToList(blog);
+      return true;
+    } catch (e) {
+      _setMessage('Could not Create Blog post because of $e');
+      print(e);
+      return false;
+    }
   }
 
   Future<bool> updateBlogPost(BlogPost blogPost, File image) async {
@@ -80,16 +80,16 @@ class ForumProvider with ChangeNotifier {
   }
 
   Future<bool> deleteBlogPost(blogId) async {
-    // try {
-    var response = await ForumApiService().deleteBlogPost(blogId);
-    _deletePostFromList(BlogPost.fromJson(response.data));
-    _setMessage('Post Deleted.');
-    return true;
-    // } catch (e) {
-    // _setMessage('Could not Update Blog post because of $e');
-    // print(e);
-    return false;
-    // }
+    try {
+      await ForumApiService().deleteBlogPost(blogId);
+      _deletePostFromList(blogId);
+      _setMessage('Post Deleted.');
+      return true;
+    } catch (e) {
+      _setMessage('Could not Update Blog post because of $e');
+      print(e);
+      return false;
+    }
   }
 
   Future<bool> createComment({
@@ -142,13 +142,11 @@ class ForumProvider with ChangeNotifier {
     }
   }
 
-  void _deletePostFromList(BlogPost blogPost) {
-    BlogPost _blog = _blogPostList.firstWhere(
-      (element) => element.id == blogPost.id,
-    );
-    print('Asche');
-    // var idx = _blogPostList.indexOf(_blog);
-    // _blogPostList.removeAt(idx);
+  void _deletePostFromList(int blogId) {
+    BlogPost _blog =
+        _blogPostList.firstWhere((element) => element.id == blogId);
+    var idx = _blogPostList.indexOf(_blog);
+    _blogPostList.removeAt(idx);
     notifyListeners();
   }
 
@@ -159,7 +157,10 @@ class ForumProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void _removeReplyFromCommentList({@required replyId, @required commentId}) {
+  void _removeReplyFromCommentList({
+    @required replyId,
+    @required commentId,
+  }) {
     CommentModel comment = _blogPostDetail.comments
         .firstWhere((element) => element.id == commentId);
     comment.replies.removeWhere((element) => element.id == replyId);
