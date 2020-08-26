@@ -1,10 +1,9 @@
 import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/providers/forum_provider.dart';
-import 'package:bdopsApp/views/blog_detail.dart';
-import 'package:bdopsApp/views/blog_form.dart';
-import 'package:bdopsApp/views/blog_update_form.dart';
-import 'package:bdopsApp/views/blogs_list.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
+import 'package:bdopsApp/views/forumApp/blog_form.dart';
+import 'package:bdopsApp/views/forumApp/blog_update_form.dart';
+import 'package:bdopsApp/views/forumApp/blogs_list.dart';
 import 'package:bdopsApp/views/login.dart';
 import 'package:bdopsApp/views/profile.dart';
 import 'package:bdopsApp/views/registration.dart';
@@ -14,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'providers/user_provider.dart';
+import 'views/forumApp/blog_detail.dart';
 
 // TODO: Notify User's when logged out.
 // TODO: Notify User's for for profile and user detail update.

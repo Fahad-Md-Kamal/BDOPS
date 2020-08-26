@@ -25,8 +25,8 @@ class CommentModel {
     url = json['url'];
     id = json['id'];
     content = json['content'];
-    blog = json['blog'];
-    parentComment = json['parent_comment'];
+    blog = json['blog'].toString();
+    parentComment = json['parent_comment'].toString();
     author = json['author'] != null ? new User.fromJson(json['author']) : null;
     totalReplies = json['total_replies'];
     if (json['replies'] != null) {

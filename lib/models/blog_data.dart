@@ -71,4 +71,8 @@ class BlogPost {
     }
     return data;
   }
+
+  void totalComment() {
+    this.totalComments = this.comments.length;
+  }
 }

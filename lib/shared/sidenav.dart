@@ -1,7 +1,7 @@
 import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
-import 'package:bdopsApp/views/blogs_list.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
+import 'package:bdopsApp/views/forumApp/blogs_list.dart';
 import 'package:bdopsApp/views/login.dart';
 import 'package:bdopsApp/views/profile.dart';
 import 'package:bdopsApp/views/registration.dart';

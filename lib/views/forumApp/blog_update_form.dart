@@ -2,27 +2,26 @@ import 'dart:io';
 
 import 'package:bdopsApp/models/blog_data.dart';
 import 'package:bdopsApp/providers/forum_provider.dart';
-import 'package:bdopsApp/shared/ScreenArguments.dart';
 import 'package:bdopsApp/shared/const.dart';
-import 'package:bdopsApp/shared/sidenav.dart';
-import 'package:bdopsApp/views/blog_detail.dart';
-import 'package:bdopsApp/views/blogs_list.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
-class BlogPostCreateView extends StatefulWidget {
-  static const viewName = 'BlogPostCreateView';
+class BlogPostUpdateView extends StatefulWidget {
+  static const viewName = 'BlogPostUpdateView';
 
   @override
-  _BlogPostCreateViewState createState() => _BlogPostCreateViewState();
+  _BlogPostUpdateViewState createState() => _BlogPostUpdateViewState();
 }
 
-class _BlogPostCreateViewState extends State<BlogPostCreateView> {
+class _BlogPostUpdateViewState extends State<BlogPostUpdateView> {
   BlogPost _blogPost = BlogPost();
+  String _imageUrl;
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  TextEditingController _titleCtrl = TextEditingController();
+  TextEditingController _contentCtrl = TextEditingController();
 
   final picker = ImagePicker();
 
@@ -37,6 +36,9 @@ class _BlogPostCreateViewState extends State<BlogPostCreateView> {
 
   @override
   Widget build(BuildContext context) {
+    _blogPost = Provider.of<ForumProvider>(context).getBlogPostDetail;
+    _titleCtrl.text = _blogPost.title;
+    _contentCtrl.text = _blogPost.content;
     return Scaffold(
       appBar: AppBar(
         elevation: 10,
@@ -52,6 +54,7 @@ class _BlogPostCreateViewState extends State<BlogPostCreateView> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 TextFormField(
+                  controller: _titleCtrl,
                   autofocus: true,
                   decoration: InputDecoration(
                     labelText: '* Blog Title',
@@ -69,6 +72,7 @@ class _BlogPostCreateViewState extends State<BlogPostCreateView> {
                 ),
                 SizedBox(height: 20.0),
                 TextFormField(
+                  controller: _contentCtrl,
                   keyboardType: TextInputType.multiline,
                   maxLines: null,
                   decoration: InputDecoration(
@@ -86,6 +90,7 @@ class _BlogPostCreateViewState extends State<BlogPostCreateView> {
                     _blogPost.content = value;
                   },
                 ),
+                SizedBox(height: 30.0),
                 Column(
                   children: [
                     SizedBox(height: 10.0),
@@ -97,7 +102,9 @@ class _BlogPostCreateViewState extends State<BlogPostCreateView> {
                               color: Colors.white,
                             ),
                             label: Text(
-                              'Attach Image',
+                              _imageUrl == null
+                                  ? 'Attach Image'
+                                  : 'Change Image',
                               style: xAppBardTitle.copyWith(
                                 color: Colors.white,
                                 fontSize: 18.0,
@@ -116,7 +123,9 @@ class _BlogPostCreateViewState extends State<BlogPostCreateView> {
                               color: Colors.white,
                             ),
                             label: Text(
-                              'Remove Image',
+                              _imageUrl == null
+                                  ? 'Remove Image'
+                                  : 'Keep Previous',
                               style: xAppBardTitle.copyWith(
                                 color: Colors.white,
                                 fontSize: 18.0,
@@ -126,23 +135,35 @@ class _BlogPostCreateViewState extends State<BlogPostCreateView> {
                           ),
                     SizedBox(height: 10.0),
                     _image == null
-                        ? Container(
-                            alignment: Alignment.center,
-                            child: Icon(Icons.image,
-                                size: 100, color: Colors.grey.shade300),
-                          )
+                        ? Container()
                         : Center(
                             child: Image(
                               image: FileImage(_image),
                             ),
+                          ),
+                    _blogPost.contentImage != null
+                        ? Column(
+                            children: [
+                              Text(
+                                'Blog Content Image',
+                                style: xAppBardTitle.copyWith(
+                                    color: Colors.orange),
+                              ),
+                              SizedBox(
+                                height: 10,
+                              ),
+                              Image(
+                                  image: NetworkImage(_blogPost.contentImage)),
+                            ],
                           )
+                        : Container(),
                   ],
                 ),
                 SizedBox(height: 50.0),
                 Consumer<ForumProvider>(
                   builder: (_, providerFunction, __) {
                     return ReUseableRoundedButton(
-                      buttonText: 'Submit',
+                      buttonText: 'Update',
                       onPressed: () async {
                         bool result;
 
@@ -150,7 +171,8 @@ class _BlogPostCreateViewState extends State<BlogPostCreateView> {
                           return;
                         }
                         _formKey.currentState.save();
-                        result = await providerFunction.createABlogPost(
+
+                        result = await providerFunction.updateBlogPost(
                           _blogPost,
                           _image,
                         );
@@ -170,14 +192,10 @@ class _BlogPostCreateViewState extends State<BlogPostCreateView> {
                           textColor: Colors.white,
                           fontSize: 16.0,
                         );
-                        Navigator.pushReplacementNamed(
-                          context,
-                          BlogPostDetailView.viewName,
-                        );
                       },
                     );
                   },
-                )
+                ),
               ],
             ),
           ),

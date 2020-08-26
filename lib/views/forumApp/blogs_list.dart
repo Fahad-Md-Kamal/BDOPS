@@ -3,13 +3,14 @@ import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/providers/forum_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/shared/sidenav.dart';
-import 'package:bdopsApp/views/blog_detail.dart';
-import 'package:bdopsApp/views/blog_form.dart';
 import 'package:bdopsApp/views/login.dart';
 import 'package:bdopsApp/widgets/api_fail_view.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
+
+import 'blog_detail.dart';
+import 'blog_form.dart';
 
 class BlogListView extends StatefulWidget {
   static const viewName = 'BlogListView';
@@ -90,8 +91,10 @@ class _BlogListViewState extends State<BlogListView> {
           //
           IconButton(
             onPressed: () async {
-              var authUser =
-                  Provider.of<AuthProvider>(context, listen: false).getAuthUser;
+              var authUser = Provider.of<AuthProvider>(
+                context,
+                listen: false,
+              ).getAuthUser;
               if (authUser == null) {
                 await showDialog<void>(
                   context: context,
@@ -116,7 +119,10 @@ class _BlogListViewState extends State<BlogListView> {
                         FlatButton(
                           color: Colors.teal.shade100,
                           onPressed: () {
-                            Navigator.pushNamed(context, LoginView.viewName);
+                            Navigator.pushNamed(
+                              context,
+                              LoginView.viewName,
+                            );
                           },
                           child: const Text(
                             'Login',
@@ -249,20 +255,15 @@ class BlogPostListView extends StatelessWidget {
                                     child: Text(_blogPost.content),
                                   )
                                 : Container(),
-                            _blogPost.totalComments > 0
-                                ? Container(
-                                    padding: EdgeInsets.only(
-                                        right: 20.0, bottom: 5.0),
-                                    alignment: Alignment.topRight,
-                                    child: Text(
-                                      'Replies ( ${_blogPost.totalComments.toString()} )',
-                                      style: xAppBardTitle.copyWith(
-                                        fontSize: 15.0,
-                                        color: Colors.orange.shade700,
-                                      ),
-                                    ),
-                                  )
-                                : Container(),
+                            if (_blogPost.totalComments != null)
+                              Container(
+                                  padding:
+                                      EdgeInsets.only(right: 20.0, bottom: 5.0),
+                                  alignment: Alignment.topRight,
+                                  child: Icon(
+                                    FontAwesomeIcons.comments,
+                                    color: Colors.orange,
+                                  )),
                           ],
                         ),
                       ),

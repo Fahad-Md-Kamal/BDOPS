@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:bdopsApp/models/blog_data.dart';
+import 'package:bdopsApp/models/comments.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:dio/dio.dart' as http_dio;
 import 'package:flutter/widgets.dart';
@@ -69,5 +70,37 @@ class ForumApiService {
 
   Future<http_dio.Response> deleteBlogPost(postId) async {
     return await _dio.delete('$baseUrl/forum/blog/$postId/');
+  }
+
+  Future<http_dio.Response> createComment({
+    @required BlogPost blogPost,
+    CommentModel parentComment,
+    @required commentText,
+  }) async {
+    final preferences = await SharedPreferences.getInstance();
+    http_dio.FormData formData = http_dio.FormData.fromMap(
+      {
+        "blog": "${blogPost.id}",
+        "parent_comment": parentComment == null ? null : "${parentComment.id}",
+        "content": "$commentText",
+      },
+    );
+
+    print(formData.fields);
+
+    return await _dio.post(
+      '$baseUrl/forum/blog/comment/write/',
+      data: formData,
+      options: http_dio.Options(
+        responseType: http_dio.ResponseType.json,
+        headers: {
+          'authorization': 'Bearer ${preferences.getString('accessToken')}',
+        },
+      ),
+    );
+  }
+
+  Future<http_dio.Response> deleteComment(commentId) async {
+    return await _dio.delete('$baseUrl/forum/blog/comment/detail/$commentId/');
   }
 }

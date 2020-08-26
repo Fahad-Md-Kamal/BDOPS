@@ -3,26 +3,24 @@ import 'dart:io';
 import 'package:bdopsApp/models/blog_data.dart';
 import 'package:bdopsApp/providers/forum_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
-import 'package:bdopsApp/views/blogs_list.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
-class BlogPostUpdateView extends StatefulWidget {
-  static const viewName = 'BlogPostUpdateView';
+import 'blog_detail.dart';
+
+class BlogPostCreateView extends StatefulWidget {
+  static const viewName = 'BlogPostCreateView';
 
   @override
-  _BlogPostUpdateViewState createState() => _BlogPostUpdateViewState();
+  _BlogPostCreateViewState createState() => _BlogPostCreateViewState();
 }
 
-class _BlogPostUpdateViewState extends State<BlogPostUpdateView> {
+class _BlogPostCreateViewState extends State<BlogPostCreateView> {
   BlogPost _blogPost = BlogPost();
-  String _imageUrl;
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  TextEditingController _titleCtrl = TextEditingController();
-  TextEditingController _contentCtrl = TextEditingController();
 
   final picker = ImagePicker();
 
@@ -37,9 +35,6 @@ class _BlogPostUpdateViewState extends State<BlogPostUpdateView> {
 
   @override
   Widget build(BuildContext context) {
-    _blogPost = Provider.of<ForumProvider>(context).getBlogPostDetail;
-    _titleCtrl.text = _blogPost.title;
-    _contentCtrl.text = _blogPost.content;
     return Scaffold(
       appBar: AppBar(
         elevation: 10,
@@ -55,7 +50,6 @@ class _BlogPostUpdateViewState extends State<BlogPostUpdateView> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 TextFormField(
-                  controller: _titleCtrl,
                   autofocus: true,
                   decoration: InputDecoration(
                     labelText: '* Blog Title',
@@ -73,7 +67,6 @@ class _BlogPostUpdateViewState extends State<BlogPostUpdateView> {
                 ),
                 SizedBox(height: 20.0),
                 TextFormField(
-                  controller: _contentCtrl,
                   keyboardType: TextInputType.multiline,
                   maxLines: null,
                   decoration: InputDecoration(
@@ -83,6 +76,7 @@ class _BlogPostUpdateViewState extends State<BlogPostUpdateView> {
                     if (value.length > 600) {
                       return 'Content must be within 600 characters';
                     }
+                    _blogPost.content = value;
                     if (_blogPost.content == null && _image == null) {
                       return 'Blog content or Image is Required';
                     }
@@ -91,7 +85,6 @@ class _BlogPostUpdateViewState extends State<BlogPostUpdateView> {
                     _blogPost.content = value;
                   },
                 ),
-                SizedBox(height: 30.0),
                 Column(
                   children: [
                     SizedBox(height: 10.0),
@@ -103,9 +96,7 @@ class _BlogPostUpdateViewState extends State<BlogPostUpdateView> {
                               color: Colors.white,
                             ),
                             label: Text(
-                              _imageUrl == null
-                                  ? 'Attach Image'
-                                  : 'Change Image',
+                              'Attach Image',
                               style: xAppBardTitle.copyWith(
                                 color: Colors.white,
                                 fontSize: 18.0,
@@ -124,9 +115,7 @@ class _BlogPostUpdateViewState extends State<BlogPostUpdateView> {
                               color: Colors.white,
                             ),
                             label: Text(
-                              _imageUrl == null
-                                  ? 'Remove Image'
-                                  : 'Keep Previous',
+                              'Remove Image',
                               style: xAppBardTitle.copyWith(
                                 color: Colors.white,
                                 fontSize: 18.0,
@@ -136,35 +125,23 @@ class _BlogPostUpdateViewState extends State<BlogPostUpdateView> {
                           ),
                     SizedBox(height: 10.0),
                     _image == null
-                        ? Container()
+                        ? Container(
+                            alignment: Alignment.center,
+                            child: Icon(Icons.image,
+                                size: 100, color: Colors.grey.shade300),
+                          )
                         : Center(
                             child: Image(
                               image: FileImage(_image),
                             ),
-                          ),
-                    _blogPost.contentImage != null
-                        ? Column(
-                            children: [
-                              Text(
-                                'Blog Content Image',
-                                style: xAppBardTitle.copyWith(
-                                    color: Colors.orange),
-                              ),
-                              SizedBox(
-                                height: 10,
-                              ),
-                              Image(
-                                  image: NetworkImage(_blogPost.contentImage)),
-                            ],
                           )
-                        : Container(),
                   ],
                 ),
                 SizedBox(height: 50.0),
                 Consumer<ForumProvider>(
                   builder: (_, providerFunction, __) {
                     return ReUseableRoundedButton(
-                      buttonText: 'Update',
+                      buttonText: 'Submit',
                       onPressed: () async {
                         bool result;
 
@@ -172,8 +149,7 @@ class _BlogPostUpdateViewState extends State<BlogPostUpdateView> {
                           return;
                         }
                         _formKey.currentState.save();
-
-                        result = await providerFunction.updateBlogPost(
+                        result = await providerFunction.createABlogPost(
                           _blogPost,
                           _image,
                         );
@@ -193,10 +169,14 @@ class _BlogPostUpdateViewState extends State<BlogPostUpdateView> {
                           textColor: Colors.white,
                           fontSize: 16.0,
                         );
+                        Navigator.pushReplacementNamed(
+                          context,
+                          BlogPostDetailView.viewName,
+                        );
                       },
                     );
                   },
-                ),
+                )
               ],
             ),
           ),

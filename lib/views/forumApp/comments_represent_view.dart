@@ -1,0 +1,216 @@
+import 'package:bdopsApp/models/blog_data.dart';
+import 'package:bdopsApp/models/comments.dart';
+import 'package:bdopsApp/providers/forum_provider.dart';
+import 'package:bdopsApp/shared/const.dart';
+import 'package:bdopsApp/widgets/two_button_dialog.dart';
+import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:provider/provider.dart';
+
+class CommentRepresentation extends StatelessWidget {
+  const CommentRepresentation({
+    Key key,
+    @required BlogPost blogDetail,
+    @required this.comment,
+  })  : _blogDetail = blogDetail,
+        super(key: key);
+
+  final BlogPost _blogDetail;
+  final CommentModel comment;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {},
+      child: Card(
+        margin: EdgeInsets.symmetric(horizontal: 10.0, vertical: 5.0),
+        elevation: 10.0,
+        child: Padding(
+          padding: EdgeInsets.all(8.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Row(
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(6.0),
+                    margin: EdgeInsets.only(right: 20.0),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(80.0),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.teal.withOpacity(.2),
+                          blurRadius: 10,
+                          spreadRadius: 0.1,
+                          offset: Offset(0, 1),
+                        ),
+                      ],
+                    ),
+                    child: _blogDetail.author.image != null
+                        ? Icon(
+                            FontAwesomeIcons.userCircle,
+                            size: 40.0,
+                            color: Colors.teal.shade600,
+                          )
+                        : CircleAvatar(
+                            backgroundImage: NetworkImage(comment.author.image),
+                            radius: 30.0,
+                          ),
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        comment.author.email,
+                        style: xAppBardTitle.copyWith(
+                          fontSize: 15.0,
+                          color: Colors.teal.shade800,
+                        ),
+                      ),
+                      Text(
+                        '23-August-2020',
+                        style: xAppBardTitle.copyWith(
+                          fontSize: 12.0,
+                          color: Colors.grey,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              ReUseAbleSeperator(),
+              Text(comment.content, style: xHighligtedText),
+              ReUseAbleSeperator(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  GestureDetector(
+                    onTap: () {
+                      showDialog(
+                        context: context,
+                        builder: (context) {
+                          return AlertDialog(
+                            content: Text(
+                              'Delete Comment?',
+                              style: xHighligtedText.copyWith(
+                                color: Colors.teal,
+                              ),
+                            ),
+                            actions: [
+                              IconButton(
+                                icon: Icon(
+                                  FontAwesomeIcons.trash,
+                                  color: Colors.red,
+                                ),
+                                onPressed: () {
+                                  Provider.of<ForumProvider>(context,
+                                          listen: false)
+                                      .deleteComment(comment.id);
+                                  Navigator.pop(context);
+                                },
+                              ),
+                            ],
+                          );
+                        },
+                      );
+                    },
+                    child: Text(
+                      'Delete',
+                      style: xHighligtedText.copyWith(
+                          color: Colors.red, fontSize: 15.0),
+                    ),
+                  ),
+                ],
+              ),
+              ReUseAbleSeperator(),
+              if (comment.replies != null)
+                for (var reply in comment.replies)
+                  RepliesRepresentation(reply: reply, comment: comment)
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class RepliesRepresentation extends StatelessWidget {
+  const RepliesRepresentation({
+    Key key,
+    @required this.reply,
+    @required this.comment,
+  }) : super(key: key);
+
+  final Reply reply;
+  final CommentModel comment;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(left: 30.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Flexible(
+                child: Text(
+                  // TODO: Format the Data time
+                  'Replied By: ${reply.author.email} on {20-Jun-30} ',
+                  style: xHighligtedText.copyWith(
+                    color: Colors.orange.shade700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          Text(reply.content),
+          ReUseAbleSeperator(),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              GestureDetector(
+                onTap: () {
+                  showDialog(
+                    context: context,
+                    builder: (context) {
+                      return AlertDialog(
+                        content: Text(
+                          'Delete Reply ?',
+                          style: xHighligtedText.copyWith(
+                            color: Colors.teal,
+                          ),
+                        ),
+                        actions: [
+                          IconButton(
+                            icon: Icon(
+                              FontAwesomeIcons.trash,
+                              color: Colors.red,
+                            ),
+                            onPressed: () {
+                              Provider.of<ForumProvider>(context, listen: false)
+                                  .deleteComment(reply.id);
+                              Navigator.pop(context);
+                            },
+                          ),
+                        ],
+                      );
+                    },
+                  );
+                },
+                child: Text(
+                  'Delete',
+                  style: xHighligtedText.copyWith(
+                    color: Colors.red,
+                    fontSize: 15.0,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          ReUseAbleSeperator(),
+        ],
+      ),
+    );
+  }
+}

@@ -40,7 +40,6 @@ class ForumProvider with ChangeNotifier {
         comments.add(comment);
       }
       _setBlogDetail(_blog);
-      _setCommentList(comments);
 
       _setMessage('Blog Detail Fetched');
       return true;
@@ -95,15 +94,54 @@ class ForumProvider with ChangeNotifier {
     }
   }
 
+  Future<bool> createComment({
+    @required BlogPost blogPost,
+    CommentModel parentComment,
+    @required commentText,
+  }) async {
+    try {
+      var response = await ForumApiService().createComment(
+        blogPost: blogPost,
+        commentText: commentText,
+        parentComment: parentComment,
+      );
+
+      var comment = CommentModel.fromJson(response.data);
+      _addcommentToList(comment);
+      return true;
+    } catch (e) {
+      print(e);
+      return false;
+    }
+  }
+
+  Future<bool> deleteComment(commentId) async {
+    try {
+      await ForumApiService().deleteComment(commentId);
+      _removeCommentFromCommentList(commentId);
+      return true;
+    } catch (e) {
+      print(e);
+      return false;
+    }
+  }
+
+  void _removeCommentFromCommentList(commentId) {
+    _blogPostDetail.comments.removeWhere(
+      (element) => element.id == commentId,
+    );
+    notifyListeners();
+  }
+
   void emptydata() {
     _blogPostDetail = null;
     _blogPostList.clear();
     notifyListeners();
   }
 
-  void _setCommentList(value) {
-    _commentList = value;
-
+  void _addcommentToList(value) {
+    _blogPostDetail.comments.add(value);
+    _blogPostDetail.totalComment();
     notifyListeners();
   }
 
@@ -121,8 +159,6 @@ class ForumProvider with ChangeNotifier {
     _blogPostList.add(blogPost);
     notifyListeners();
   }
-
-  List<CommentModel> get getCommentList => _commentList;
 
   void _setBlogDetail(value) {
     _blogPostDetail = value;
