@@ -5,7 +5,7 @@ class CommentModel {
   int id;
   String content;
   String blog;
-  String parentComment;
+  int parentComment;
   User author;
   int totalReplies;
 
@@ -26,7 +26,7 @@ class CommentModel {
     id = json['id'];
     content = json['content'];
     blog = json['blog'].toString();
-    parentComment = json['parent_comment'].toString();
+    parentComment = json['parent_comment'];
     author = json['author'] != null ? new User.fromJson(json['author']) : null;
     totalReplies = json['total_replies'];
     if (json['replies'] != null) {
@@ -59,7 +59,7 @@ class Reply {
   String url;
   int id;
   String content;
-  int blog;
+  String blog;
   User author;
 
   Reply({this.url, this.id, this.content, this.blog, this.author});
@@ -68,7 +68,7 @@ class Reply {
     url = json['url'];
     id = json['id'];
     content = json['content'];
-    blog = json['blog'];
+    blog = json['blog'].toString();
     author = json['author'] != null ? new User.fromJson(json['author']) : null;
   }
 
