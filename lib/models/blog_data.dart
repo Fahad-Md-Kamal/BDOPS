@@ -75,4 +75,8 @@ class BlogPost {
   void totalComment() {
     this.totalComments = this.comments.length;
   }
+
+  void toggleApproval() {
+    this.isApproved = !this.isApproved;
+  }
 }

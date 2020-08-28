@@ -11,11 +11,29 @@ class ForumApiService {
   http_dio.Dio _dio = http_dio.Dio();
 
   Future<http_dio.Response> getAllPosts() async {
-    return await _dio.get('$baseUrl/forum/blog/list/');
+    final preferences = await SharedPreferences.getInstance();
+    return await _dio.get(
+      '$baseUrl/forum/blog/list/',
+      options: http_dio.Options(
+        responseType: http_dio.ResponseType.json,
+        headers: {
+          'authorization': 'Bearer ${preferences.getString('accessToken')}',
+        },
+      ),
+    );
   }
 
   Future<http_dio.Response> getAPost(postId) async {
-    return await _dio.get('$baseUrl/forum/blog/$postId/');
+    final preferences = await SharedPreferences.getInstance();
+    return await _dio.get(
+      '$baseUrl/forum/blog/$postId/',
+      options: http_dio.Options(
+        responseType: http_dio.ResponseType.json,
+        headers: {
+          'authorization': 'Bearer ${preferences.getString('accessToken')}',
+        },
+      ),
+    );
   }
 
   Future<http_dio.Response> createBlogPost(
@@ -51,6 +69,7 @@ class ForumApiService {
       {
         'title': blogPost.title,
         'content': blogPost.content,
+        'is_approved': blogPost.isApproved,
         'content_image': image == null
             ? null
             : await http_dio.MultipartFile.fromFile(image.path),
@@ -69,7 +88,17 @@ class ForumApiService {
   }
 
   Future<http_dio.Response> deleteBlogPost(postId) async {
-    return await _dio.delete('$baseUrl/forum/blog/$postId/');
+    final preferences = await SharedPreferences.getInstance();
+
+    return await _dio.delete(
+      '$baseUrl/forum/blog/$postId/',
+      options: http_dio.Options(
+        responseType: http_dio.ResponseType.json,
+        headers: {
+          'authorization': 'Bearer ${preferences.getString('accessToken')}',
+        },
+      ),
+    );
   }
 
   Future<http_dio.Response> createComment({
@@ -99,6 +128,15 @@ class ForumApiService {
   }
 
   Future<http_dio.Response> deleteComment(commentId) async {
-    return await _dio.delete('$baseUrl/forum/blog/comment/detail/$commentId/');
+    final preferences = await SharedPreferences.getInstance();
+    return await _dio.delete(
+      '$baseUrl/forum/blog/comment/detail/$commentId/',
+      options: http_dio.Options(
+        responseType: http_dio.ResponseType.json,
+        headers: {
+          'authorization': 'Bearer ${preferences.getString('accessToken')}',
+        },
+      ),
+    );
   }
 }

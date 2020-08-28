@@ -13,171 +13,176 @@ import 'package:provider/provider.dart';
 class AppSideNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Consumer<AuthProvider>(
-      builder: (context, providerData, _) => Drawer(
-          child: ListView(
-        children: [
-          Container(
-            padding: EdgeInsets.only(top: 30.0, bottom: 10.0),
-            decoration: BoxDecoration(
-              color: Colors.teal,
-            ),
-            child: providerData.getAuthUser == null
-                ? Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        FontAwesomeIcons.userAstronaut,
-                        size: 40.0,
-                        color: Colors.white,
-                      ),
-                      SizedBox(
-                        width: 20.0,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(top: 10.0),
-                        child: Text(
-                          'BDOPS',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 50.0,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ],
-                  )
-                : GestureDetector(
-                    onTap: () {
-                      Navigator.pushReplacementNamed(
-                        context,
-                        Profile.viewName,
-                      );
-                    },
-                    child: Column(
+    return Consumer<AuthProvider>(builder: (__, providerData, _) {
+      var _authUser = providerData.getAuthUser;
+
+      return Drawer(
+        child: ListView(
+          children: [
+            Container(
+              padding: EdgeInsets.only(top: 30.0, bottom: 10.0),
+              decoration: BoxDecoration(
+                color: Colors.teal,
+              ),
+              child: providerData.getAuthUser == null
+                  ? Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        providerData.getAuthUser.image == null
-                            ? Icon(
-                                FontAwesomeIcons.userAstronaut,
-                                size: 100.0,
-                                color: Colors.white,
-                              )
-                            : CircleAvatar(
-                                maxRadius: 100.0,
-                                backgroundImage: NetworkImage(
-                                    providerData.getAuthUser.image),
-                              ),
-                        Container(
-                          padding: EdgeInsets.only(left: 100.0),
-                          child: Icon(
-                            FontAwesomeIcons.eye,
-                            size: 30.0,
-                            color: Colors.yellow,
-                          ),
+                        Icon(
+                          FontAwesomeIcons.userAstronaut,
+                          size: 40.0,
+                          color: Colors.white,
                         ),
-                        SizedBox(height: 15.0),
-                        Text(
-                          providerData.getAuthUser == null
-                              ? 'Guest'
-                              : providerData.getAuthUser.username == null
-                                  ? providerData.getAuthUser.email
-                                  : providerData.getAuthUser.username,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 22.0,
-                          ),
+                        SizedBox(
+                          width: 20.0,
                         ),
-                        SizedBox(height: 10.0),
-                        Text(
-                          providerData.getAuthUser == null
-                              ? 'Please Login'
-                              : providerData.getAuthUser.email,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 16.0,
+                        Padding(
+                          padding: const EdgeInsets.only(top: 10.0),
+                          child: Text(
+                            'BDOPS',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 50.0,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                       ],
-                    ),
-                  ),
-          ),
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 10.0),
-            child: providerData.getAuthUser != null
-                ? RaisedButton(
-                    color: Colors.yellow.shade700,
-                    onPressed: () {
-                      providerData.logoutUser();
-                      Navigator.pushReplacementNamed(
-                          context, LoginView.viewName);
-                    },
-                    child: Text(
-                      'Log out',
-                      style: xSideNavbuttonText,
-                    ),
-                  )
-                : Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      RaisedButton(
-                        color: Colors.yellow.shade700,
-                        onPressed: () {
-                          Navigator.pushNamed(
-                            context,
-                            RegisterView.viewName,
-                          );
-                        },
-                        child: Text(
-                          'Sign UP',
-                          style: xSideNavbuttonText,
-                        ),
+                    )
+                  : GestureDetector(
+                      onTap: () {
+                        Navigator.pushReplacementNamed(
+                          context,
+                          Profile.viewName,
+                        );
+                      },
+                      child: Column(
+                        children: [
+                          providerData.getAuthUser.image == null
+                              ? Icon(
+                                  FontAwesomeIcons.userAstronaut,
+                                  size: 100.0,
+                                  color: Colors.white,
+                                )
+                              : CircleAvatar(
+                                  maxRadius: 100.0,
+                                  backgroundImage: NetworkImage(
+                                      providerData.getAuthUser.image),
+                                ),
+                          Container(
+                            padding: EdgeInsets.only(left: 100.0),
+                            child: Icon(
+                              FontAwesomeIcons.eye,
+                              size: 30.0,
+                              color: Colors.yellow,
+                            ),
+                          ),
+                          SizedBox(height: 15.0),
+                          Text(
+                            providerData.getAuthUser == null
+                                ? 'Guest'
+                                : providerData.getAuthUser.username == null
+                                    ? providerData.getAuthUser.email
+                                    : providerData.getAuthUser.username,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 22.0,
+                            ),
+                          ),
+                          SizedBox(height: 10.0),
+                          Text(
+                            providerData.getAuthUser == null
+                                ? 'Please Login'
+                                : providerData.getAuthUser.email,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16.0,
+                            ),
+                          ),
+                        ],
                       ),
-                      RaisedButton(
-                        color: Colors.teal,
-                        child: Text(
-                          'Log In',
-                          style: xSideNavbuttonText,
+                    ),
+            ),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 10.0),
+              child: providerData.getAuthUser != null
+                  ? RaisedButton(
+                      color: Colors.yellow.shade700,
+                      onPressed: () {
+                        providerData.logoutUser();
+                        Navigator.pushReplacementNamed(
+                            context, LoginView.viewName);
+                      },
+                      child: Text(
+                        'Log out',
+                        style: xSideNavbuttonText,
+                      ),
+                    )
+                  : Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        RaisedButton(
+                          color: Colors.yellow.shade700,
+                          onPressed: () {
+                            Navigator.pushNamed(
+                              context,
+                              RegisterView.viewName,
+                            );
+                          },
+                          child: Text(
+                            'Sign UP',
+                            style: xSideNavbuttonText,
+                          ),
                         ),
-                        onPressed: () {
-                          Navigator.of(context).pushNamed(
-                            LoginView.viewName,
-                          );
-                        },
-                      )
-                    ],
-                  ),
-          ),
-          SideNavOption(
-            navName: 'Cluster',
-            iconData: Icons.map,
-            iconColor: Colors.teal,
-            onPress: () {
-              Navigator.of(context).pushReplacementNamed(
-                ClusterView.viewName,
-              );
-            },
-          ),
-          SideNavOption(
-            navName: 'Staffs',
-            iconData: FontAwesomeIcons.users,
-            iconColor: Colors.teal,
-            onPress: () {
-              Navigator.of(context).pushReplacementNamed(
-                StaffView.viewName,
-              );
-            },
-          ),
-          SideNavOption(
-            navName: 'Forum',
-            iconData: Icons.forum,
-            iconColor: Colors.teal,
-            onPress: () {
-              Navigator.of(context).pushReplacementNamed(BlogListView.viewName);
-            },
-          ),
-        ],
-      )),
-    );
+                        RaisedButton(
+                          color: Colors.teal,
+                          child: Text(
+                            'Log In',
+                            style: xSideNavbuttonText,
+                          ),
+                          onPressed: () {
+                            Navigator.of(context).pushNamed(
+                              LoginView.viewName,
+                            );
+                          },
+                        )
+                      ],
+                    ),
+            ),
+            SideNavOption(
+              navName: 'Cluster',
+              iconData: Icons.map,
+              iconColor: Colors.teal,
+              onPress: () {
+                Navigator.of(context).pushReplacementNamed(
+                  ClusterView.viewName,
+                );
+              },
+            ),
+            if (_authUser != null && _authUser.isAuthority == true)
+              SideNavOption(
+                navName: 'Staffs',
+                iconData: FontAwesomeIcons.users,
+                iconColor: Colors.teal,
+                onPress: () {
+                  Navigator.of(context).pushReplacementNamed(
+                    StaffView.viewName,
+                  );
+                },
+              ),
+            SideNavOption(
+              navName: 'Forum',
+              iconData: Icons.forum,
+              iconColor: Colors.teal,
+              onPress: () {
+                Navigator.of(context)
+                    .pushReplacementNamed(BlogListView.viewName);
+              },
+            ),
+          ],
+        ),
+      );
+    });
   }
 }
 

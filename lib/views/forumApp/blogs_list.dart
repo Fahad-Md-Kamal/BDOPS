@@ -4,6 +4,7 @@ import 'package:bdopsApp/providers/forum_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/shared/sidenav.dart';
 import 'package:bdopsApp/views/authentication/login.dart';
+import 'package:bdopsApp/views/forumApp/blog_detail_header.dart';
 import 'package:bdopsApp/widgets/api_fail_view.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -164,6 +165,7 @@ class _BlogListViewState extends State<BlogListView> {
 class BlogPostListView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    var _authUser = Provider.of<AuthProvider>(context).getAuthUser;
     return Consumer<ForumProvider>(
       builder: (_, providerData, __) {
         var _blogPostList = providerData.getBlogList;
@@ -182,98 +184,55 @@ class BlogPostListView extends StatelessWidget {
                         BlogPostDetailView.viewName,
                       );
                     },
-                    child: Container(
+                    child: Card(
+                      color: _blogPost.isApproved == false
+                          ? Colors.grey
+                          : Colors.white,
+                      elevation: 3.0,
                       margin: EdgeInsets.symmetric(
                         horizontal: 10.0,
-                        vertical: 5.0,
+                        vertical: 8.0,
                       ),
-                      child: Card(
-                        elevation: 3.0,
-                        child: Column(
-                          children: [
-                            Row(
-                              children: [
+                      child: Column(
+                        children: [
+                          BlogHeaderSection(blogDetail: _blogPost),
+                          ReUseAbleSeperator(),
+                          Text(
+                            _blogPost.title,
+                            textAlign: TextAlign.center,
+                            style: xAppBardTitle.copyWith(
+                              fontSize: 18.0,
+                              color: Colors.orange.shade600,
+                            ),
+                          ),
+                          ReUseAbleSeperator(),
+                          if (_blogPost.contentImage != null)
+                            Column(
+                              children: <Widget>[
                                 Container(
-                                  padding: EdgeInsets.all(6.0),
-                                  margin: EdgeInsets.only(right: 20.0),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(80.0),
-                                    boxShadow: [
-                                      BoxShadow(
-                                          color: Colors.teal.withOpacity(.2),
-                                          blurRadius: 10,
-                                          spreadRadius: 0.1,
-                                          offset: Offset(0, 1)),
-                                    ],
-                                  ),
-                                  child: _blogPost.author.image == null
-                                      ? Icon(
-                                          FontAwesomeIcons.userCircle,
-                                          size: 55.0,
-                                          color: Colors.teal,
-                                        )
-                                      : CircleAvatar(
-                                          backgroundImage: NetworkImage(
-                                              _blogPost.author.image),
-                                          radius: 30.0,
-                                        ),
-                                ),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      _blogPost.author.email,
-                                      style: xAppBardTitle.copyWith(
-                                        fontSize: 15.0,
-                                        color: Colors.teal.shade800,
-                                      ),
-                                    ),
-                                    Text(
-                                      _blogPost.timestamp,
-                                    ),
-                                  ],
+                                  margin: EdgeInsets.symmetric(
+                                      vertical: 5.0, horizontal: 5.0),
+                                  child: Image.network(_blogPost.contentImage),
                                 ),
                               ],
                             ),
-                            ReUseAbleSeperator(),
-                            Text(
-                              _blogPost.title,
-                              style: xAppBardTitle.copyWith(
-                                fontSize: 18.0,
-                                color: Colors.orange.shade600,
+                          if (_blogPost.content != null)
+                            Container(
+                              padding: const EdgeInsets.all(10.0),
+                              margin: EdgeInsets.symmetric(vertical: 5.0),
+                              child: Text(_blogPost.content),
+                            ),
+                          if (_blogPost.totalComments != null)
+                            Container(
+                              padding:
+                                  EdgeInsets.only(right: 20.0, bottom: 5.0),
+                              alignment: Alignment.topRight,
+                              child: Icon(
+                                FontAwesomeIcons.comments,
+                                color: Colors.orange,
                               ),
                             ),
-                            ReUseAbleSeperator(),
-                            _blogPost.contentImage != null
-                                ? Column(
-                                    children: <Widget>[
-                                      Container(
-                                        margin: EdgeInsets.symmetric(
-                                            vertical: 5.0, horizontal: 5.0),
-                                        child: Image.network(
-                                            _blogPost.contentImage),
-                                      ),
-                                    ],
-                                  )
-                                : Container(),
-                            _blogPost.content != null
-                                ? Container(
-                                    padding: const EdgeInsets.all(10.0),
-                                    margin: EdgeInsets.symmetric(vertical: 5.0),
-                                    child: Text(_blogPost.content),
-                                  )
-                                : Container(),
-                            if (_blogPost.totalComments != null)
-                              Container(
-                                  padding:
-                                      EdgeInsets.only(right: 20.0, bottom: 5.0),
-                                  alignment: Alignment.topRight,
-                                  child: Icon(
-                                    FontAwesomeIcons.comments,
-                                    color: Colors.orange,
-                                  )),
-                          ],
-                        ),
+                        ],
                       ),
                     ),
                   );

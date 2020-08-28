@@ -105,7 +105,10 @@ class _ProfileState extends State<Profile> {
                                 borderRadius: BorderRadius.circular(100.0),
                                 boxShadow: [
                                   BoxShadow(
-                                      color: Colors.grey,
+                                      color:
+                                          _user.image == null && _image == null
+                                              ? Colors.white
+                                              : Colors.grey,
                                       spreadRadius: 3,
                                       blurRadius: 10,
                                       offset: Offset(0, 8)),

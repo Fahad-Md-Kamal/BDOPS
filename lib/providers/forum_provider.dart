@@ -63,7 +63,7 @@ class ForumProvider with ChangeNotifier {
     }
   }
 
-  Future<bool> updateBlogPost(BlogPost blogPost, File image) async {
+  Future<bool> updateBlogPost({BlogPost blogPost, File image}) async {
     try {
       var response = await ForumApiService().updateBlogPost(
         blogPost: blogPost,
@@ -209,6 +209,15 @@ class ForumProvider with ChangeNotifier {
 
   void _setMessage(value) {
     _errorMessage = value;
+    notifyListeners();
+  }
+
+  void toggleApproval(BlogPost blogPost) {
+    var blogInList = _blogPostList.firstWhere(
+      (element) => element.id == blogPost.id,
+    );
+    blogInList.toggleApproval();
+    blogPost.toggleApproval();
     notifyListeners();
   }
 

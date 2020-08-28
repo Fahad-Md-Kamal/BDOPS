@@ -1,5 +1,6 @@
 import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
+import 'package:bdopsApp/shared/sidenav.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:bdopsApp/widgets/form_inputfield.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
@@ -40,6 +41,7 @@ class _LoginViewState extends State<LoginView> {
           style: xAppBardTitle,
         ),
       ),
+      drawer: AppSideNav(),
       body: Consumer<AuthProvider>(
         builder: (context, providerData, _) => Container(
           padding: EdgeInsets.symmetric(

@@ -7,7 +7,6 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 
 import 'blog_update_form.dart';
-import 'blogs_list.dart';
 
 class BlogHeaderSection extends StatelessWidget {
   const BlogHeaderSection({
@@ -23,73 +22,75 @@ class BlogHeaderSection extends StatelessWidget {
     return Consumer<AuthProvider>(
       builder: (_, providerData, __) {
         var _authUser = providerData.getAuthUser;
-        return Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Container(
-              padding: EdgeInsets.all(6.0),
-              margin: EdgeInsets.only(right: 20.0),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(80.0),
-                boxShadow: [
-                  BoxShadow(
-                      color: Colors.teal.withOpacity(.2),
-                      blurRadius: 10,
-                      spreadRadius: 0.1,
-                      offset: Offset(0, 1)),
-                ],
-              ),
-              child: CircleAvatar(
-                backgroundImage: NetworkImage(_blogDetail.author.image),
-                radius: 30.0,
-              ),
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  _blogDetail.author.email,
-                  style: xAppBardTitle.copyWith(
-                    fontSize: 15.0,
-                    color: Colors.teal.shade800,
+
+        return Container(
+          child: ListTile(
+            leading: _blogDetail.author.image == null
+                ? Icon(
+                    FontAwesomeIcons.userAlt,
+                    color: Colors.teal,
+                    size: 40,
+                  )
+                : CircleAvatar(
+                    backgroundImage: NetworkImage(_blogDetail.author.image),
+                    radius: 30.0,
                   ),
-                ),
-                SizedBox(height: 5.0),
-                Text(_blogDetail.timestamp),
-              ],
+            title: Text(
+              _blogDetail.author.username ?? _blogDetail.author.email,
+              style: xAppBardTitle.copyWith(
+                fontSize: 15.0,
+                color: Colors.teal,
+              ),
             ),
-            (_authUser != null && _authUser.id == _blogDetail.author.id) ||
-                    (_authUser != null && _authUser.isStaff == true)
-                ? Row(
-                    children: [
-                      IconButton(
-                        icon: Icon(
-                          FontAwesomeIcons.edit,
-                          color: Colors.teal,
-                        ),
-                        onPressed: () {
-                          Navigator.pushNamed(
-                            context,
-                            BlogPostUpdateView.viewName,
+            subtitle: Text(_blogDetail.timestamp),
+            trailing: (_authUser != null &&
+                    _blogDetail.author.id == _authUser.id &&
+                    _authUser.isStaff == false)
+                ? SizedBox()
+                : IconButton(
+                    icon: Icon(Icons.more_vert),
+                    onPressed: () {
+                      showDialog(
+                        context: context,
+                        builder: (context) {
+                          return AlertDialog(
+                            title: Text('Choose Action'),
+                            actions: [
+                              IconButton(
+                                icon: Icon(
+                                  FontAwesomeIcons.trashAlt,
+                                  color: Colors.red,
+                                ),
+                                onPressed: () {
+                                  Provider.of<ForumProvider>(context,
+                                          listen: false)
+                                      .deleteBlogPost(_blogDetail.id);
+                                  Navigator.pop(context);
+                                },
+                              ),
+                              IconButton(
+                                icon: Icon(
+                                  FontAwesomeIcons.edit,
+                                  color: Colors.teal,
+                                ),
+                                onPressed: () {
+                                  Provider.of<ForumProvider>(
+                                    context,
+                                    listen: false,
+                                  ).fetchSingleBlog(_blogDetail.id);
+                                  Navigator.popAndPushNamed(
+                                    context,
+                                    BlogPostUpdateView.viewName,
+                                  );
+                                },
+                              ),
+                            ],
                           );
                         },
-                      ),
-                      IconButton(
-                        icon: Icon(
-                          FontAwesomeIcons.trash,
-                          color: Colors.red,
-                        ),
-                        onPressed: () {
-                          Provider.of<ForumProvider>(context, listen: false)
-                              .deleteBlogPost(_blogDetail.id);
-                          Navigator.pop(context);
-                        },
-                      ),
-                      SizedBox(width: 10.0),
-                    ],
-                  )
-                : Container(width: 100),
-          ],
+                      );
+                    },
+                  ),
+          ),
         );
       },
     );

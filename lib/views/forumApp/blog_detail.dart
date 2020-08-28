@@ -1,3 +1,4 @@
+import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/providers/forum_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/shared/pop_comment_form.dart';
@@ -31,71 +32,82 @@ class BlogPostDetailView extends StatelessWidget {
                     ),
                   ),
                 )
-              : SingleChildScrollView(
+              : ListView(
                   physics: ScrollPhysics(),
-                  child: Column(
-                    children: <Widget>[
-                      Card(
-                        margin: EdgeInsets.symmetric(
-                            horizontal: 10.0, vertical: 10.0),
-                        elevation: 4.0,
-                        child: Column(
-                          children: <Widget>[
-                            BlogHeaderSection(blogDetail: _blogDetail),
-                            ReUseAbleSeperator(),
-                            _blogDetail.contentImage != null
-                                ? Column(
-                                    children: <Widget>[
-                                      Container(
-                                        margin: EdgeInsets.symmetric(
-                                            vertical: 5.0, horizontal: 5.0),
-                                        child: Image.network(
-                                            _blogDetail.contentImage),
-                                      ),
-                                    ],
-                                  )
-                                : Container(),
-                            _blogDetail.content != null
-                                ? Container(
-                                    padding: const EdgeInsets.all(10.0),
-                                    margin: EdgeInsets.symmetric(vertical: 5.0),
-                                    child: Text(_blogDetail.content),
-                                  )
-                                : Container(),
-                            Container(
-                              margin: EdgeInsets.only(right: 10.0),
-                              alignment: Alignment.topRight,
-                              child: RaisedButton.icon(
-                                color: Colors.orange,
-                                onPressed: () {
-                                  PopUpDialogForm.popupFormShowDialog(
-                                    context,
-                                    blogPost: _blogDetail,
-                                  );
-                                },
-                                icon: Icon(
-                                  Icons.comment,
-                                  color: Colors.white,
-                                ),
-                                label: Text(
-                                  'Reply',
-                                  style: xHighligtedText.copyWith(
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ),
+                  children: [
+                    Card(
+                      borderOnForeground: true,
+                      margin: EdgeInsets.symmetric(
+                          horizontal: 10.0, vertical: 10.0),
+                      elevation: 2.0,
+                      child: Column(
+                        children: <Widget>[
+                          BlogHeaderSection(blogDetail: _blogDetail),
+                          ReUseAbleSeperator(),
+                          Text(
+                            _blogDetail.title,
+                            style: xAppBardTitle.copyWith(
+                              color: Colors.orange.shade700,
                             ),
-                            if (_blogDetail.comments.length > 0)
-                              for (var comment in _blogDetail.comments)
-                                CommentRepresentation(
-                                  blogDetail: _blogDetail,
-                                  comment: comment,
+                            textAlign: TextAlign.center,
+                          ),
+                          ReUseAbleSeperator(),
+                          _blogDetail.contentImage != null
+                              ? Column(
+                                  children: <Widget>[
+                                    Container(
+                                      margin: EdgeInsets.symmetric(
+                                          vertical: 5.0, horizontal: 5.0),
+                                      child: Image.network(
+                                          _blogDetail.contentImage),
+                                    ),
+                                  ],
                                 )
-                          ],
-                        ),
+                              : Container(),
+                          _blogDetail.content != null
+                              ? Container(
+                                  padding: const EdgeInsets.all(10.0),
+                                  margin: EdgeInsets.symmetric(vertical: 5.0),
+                                  child: Text(_blogDetail.content),
+                                )
+                              : Container(),
+                          Container(
+                            margin: EdgeInsets.only(right: 10.0),
+                            alignment: Alignment.topRight,
+                            child: Provider.of<AuthProvider>(context)
+                                        .getAuthUser ==
+                                    null
+                                ? Container()
+                                : RaisedButton.icon(
+                                    color: Colors.orange,
+                                    onPressed: () {
+                                      PopUpDialogForm.popupFormShowDialog(
+                                        context,
+                                        blogPost: _blogDetail,
+                                      );
+                                    },
+                                    icon: Icon(
+                                      Icons.comment,
+                                      color: Colors.white,
+                                    ),
+                                    label: Text(
+                                      'Reply',
+                                      style: xHighligtedText.copyWith(
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
+                    ),
+                    if (_blogDetail.comments.length > 0)
+                      for (var comment in _blogDetail.comments)
+                        CommentRepresentation(
+                          blogDetail: _blogDetail,
+                          comment: comment,
+                        )
+                  ],
                 ),
         );
       },

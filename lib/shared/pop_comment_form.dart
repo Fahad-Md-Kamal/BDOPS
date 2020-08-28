@@ -48,6 +48,7 @@ class PopUpDialogForm {
                     Padding(
                       padding: EdgeInsets.all(8.0),
                       child: TextFormField(
+                        autofocus: true,
                         keyboardType: TextInputType.multiline,
                         maxLines: null,
                         validator: (value) {

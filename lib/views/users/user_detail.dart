@@ -2,6 +2,7 @@ import 'package:bdopsApp/models/user.dart';
 import 'package:bdopsApp/providers/user_provider.dart';
 import 'package:bdopsApp/shared/ScreenArguments.dart';
 import 'package:bdopsApp/shared/const.dart';
+import 'package:bdopsApp/widgets/checkbox.dart';
 import 'package:bdopsApp/widgets/circular_avator.dart';
 import 'package:bdopsApp/widgets/form_inputfield.dart';
 import 'package:bdopsApp/widgets/readonly_text.dart';
@@ -216,36 +217,6 @@ class UserPermissions extends StatelessWidget {
           },
         ),
       ],
-    );
-  }
-}
-
-class ReUseableCheckboxTile extends StatelessWidget {
-  ReUseableCheckboxTile({
-    @required this.role,
-    @required this.roleName,
-    this.checkBoxCallback,
-  });
-
-  final bool role;
-  final String roleName;
-  final Function checkBoxCallback;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      contentPadding: EdgeInsets.symmetric(vertical: 10.0),
-      leading: Checkbox(
-        activeColor: Colors.yellow.shade900,
-        value: role,
-        onChanged: checkBoxCallback,
-      ),
-      trailing: Text(
-        roleName,
-        style: role == true
-            ? xSideNavTileText.copyWith(color: Colors.yellow.shade900)
-            : xSideNavTileText,
-      ),
     );
   }
 }

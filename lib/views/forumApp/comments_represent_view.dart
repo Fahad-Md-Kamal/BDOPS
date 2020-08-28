@@ -1,5 +1,6 @@
 import 'package:bdopsApp/models/blog_data.dart';
 import 'package:bdopsApp/models/comments.dart';
+import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/providers/forum_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/shared/pop_comment_form.dart';
@@ -21,11 +22,12 @@ class CommentRepresentation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var _authUser = Provider.of<AuthProvider>(context).getAuthUser;
     return GestureDetector(
       onTap: () {},
       child: Card(
         margin: EdgeInsets.symmetric(horizontal: 10.0, vertical: 5.0),
-        elevation: 10.0,
+        elevation: 2.0,
         child: Padding(
           padding: EdgeInsets.all(8.0),
           child: Column(
@@ -40,21 +42,25 @@ class CommentRepresentation extends StatelessWidget {
                       borderRadius: BorderRadius.circular(80.0),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.teal.withOpacity(.2),
+                          color: _blogDetail.author.image == null
+                              ? Colors.white
+                              : Colors.teal.withOpacity(.2),
                           blurRadius: 10,
                           spreadRadius: 0.1,
                           offset: Offset(0, 1),
                         ),
                       ],
                     ),
-                    child: _blogDetail.author.image != null
+                    child: _blogDetail.author.image == null
                         ? Icon(
-                            FontAwesomeIcons.userCircle,
+                            FontAwesomeIcons.userAlt,
                             size: 40.0,
                             color: Colors.teal.shade600,
                           )
                         : CircleAvatar(
-                            backgroundImage: NetworkImage(comment.author.image),
+                            backgroundImage: NetworkImage(
+                              comment.author.image,
+                            ),
                             radius: 30.0,
                           ),
                   ),
@@ -69,7 +75,7 @@ class CommentRepresentation extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        '23-August-2020',
+                        comment.timestamp,
                         style: xAppBardTitle.copyWith(
                           fontSize: 12.0,
                           color: Colors.grey,
@@ -82,43 +88,51 @@ class CommentRepresentation extends StatelessWidget {
               ReUseAbleSeperator(),
               Text(comment.content, style: xHighligtedText),
               ReUseAbleSeperator(),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
+              Column(
                 children: [
-                  IconButton(
-                    onPressed: () {
-                      ConfirmationDialog.confirmationDialog(
-                        dialogTitle: 'Delete Comment ?',
-                        context: context,
-                        comment: comment,
-                        redButtonPress: () {
-                          Provider.of<ForumProvider>(context, listen: false)
-                              .deleteComment(comment.id);
-                          Navigator.pop(context);
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      if (_authUser != null &&
+                          (_authUser.id == comment.author.id ||
+                              _authUser.isAuthority == true))
+                        IconButton(
+                          onPressed: () {
+                            ConfirmationDialog.confirmationDialog(
+                              dialogTitle: 'Delete Comment ?',
+                              context: context,
+                              comment: comment,
+                              redButtonPress: () {
+                                Provider.of<ForumProvider>(context,
+                                        listen: false)
+                                    .deleteComment(comment.id);
+                                Navigator.pop(context);
+                              },
+                            );
+                          },
+                          icon: Icon(
+                            FontAwesomeIcons.trashAlt,
+                            color: Colors.red,
+                          ),
+                        ),
+                      IconButton(
+                        icon: Icon(
+                          FontAwesomeIcons.commentDots,
+                          color: Colors.teal,
+                        ),
+                        onPressed: () {
+                          PopUpDialogForm.popupFormShowDialog(
+                            context,
+                            blogPost: _blogDetail,
+                            parentCommentModel: comment,
+                          );
                         },
-                      );
-                    },
-                    icon: Icon(
-                      FontAwesomeIcons.trashAlt,
-                      color: Colors.red,
-                    ),
+                      ),
+                    ],
                   ),
-                  IconButton(
-                    icon: Icon(
-                      FontAwesomeIcons.edit,
-                      color: Colors.teal,
-                    ),
-                    onPressed: () {
-                      PopUpDialogForm.popupFormShowDialog(
-                        context,
-                        blogPost: _blogDetail,
-                        parentCommentModel: comment,
-                      );
-                    },
-                  ),
+                  ReUseAbleSeperator(),
                 ],
               ),
-              ReUseAbleSeperator(),
               if (comment.replies != null)
                 for (var reply in comment.replies)
                   RepliesRepresentation(
@@ -145,6 +159,7 @@ class RepliesRepresentation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var _authUser = Provider.of<AuthProvider>(context).getAuthUser;
     return Padding(
       padding: EdgeInsets.only(left: 30.0),
       child: Column(
@@ -155,7 +170,7 @@ class RepliesRepresentation extends StatelessWidget {
               Flexible(
                 child: Text(
                   // TODO: Format the Data time
-                  'Replied By: ${reply.author.email} on {20-Jun-30}',
+                  'Replied By: ${reply.author.email} \nOn: ${reply.timestamp}',
                   style: xHighligtedText.copyWith(
                     color: Colors.orange.shade700,
                   ),
@@ -163,56 +178,58 @@ class RepliesRepresentation extends StatelessWidget {
               ),
             ],
           ),
+          ReUseAbleSeperator(),
           Text(reply.content),
           ReUseAbleSeperator(),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              GestureDetector(
-                onTap: () {
-                  showDialog(
-                    context: context,
-                    builder: (context) {
-                      return AlertDialog(
-                        content: Text(
-                          'Delete Reply ?',
-                          style: xHighligtedText.copyWith(
-                            color: Colors.teal,
-                          ),
-                        ),
-                        actions: [
-                          IconButton(
-                            icon: Icon(
-                              FontAwesomeIcons.trash,
-                              color: Colors.red,
+          if (_authUser.id == reply.author.id || _authUser.isAuthority == true)
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                GestureDetector(
+                  onTap: () {
+                    showDialog(
+                      context: context,
+                      builder: (context) {
+                        return AlertDialog(
+                          content: Text(
+                            'Delete Reply ?',
+                            style: xHighligtedText.copyWith(
+                              color: Colors.teal,
                             ),
-                            onPressed: () {
-                              Provider.of<ForumProvider>(
-                                context,
-                                listen: false,
-                              ).deleteReply(
-                                commentId: comment.id,
-                                replyId: reply.id,
-                              );
-                              Navigator.pop(context);
-                            },
                           ),
-                        ],
-                      );
-                    },
-                  );
-                },
-                child: Text(
-                  'Delete',
-                  style: xHighligtedText.copyWith(
-                    color: Colors.red,
-                    fontSize: 15.0,
+                          actions: [
+                            IconButton(
+                              icon: Icon(
+                                FontAwesomeIcons.trash,
+                                color: Colors.red,
+                              ),
+                              onPressed: () {
+                                Provider.of<ForumProvider>(
+                                  context,
+                                  listen: false,
+                                ).deleteReply(
+                                  commentId: comment.id,
+                                  replyId: reply.id,
+                                );
+                                Navigator.pop(context);
+                              },
+                            ),
+                          ],
+                        );
+                      },
+                    );
+                  },
+                  child: Text(
+                    'Delete',
+                    style: xHighligtedText.copyWith(
+                      color: Colors.red,
+                      fontSize: 15.0,
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
-          ReUseAbleSeperator(),
+                ReUseAbleSeperator(),
+              ],
+            ),
         ],
       ),
     );
