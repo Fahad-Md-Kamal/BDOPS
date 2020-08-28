@@ -10,6 +10,7 @@ class CommentCreateSerializer(serializers.ModelSerializer):
     Responsible for serializing Comments
     '''
     author = UserListSerializer(many=False, read_only=True)
+    timestamp = serializers.SerializerMethodField()
 
     class Meta:
         model = Comment
@@ -20,11 +21,9 @@ class CommentCreateSerializer(serializers.ModelSerializer):
                   'parent_comment',
                   'content')
 
-    # def validate_parent(self, value):
-    #     if value.blog.id != self.id:
-    #         raise serializers.ValidationError(
-    #             'Invalid comment creation attempt')
-    #     return value
+    def get_timestamp(self, obj):
+        timestampStr = obj.timestamp.strftime("%d %B %Y")
+        return timestampStr
 
 
 class CommentChildSerializer(serializers.HyperlinkedModelSerializer):
@@ -32,6 +31,7 @@ class CommentChildSerializer(serializers.HyperlinkedModelSerializer):
     Responsible for serializing Comments
     '''
     author = UserListSerializer(many=False, read_only=True)
+    timestamp = serializers.SerializerMethodField()
 
     class Meta:
         model = Comment
@@ -41,7 +41,12 @@ class CommentChildSerializer(serializers.HyperlinkedModelSerializer):
                   'blog',
                   'parent_comment',
                   'author',
-                  'blog',)
+                  'blog',
+                  'timestamp',)
+
+    def get_timestamp(self, obj):
+        timestampStr = obj.timestamp.strftime("%d %B %Y")
+        return timestampStr
 
 
 class CommentDetailSerializer(serializers.HyperlinkedModelSerializer):
@@ -50,6 +55,7 @@ class CommentDetailSerializer(serializers.HyperlinkedModelSerializer):
     '''
     author = UserListSerializer(many=False, read_only=True)
     replies = CommentChildSerializer(many=True, required=False)
+    timestamp = serializers.SerializerMethodField()
 
     class Meta:
         model = Comment
@@ -60,4 +66,9 @@ class CommentDetailSerializer(serializers.HyperlinkedModelSerializer):
                   'parent_comment',
                   'author',
                   'total_replies',
+                  'timestamp',
                   'replies',)
+
+    def get_timestamp(self, obj):
+        timestampStr = obj.timestamp.strftime("%d %B %Y")
+        return timestampStr

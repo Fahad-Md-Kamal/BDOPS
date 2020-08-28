@@ -60,6 +60,9 @@ class BlogPost(models.Model):
     def __str__(self):
         return self.title[:20]
 
+    class Meta:
+        ordering = ('-timestamp',)
+
 
 class Comment(models.Model):
     '''
@@ -91,3 +94,6 @@ class Comment(models.Model):
 
     def __str__(self):
         return self.content[:15]
+
+    class Meta:
+        ordering = ('-timestamp',)

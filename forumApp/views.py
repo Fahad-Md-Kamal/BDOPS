@@ -10,7 +10,17 @@ class BlogListAPIView(generics.ListAPIView):
     Responsible for representing blog list view
     '''
     serializer_class = serializers.BlogListSerializer
-    queryset = BlogPost.objects.all()
+    # queryset = BlogPost.objects.all()
+
+    def get_serializer_class(self):
+        if self.request.user.is_staff:
+            return serializers.BlogAdminListSerializer
+        return serializers.BlogListSerializer
+
+    def get_queryset(self):
+        if self.request.user.is_staff:
+            return BlogPost.objects.all()
+        return BlogPost.objects.filter(is_approved=True)
 
 
 class BlogCreateAPIView(generics.CreateAPIView):

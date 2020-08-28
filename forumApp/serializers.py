@@ -1,4 +1,3 @@
-from django.utils.timezone import now
 
 from rest_framework import serializers
 
@@ -41,7 +40,7 @@ class BlogPostAdminSerializer(BlogPostUserSerializer):
     Will be serializing blog post's data for Admin
     '''
     author = UserListSerializer(read_only=True)
-    posted_since = serializers.SerializerMethodField()
+    timestamp = serializers.SerializerMethodField()
 
     class Meta:
         model = BlogPost
@@ -51,15 +50,15 @@ class BlogPostAdminSerializer(BlogPostUserSerializer):
                   'content',
                   'content_image',
                   'is_approved',
+                  'timestamp',
                   'updated_on',
-                  'posted_since',
                   'author',
                   'total_comments',
-                  'comments',
-                  'timestamp',)
+                  'comments',)
 
-    def get_posted_since(self, obj):
-        return (now() - obj.timestamp).days
+    def get_timestamp(self, obj):
+        timestampStr = obj.timestamp.strftime("%d %B %Y")
+        return timestampStr
 
 
 class BlogListSerializer(BlogPostUserSerializer):
@@ -67,6 +66,7 @@ class BlogListSerializer(BlogPostUserSerializer):
     Will be serializing blog post's data for Admin
     '''
     author = UserListSerializer(read_only=True)
+    timestamp = serializers.SerializerMethodField()
 
     class Meta:
         model = BlogPost
@@ -76,6 +76,35 @@ class BlogListSerializer(BlogPostUserSerializer):
                   'content',
                   'content_image',
                   'total_comments',
-                  'author',
                   'updated_on',
-                  'timestamp',)
+                  'timestamp',
+                  'author',)
+
+    def get_timestamp(self, obj):
+        timestampStr = obj.timestamp.strftime("%d %B %Y")
+        return timestampStr
+
+
+class BlogAdminListSerializer(BlogPostUserSerializer):
+    '''
+    Will be serializing blog post's data for Admin
+    '''
+    author = UserListSerializer(read_only=True)
+    timestamp = serializers.SerializerMethodField()
+
+    class Meta:
+        model = BlogPost
+        fields = ('url',
+                  'id',
+                  'title',
+                  'content',
+                  'content_image',
+                  'total_comments',
+                  'is_approved',
+                  'updated_on',
+                  'timestamp',
+                  'author',)
+
+    def get_timestamp(self, obj):
+        timestampStr = obj.timestamp.strftime("%d %B %Y")
+        return timestampStr
