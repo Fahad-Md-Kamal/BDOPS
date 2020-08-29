@@ -49,10 +49,13 @@ class UserApiService extends RequestHeader {
     );
   }
 
-  Future<http_dio.Response> getAllUsers() async {
+  Future<http_dio.Response> getAllUsers({
+    int limit,
+    int offset,
+  }) async {
     final preferences = await SharedPreferences.getInstance();
     return await _dio.get(
-      '$baseUrl/user/list/',
+      '$baseUrl/user/list/?limit=$limit&offset=$offset',
       options: http_dio.Options(
         responseType: http_dio.ResponseType.json,
         headers: {

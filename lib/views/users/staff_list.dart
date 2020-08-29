@@ -1,3 +1,4 @@
+import 'package:bdopsApp/models/pagination.dart';
 import 'package:bdopsApp/providers/user_provider.dart';
 import 'package:bdopsApp/shared/ScreenArguments.dart';
 import 'package:bdopsApp/shared/sidenav.dart';
@@ -22,6 +23,7 @@ class _StaffViewState extends State<StaffView> {
   @override
   void initState() {
     super.initState();
+    Future.microtask(() => context.read<UserProvider>().emptydata());
     Future.microtask(() => context.read<UserProvider>().fetchUsersList());
   }
 
@@ -118,16 +120,48 @@ class _StaffViewState extends State<StaffView> {
   }
 }
 
-class UsersListView extends StatelessWidget {
+class UsersListView extends StatefulWidget {
+  @override
+  _UsersListViewState createState() => _UsersListViewState();
+}
+
+class _UsersListViewState extends State<UsersListView> {
+  ScrollController _scrollController = ScrollController();
+  Pagination _pagination = Pagination();
+  int currentItem = 0;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    _scrollController.addListener(() {
+      if (_scrollController.position.maxScrollExtent ==
+          _scrollController.position.pixels) {
+        currentItem += 5;
+        if (currentItem < _pagination.count) {
+          Provider.of<UserProvider>(
+            context,
+            listen: false,
+          ).fetchUsersList(
+            limit: 1,
+            offset: currentItem,
+          );
+        }
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Consumer<UserProvider>(
       builder: (_, providerData, __) {
         var _userList = providerData.getUsersList;
+        _pagination = providerData.getUserPagination;
 
         return _userList == null
             ? ApiFailedData(message: providerData.getMessage)
             : ListView.builder(
+                controller: _scrollController,
                 padding: EdgeInsets.symmetric(vertical: 20.0),
                 itemCount: _userList.length,
                 itemBuilder: (context, index) {

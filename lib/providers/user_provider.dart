@@ -1,3 +1,4 @@
+import 'package:bdopsApp/models/pagination.dart';
 import 'package:bdopsApp/models/user.dart';
 import 'package:bdopsApp/services/users_api_service.dart';
 import 'package:flutter/foundation.dart';
@@ -5,9 +6,11 @@ import 'package:flutter/foundation.dart';
 enum ViewState { Busy, Idle }
 
 class UserProvider with ChangeNotifier {
+  Pagination _pagination = Pagination();
   User _detailUser;
   List<User> _usersList;
   String _errorMessage;
+
   ViewState _state = ViewState.Idle;
 
   Future<User> fetchSingeUser(int userId) async {
@@ -40,16 +43,21 @@ class UserProvider with ChangeNotifier {
     }
   }
 
-  Future<bool> fetchUsersList() async {
+  Future<bool> fetchUsersList({int limit, int offset}) async {
     _setState(ViewState.Busy);
     try {
-      var response = await UserApiService().getAllUsers();
+      var response = await UserApiService().getAllUsers(
+        limit: limit,
+        offset: offset,
+      );
       _setState(ViewState.Idle);
-      List<User> _users = [];
-      for (var item in response.data) {
-        _users.add(User.fromJson(item));
+
+      _setPagination(Pagination.fromJson(response.data));
+      print(response.data);
+      for (var _user in response.data['results']) {
+        _setUsersList(User.fromJson(_user));
       }
-      _setUsersList(_users);
+
       return true;
     } catch (e) {
       //  TODO: Set error message dynamically;
@@ -59,33 +67,36 @@ class UserProvider with ChangeNotifier {
     }
   }
 
+  void emptydata() {
+    _usersList.clear();
+    _detailUser = null;
+    notifyListeners();
+  }
+
+  void _setPagination(data) {
+    _pagination = data;
+    notifyListeners();
+  }
+
   void _setUserDetail(data) {
     _detailUser = data;
     notifyListeners();
   }
-
-  User get getUserDetail => _detailUser;
 
   void _setMessage(value) {
     _errorMessage = value;
     notifyListeners();
   }
 
-  String get getMessage => _errorMessage;
-
   void _setUsersList(value) {
-    _usersList = value;
+    _usersList.add(value);
     notifyListeners();
   }
-
-  List<User> get getUsersList => _usersList;
 
   void _setState(ViewState viewState) {
     _state = viewState;
     notifyListeners();
   }
-
-  ViewState get getSate => _state;
 
   void toggleActive(User user) {
     user.isActive = !user.isActive;
@@ -111,4 +122,10 @@ class UserProvider with ChangeNotifier {
     user.isGeneralUser = !user.isGeneralUser;
     notifyListeners();
   }
+
+  User get getUserDetail => _detailUser;
+  String get getMessage => _errorMessage;
+  List<User> get getUsersList => _usersList;
+  Pagination get getUserPagination => _pagination;
+  ViewState get getSate => _state;
 }
