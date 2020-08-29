@@ -2,23 +2,31 @@ import 'dart:io';
 
 import 'package:bdopsApp/models/blog_data.dart';
 import 'package:bdopsApp/models/comments.dart';
+import 'package:bdopsApp/models/pagination.dart';
 import 'package:bdopsApp/services/forum_api_service.dart';
 import 'package:flutter/widgets.dart';
 
 class ForumProvider with ChangeNotifier {
+  Pagination _pagination = Pagination();
   String _errorMessage;
   BlogPost _blogPostDetail = BlogPost();
   List<BlogPost> _blogPostList = [];
 
-  Future<bool> fetchAllBlogs() async {
+  Future<bool> fetchAllBlogs({
+    int limit,
+    int offset,
+  }) async {
     try {
-      var response = await ForumApiService().getAllPosts();
-      List data = response.data;
-      data.forEach(
-        (blogPost) {
-          _setBlogList(BlogPost.fromJson(blogPost));
-        },
+      var response = await ForumApiService().getAllPosts(
+        limit: limit,
+        offset: offset,
       );
+      _setPagination(Pagination.fromJson(response.data));
+
+      for (var user in response.data['results']) {
+        _setBlogList(BlogPost.fromJson(user));
+      }
+
       _setMessage('Data loaded successfully');
       return true;
     } catch (e) {
@@ -221,6 +229,12 @@ class ForumProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  void _setPagination(value) {
+    _pagination = value;
+    notifyListeners();
+  }
+
   List<BlogPost> get getBlogList => _blogPostList;
   String get getMessge => _errorMessage;
+  Pagination get getPagination => _pagination;
 }

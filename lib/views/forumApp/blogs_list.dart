@@ -1,4 +1,5 @@
 import 'package:bdopsApp/models/blog_data.dart';
+import 'package:bdopsApp/models/pagination.dart';
 import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/providers/forum_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
@@ -162,16 +163,49 @@ class _BlogListViewState extends State<BlogListView> {
   }
 }
 
-class BlogPostListView extends StatelessWidget {
+class BlogPostListView extends StatefulWidget {
+  @override
+  _BlogPostListViewState createState() => _BlogPostListViewState();
+}
+
+class _BlogPostListViewState extends State<BlogPostListView> {
+  ScrollController _scrollController = ScrollController();
+  Pagination _pagination = Pagination();
+  int currentItem = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(() {
+      print(_pagination.count);
+      print(currentItem);
+      if (_scrollController.position.maxScrollExtent ==
+          _scrollController.position.pixels) {
+        currentItem += 1;
+        if (currentItem < _pagination.count) {
+          Provider.of<ForumProvider>(
+            context,
+            listen: false,
+          ).fetchAllBlogs(
+            offset: currentItem,
+            limit: 1,
+          );
+        }
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    var _authUser = Provider.of<AuthProvider>(context).getAuthUser;
     return Consumer<ForumProvider>(
       builder: (_, providerData, __) {
+        // _pagination = Provider.of<ForumProvider>(context).getPagination;
+        _pagination = providerData.getPagination;
         var _blogPostList = providerData.getBlogList;
         return _blogPostList == null
             ? ApiFailedData(message: providerData.getMessge)
             : ListView.builder(
+                controller: _scrollController,
                 padding: EdgeInsets.symmetric(vertical: 20.0),
                 itemCount: _blogPostList.length,
                 itemBuilder: (context, index) {
@@ -185,9 +219,8 @@ class BlogPostListView extends StatelessWidget {
                       );
                     },
                     child: Card(
-                      color: _blogPost.isApproved == false
-                          ? Colors.grey
-                          : Colors.white,
+                      color: Colors.grey,
+                      // : Colors.white,
                       elevation: 3.0,
                       margin: EdgeInsets.symmetric(
                         horizontal: 10.0,

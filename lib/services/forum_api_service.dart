@@ -10,10 +10,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 class ForumApiService {
   http_dio.Dio _dio = http_dio.Dio();
 
-  Future<http_dio.Response> getAllPosts() async {
+  Future<http_dio.Response> getAllPosts({
+    int limit,
+    int offset,
+  }) async {
     final preferences = await SharedPreferences.getInstance();
     return await _dio.get(
-      '$baseUrl/forum/blog/list/',
+      '$baseUrl/forum/blog/list/?limit=$limit&offset=$offset',
       options: http_dio.Options(
         responseType: http_dio.ResponseType.json,
         headers: {
