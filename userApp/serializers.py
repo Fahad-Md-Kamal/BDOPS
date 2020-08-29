@@ -20,6 +20,8 @@ class UserAdminDetailSerializers(serializers.HyperlinkedModelSerializer):
                   'email',
                   'first_name',
                   'last_name',
+                  'joined_on',
+                  'updated_on',
                   'is_active',
                   'is_staff',
                   'is_authority',
@@ -92,6 +94,8 @@ class UserDetailSerializer(UserAdminDetailSerializers):
                   'email',
                   'first_name',
                   'last_name',
+                  'joined_on',
+                  'updated_on',
                   'is_active',
                   'is_staff',
                   'is_authority',
@@ -128,4 +132,6 @@ class UserListSerializer(UserAdminDetailSerializers):
                   'id',
                   'image',
                   'email',
-                  'nid',)
+                  'nid',
+                  'joined_on',
+                  'updated_on',)

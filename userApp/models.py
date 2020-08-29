@@ -39,7 +39,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     is_general_user = models.BooleanField(default=False)
 
     timestamps = models.DateTimeField(auto_now_add=True)
-    update_on = models.DateTimeField(auto_now=True)
+    update = models.DateTimeField(auto_now=True)
 
     objects = user_manager.UserManager()
 
@@ -48,6 +48,14 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     def __str__(self):
         return self.email
+
+    @property
+    def joined_on(self):
+        return self.timestamps.strftime("%d %B %Y")
+
+    @property
+    def updated_on(self):
+        return self.update.strftime("%d %B %Y")
 
     def save(self, *args, **kwargs):
         super(User, self).save(*args, **kwargs)
