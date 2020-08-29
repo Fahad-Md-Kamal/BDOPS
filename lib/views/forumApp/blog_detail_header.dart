@@ -42,54 +42,55 @@ class BlogHeaderSection extends StatelessWidget {
                 color: Colors.teal,
               ),
             ),
-            subtitle: Text(_blogDetail.timestamp),
-            trailing: (_authUser != null &&
-                    _blogDetail.author.id == _authUser.id &&
-                    _authUser.isStaff == false)
+            subtitle: Text(_blogDetail.postedOn),
+            trailing: (_authUser == null)
                 ? SizedBox()
-                : IconButton(
-                    icon: Icon(Icons.more_vert),
-                    onPressed: () {
-                      showDialog(
-                        context: context,
-                        builder: (context) {
-                          return AlertDialog(
-                            title: Text('Choose Action'),
-                            actions: [
-                              IconButton(
-                                icon: Icon(
-                                  FontAwesomeIcons.trashAlt,
-                                  color: Colors.red,
-                                ),
-                                onPressed: () {
-                                  Provider.of<ForumProvider>(context,
-                                          listen: false)
-                                      .deleteBlogPost(_blogDetail.id);
-                                  Navigator.pop(context);
-                                },
-                              ),
-                              IconButton(
-                                icon: Icon(
-                                  FontAwesomeIcons.edit,
-                                  color: Colors.teal,
-                                ),
-                                onPressed: () {
-                                  Provider.of<ForumProvider>(
-                                    context,
-                                    listen: false,
-                                  ).fetchSingleBlog(_blogDetail.id);
-                                  Navigator.popAndPushNamed(
-                                    context,
-                                    BlogPostUpdateView.viewName,
-                                  );
-                                },
-                              ),
-                            ],
+                : (_blogDetail.author.id == _authUser.id ||
+                        _authUser.isStaff == true)
+                    ? IconButton(
+                        icon: Icon(Icons.more_vert),
+                        onPressed: () {
+                          showDialog(
+                            context: context,
+                            builder: (context) {
+                              return AlertDialog(
+                                title: Text('Choose Action'),
+                                actions: [
+                                  IconButton(
+                                    icon: Icon(
+                                      FontAwesomeIcons.trashAlt,
+                                      color: Colors.red,
+                                    ),
+                                    onPressed: () {
+                                      Provider.of<ForumProvider>(context,
+                                              listen: false)
+                                          .deleteBlogPost(_blogDetail.id);
+                                      Navigator.pop(context);
+                                    },
+                                  ),
+                                  IconButton(
+                                    icon: Icon(
+                                      FontAwesomeIcons.edit,
+                                      color: Colors.teal,
+                                    ),
+                                    onPressed: () {
+                                      Provider.of<ForumProvider>(
+                                        context,
+                                        listen: false,
+                                      ).fetchSingleBlog(_blogDetail.id);
+                                      Navigator.popAndPushNamed(
+                                        context,
+                                        BlogPostUpdateView.viewName,
+                                      );
+                                    },
+                                  ),
+                                ],
+                              );
+                            },
                           );
                         },
-                      );
-                    },
-                  ),
+                      )
+                    : SizedBox(),
           ),
         );
       },

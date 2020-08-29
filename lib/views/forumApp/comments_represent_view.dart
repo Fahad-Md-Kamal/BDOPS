@@ -75,7 +75,7 @@ class CommentRepresentation extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        comment.timestamp,
+                        comment.postedOn,
                         style: xAppBardTitle.copyWith(
                           fontSize: 12.0,
                           color: Colors.grey,
@@ -115,19 +115,20 @@ class CommentRepresentation extends StatelessWidget {
                             color: Colors.red,
                           ),
                         ),
-                      IconButton(
-                        icon: Icon(
-                          FontAwesomeIcons.commentDots,
-                          color: Colors.teal,
+                      if (_authUser != null)
+                        IconButton(
+                          icon: Icon(
+                            FontAwesomeIcons.commentDots,
+                            color: Colors.teal,
+                          ),
+                          onPressed: () {
+                            PopUpDialogForm.popupFormShowDialog(
+                              context,
+                              blogPost: _blogDetail,
+                              parentCommentModel: comment,
+                            );
+                          },
                         ),
-                        onPressed: () {
-                          PopUpDialogForm.popupFormShowDialog(
-                            context,
-                            blogPost: _blogDetail,
-                            parentCommentModel: comment,
-                          );
-                        },
-                      ),
                     ],
                   ),
                   ReUseAbleSeperator(),
@@ -170,7 +171,7 @@ class RepliesRepresentation extends StatelessWidget {
               Flexible(
                 child: Text(
                   // TODO: Format the Data time
-                  'Replied By: ${reply.author.email} \nOn: ${reply.timestamp}',
+                  'Replied By: ${reply.author.email} \nOn: ${reply.postedOn}',
                   style: xHighligtedText.copyWith(
                     color: Colors.orange.shade700,
                   ),
@@ -181,7 +182,9 @@ class RepliesRepresentation extends StatelessWidget {
           ReUseAbleSeperator(),
           Text(reply.content),
           ReUseAbleSeperator(),
-          if (_authUser.id == reply.author.id || _authUser.isAuthority == true)
+          if (_authUser != null &&
+              (_authUser.id == reply.author.id ||
+                  _authUser.isAuthority == true))
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [

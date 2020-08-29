@@ -177,11 +177,9 @@ class _BlogPostListViewState extends State<BlogPostListView> {
   void initState() {
     super.initState();
     _scrollController.addListener(() {
-      print(_pagination.count);
-      print(currentItem);
       if (_scrollController.position.maxScrollExtent ==
           _scrollController.position.pixels) {
-        currentItem += 1;
+        currentItem += 5;
         if (currentItem < _pagination.count) {
           Provider.of<ForumProvider>(
             context,
@@ -199,7 +197,6 @@ class _BlogPostListViewState extends State<BlogPostListView> {
   Widget build(BuildContext context) {
     return Consumer<ForumProvider>(
       builder: (_, providerData, __) {
-        // _pagination = Provider.of<ForumProvider>(context).getPagination;
         _pagination = providerData.getPagination;
         var _blogPostList = providerData.getBlogList;
         return _blogPostList == null
@@ -219,8 +216,9 @@ class _BlogPostListViewState extends State<BlogPostListView> {
                       );
                     },
                     child: Card(
-                      color: Colors.grey,
-                      // : Colors.white,
+                      color: _blogPost.isApproved == true
+                          ? Colors.white
+                          : Colors.grey,
                       elevation: 3.0,
                       margin: EdgeInsets.symmetric(
                         horizontal: 10.0,

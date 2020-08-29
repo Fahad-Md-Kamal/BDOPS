@@ -8,7 +8,7 @@ class CommentModel {
   int parentComment;
   User author;
   int totalReplies;
-  String timestamp;
+  String postedOn;
 
   List<Reply> replies = [];
 
@@ -20,7 +20,7 @@ class CommentModel {
       this.parentComment,
       this.author,
       this.totalReplies,
-      this.timestamp,
+      this.postedOn,
       this.replies});
 
   CommentModel.fromJson(Map<String, dynamic> json) {
@@ -31,7 +31,7 @@ class CommentModel {
     parentComment = json['parent_comment'];
     author = json['author'] != null ? new User.fromJson(json['author']) : null;
     totalReplies = json['total_replies'];
-    timestamp = json['timestamp'];
+    postedOn = json['posted_on'];
     if (json['replies'] != null) {
       replies = new List<Reply>();
       json['replies'].forEach((v) {
@@ -47,7 +47,7 @@ class CommentModel {
     data['content'] = this.content;
     data['blog'] = this.blog;
     data['parent_comment'] = this.parentComment;
-    data['timestamp'] = this.timestamp;
+    data['posted_on'] = this.postedOn;
     if (this.author != null) {
       data['author'] = this.author.toJson();
     }
@@ -65,7 +65,7 @@ class Reply {
   String content;
   String blog;
   User author;
-  String timestamp;
+  String postedOn;
 
   Reply({this.url, this.id, this.content, this.blog, this.author});
 
@@ -73,7 +73,7 @@ class Reply {
     url = json['url'];
     id = json['id'];
     content = json['content'];
-    timestamp = json['timestamp'];
+    postedOn = json['posted_on'];
     blog = json['blog'].toString();
     author = json['author'] != null ? new User.fromJson(json['author']) : null;
   }
@@ -84,7 +84,7 @@ class Reply {
     data['id'] = this.id;
     data['content'] = this.content;
     data['blog'] = this.blog;
-    data['timestamp'] = this.timestamp;
+    data['posted_on'] = this.postedOn;
     if (this.author != null) {
       data['author'] = this.author.toJson();
     }

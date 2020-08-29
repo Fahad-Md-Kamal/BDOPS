@@ -11,7 +11,7 @@ class BlogPost {
   String contentImage;
   bool isApproved;
   String updatedOn;
-  String timestamp;
+  String postedOn;
   int postedSince;
   User author;
   int totalComments;
@@ -25,7 +25,7 @@ class BlogPost {
       this.contentImage,
       this.isApproved,
       this.updatedOn,
-      this.timestamp,
+      this.postedOn,
       this.postedSince,
       this.author,
       this.totalComments,
@@ -39,7 +39,7 @@ class BlogPost {
     contentImage = json['content_image'];
     isApproved = json['is_approved'];
     updatedOn = json['updated_on'];
-    timestamp = json['timestamp'];
+    postedOn = json['posted_on'];
     postedSince = json['posted_since'];
     author = json['author'] != null ? new User.fromJson(json['author']) : null;
     totalComments = json['total_comments'];
@@ -60,7 +60,7 @@ class BlogPost {
     data['content_image'] = this.contentImage;
     data['is_approved'] = this.isApproved;
     data['updated_on'] = this.updatedOn;
-    data['timestamp'] = this.timestamp;
+    data['posted_on'] = this.postedOn;
     data['posted_since'] = this.postedSince;
     if (this.author != null) {
       data['author'] = this.author.toJson();

@@ -15,12 +15,13 @@ class ForumApiService {
     int offset,
   }) async {
     final preferences = await SharedPreferences.getInstance();
+    var token = preferences.getString('accessToken');
     return await _dio.get(
       '$baseUrl/forum/blog/list/?limit=$limit&offset=$offset',
       options: http_dio.Options(
         responseType: http_dio.ResponseType.json,
         headers: {
-          'authorization': 'Bearer ${preferences.getString('accessToken')}',
+          'authorization': token == null ? null : 'Bearer $token',
         },
       ),
     );
@@ -28,12 +29,13 @@ class ForumApiService {
 
   Future<http_dio.Response> getAPost(postId) async {
     final preferences = await SharedPreferences.getInstance();
+    var token = preferences.getString('accessToken');
     return await _dio.get(
       '$baseUrl/forum/blog/$postId/',
       options: http_dio.Options(
         responseType: http_dio.ResponseType.json,
         headers: {
-          'authorization': 'Bearer ${preferences.getString('accessToken')}',
+          'authorization': token == null ? null : 'Bearer $token',
         },
       ),
     );
