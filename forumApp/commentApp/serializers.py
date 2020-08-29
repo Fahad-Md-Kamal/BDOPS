@@ -10,7 +10,6 @@ class CommentCreateSerializer(serializers.ModelSerializer):
     Responsible for serializing Comments
     '''
     author = UserListSerializer(many=False, read_only=True)
-    timestamp = serializers.SerializerMethodField()
 
     class Meta:
         model = Comment
@@ -21,17 +20,12 @@ class CommentCreateSerializer(serializers.ModelSerializer):
                   'parent_comment',
                   'content')
 
-    def get_timestamp(self, obj):
-        timestampStr = obj.timestamp.strftime("%d %B %Y")
-        return timestampStr
-
 
 class CommentChildSerializer(serializers.HyperlinkedModelSerializer):
     '''
     Responsible for serializing Comments
     '''
     author = UserListSerializer(many=False, read_only=True)
-    timestamp = serializers.SerializerMethodField()
 
     class Meta:
         model = Comment
@@ -42,11 +36,7 @@ class CommentChildSerializer(serializers.HyperlinkedModelSerializer):
                   'parent_comment',
                   'author',
                   'blog',
-                  'timestamp',)
-
-    def get_timestamp(self, obj):
-        timestampStr = obj.timestamp.strftime("%d %B %Y")
-        return timestampStr
+                  'posted_on',)
 
 
 class CommentDetailSerializer(serializers.HyperlinkedModelSerializer):
@@ -55,7 +45,6 @@ class CommentDetailSerializer(serializers.HyperlinkedModelSerializer):
     '''
     author = UserListSerializer(many=False, read_only=True)
     replies = CommentChildSerializer(many=True, required=False)
-    timestamp = serializers.SerializerMethodField()
 
     class Meta:
         model = Comment
@@ -66,9 +55,5 @@ class CommentDetailSerializer(serializers.HyperlinkedModelSerializer):
                   'parent_comment',
                   'author',
                   'total_replies',
-                  'timestamp',
+                  'posted_on',
                   'replies',)
-
-    def get_timestamp(self, obj):
-        timestampStr = obj.timestamp.strftime("%d %B %Y")
-        return timestampStr

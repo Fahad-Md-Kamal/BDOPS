@@ -26,7 +26,7 @@ class BlogPostUserSerializer(serializers.HyperlinkedModelSerializer):
                   'author',
                   'total_comments',
                   'comments',
-                  'timestamp',)
+                  'posted_on',)
 
     def validate(self, data):
         if data.get('content') is None and data.get('content_image') is None:
@@ -40,7 +40,6 @@ class BlogPostAdminSerializer(BlogPostUserSerializer):
     Will be serializing blog post's data for Admin
     '''
     author = UserListSerializer(read_only=True)
-    timestamp = serializers.SerializerMethodField()
 
     class Meta:
         model = BlogPost
@@ -50,15 +49,11 @@ class BlogPostAdminSerializer(BlogPostUserSerializer):
                   'content',
                   'content_image',
                   'is_approved',
-                  'timestamp',
+                  'posted_on',
                   'updated_on',
                   'author',
                   'total_comments',
                   'comments',)
-
-    def get_timestamp(self, obj):
-        timestampStr = obj.timestamp.strftime("%d %B %Y")
-        return timestampStr
 
 
 class BlogListSerializer(BlogPostUserSerializer):
@@ -66,7 +61,6 @@ class BlogListSerializer(BlogPostUserSerializer):
     Will be serializing blog post's data for Admin
     '''
     author = UserListSerializer(read_only=True)
-    timestamp = serializers.SerializerMethodField()
 
     class Meta:
         model = BlogPost
@@ -74,15 +68,12 @@ class BlogListSerializer(BlogPostUserSerializer):
                   'id',
                   'title',
                   'content',
+                  'is_approved',
                   'content_image',
                   'total_comments',
                   'updated_on',
-                  'timestamp',
+                  'posted_on',
                   'author',)
-
-    def get_timestamp(self, obj):
-        timestampStr = obj.timestamp.strftime("%d %B %Y")
-        return timestampStr
 
 
 class BlogAdminListSerializer(BlogPostUserSerializer):
@@ -90,7 +81,6 @@ class BlogAdminListSerializer(BlogPostUserSerializer):
     Will be serializing blog post's data for Admin
     '''
     author = UserListSerializer(read_only=True)
-    timestamp = serializers.SerializerMethodField()
 
     class Meta:
         model = BlogPost
@@ -102,9 +92,5 @@ class BlogAdminListSerializer(BlogPostUserSerializer):
                   'total_comments',
                   'is_approved',
                   'updated_on',
-                  'timestamp',
+                  'posted_on',
                   'author',)
-
-    def get_timestamp(self, obj):
-        timestampStr = obj.timestamp.strftime("%d %B %Y")
-        return timestampStr

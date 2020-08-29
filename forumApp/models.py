@@ -36,8 +36,8 @@ class BlogPost(models.Model):
         upload_to=FileManager.photo_path, null=True, blank=True)
     is_approved = models.BooleanField(default=False)
 
-    updated_on = models.DateTimeField(auto_now_add=True)
     timestamp = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
 
     @property
     def comments(self):
@@ -45,8 +45,16 @@ class BlogPost(models.Model):
                                       parent_comment__isnull=True)
 
     @property
+    def posted_on(self):
+        return self.timestamp.strftime("%d %B %Y")
+
+    @property
     def total_comments(self):
         return Comment.objects.filter(blog=self.id).count()
+
+    @property
+    def updated_on(self):
+        return self.updated.strftime("%d %B %Y")
 
     def save(self, *args, **kwargs):
         super(BlogPost, self).save(*args, **kwargs)
@@ -91,6 +99,14 @@ class Comment(models.Model):
     @property
     def total_replies(self):
         return Comment.objects.filter(parent_comment=self.id).count()
+
+    @property
+    def posted_on(self):
+        return self.timestamp.strftime("%d %B %Y")
+
+    @property
+    def updated_on(self):
+        return self.updated.strftime("%d %B %Y")
 
     def __str__(self):
         return self.content[:15]

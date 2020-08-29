@@ -2,7 +2,8 @@ from rest_framework import generics
 from forumApp.models import BlogPost
 from . import serializers
 
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import (
+    IsAuthenticated, IsAuthenticatedOrReadOnly)
 
 
 class BlogListAPIView(generics.ListAPIView):
@@ -10,7 +11,7 @@ class BlogListAPIView(generics.ListAPIView):
     Responsible for representing blog list view
     '''
     serializer_class = serializers.BlogListSerializer
-    # queryset = BlogPost.objects.all()
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
     def get_serializer_class(self):
         if self.request.user.is_staff:
