@@ -14,10 +14,9 @@ ALLOWED_HOSTS = ['*']
 
 INSTALLED_APPS = [
     # My Apps
-    # 'usersApp.apps.UsersappConfig',
     'userApp.apps.UserappConfig',
-    # 'coreApp.apps.CoreappConfig',
     'forumApp.apps.ForumappConfig',
+    'userAssignments.apps.UserassignmentsConfig',
 
     'django.contrib.admin',
     'django.contrib.auth',

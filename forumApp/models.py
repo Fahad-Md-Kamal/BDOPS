@@ -4,6 +4,7 @@ import uuid
 from django.db import models
 from django.contrib.auth import get_user_model
 from PIL import Image
+from config.abstract_model import BaseAbstractModel
 
 
 class FileManager:
@@ -19,15 +20,14 @@ class FileManager:
                 {file_extension}'
 
 
-class BlogPost(models.Model):
+class BlogPost(BaseAbstractModel):
     '''
     Manage Blog Posts of the user
     '''
     author = models.ForeignKey(
         get_user_model(),
         on_delete=models.DO_NOTHING,
-        related_name='blog_author'
-    )
+        related_name='blog_author')
 
     title = models.CharField(max_length=100)
     content = models.TextField(max_length=600, blank=True, null=True)
@@ -35,25 +35,14 @@ class BlogPost(models.Model):
         upload_to=FileManager.photo_path, null=True, blank=True)
     is_approved = models.BooleanField(default=False)
 
-    timestamp = models.DateTimeField(auto_now_add=True)
-    updated = models.DateTimeField(auto_now=True)
-
     @property
     def comments(self):
         return Comment.objects.filter(blog=self.id,
                                       parent_comment__isnull=True)
 
     @property
-    def posted_on(self):
-        return self.timestamp.strftime("%d %B %Y")
-
-    @property
     def total_comments(self):
         return Comment.objects.filter(blog=self.id).count()
-
-    @property
-    def updated_on(self):
-        return self.updated.strftime("%d %B %Y")
 
     def save(self, *args, **kwargs):
         super(BlogPost, self).save(*args, **kwargs)
@@ -71,7 +60,7 @@ class BlogPost(models.Model):
         ordering = ('-timestamp',)
 
 
-class Comment(models.Model):
+class Comment(BaseAbstractModel):
     '''
     Manage Comments for the Blog posts
     '''
@@ -88,9 +77,6 @@ class Comment(models.Model):
                                        blank=True)
     content = models.TextField(max_length=300, blank=True, null=True)
 
-    updated = models.DateTimeField(auto_now=True)
-    timestamp = models.DateTimeField(auto_now_add=True)
-
     @property
     def replies(self):
         return Comment.objects.filter(parent_comment=self.id)
@@ -98,14 +84,6 @@ class Comment(models.Model):
     @property
     def total_replies(self):
         return Comment.objects.filter(parent_comment=self.id).count()
-
-    @property
-    def posted_on(self):
-        return self.timestamp.strftime("%d %B %Y")
-
-    @property
-    def updated_on(self):
-        return self.updated.strftime("%d %B %Y")
 
     def __str__(self):
         return self.content[:15]

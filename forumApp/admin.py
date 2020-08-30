@@ -14,6 +14,6 @@ class BlogPostAdmin(admin.ModelAdmin):
 @admin.register(Comment)
 class BlogCommentAdmin(admin.ModelAdmin):
     list_display = ('content',)
-    list_filter = ('author',)
+    list_filter = ('blog', 'author', )
     search_fields = ('content',)
     ordering = ('timestamp',)
