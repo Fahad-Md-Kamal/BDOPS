@@ -1,5 +1,7 @@
 from rest_framework import generics
 from forumApp.models import BlogPost
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework.filters import SearchFilter
 from . import serializers
 
 from rest_framework.permissions import (
@@ -12,6 +14,9 @@ class BlogListAPIView(generics.ListAPIView):
     '''
     serializer_class = serializers.BlogListSerializer
     permission_classes = [IsAuthenticatedOrReadOnly]
+    filter_backends = [DjangoFilterBackend, SearchFilter]
+    search_fields = ['title', 'content']
+    filterset_fields = ['is_approved']
 
     def get_serializer_class(self):
         if self.request.user.is_staff:

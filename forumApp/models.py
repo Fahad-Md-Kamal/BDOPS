@@ -15,7 +15,6 @@ class FileManager:
         uid = uuid.uuid4()
 
         if isinstance(instance, BlogPost):
-            print(file_extension)
             return f'blog_pic/{instance.author.email}/{uid}-{date}\
                 {file_extension}'
 
