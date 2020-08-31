@@ -5,6 +5,7 @@ import 'package:bdopsApp/views/authentication/profile.dart';
 import 'package:bdopsApp/views/authentication/registration.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:bdopsApp/views/forumApp/blogs_list.dart';
+import 'package:bdopsApp/views/userAssignments/assignments_list.dart';
 import 'package:bdopsApp/views/users/staff_list.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -177,6 +178,15 @@ class AppSideNav extends StatelessWidget {
               onPress: () {
                 Navigator.of(context)
                     .pushReplacementNamed(BlogListView.viewName);
+              },
+            ),
+            SideNavOption(
+              navName: 'Assignments',
+              iconData: Icons.assessment,
+              iconColor: Colors.teal,
+              onPress: () {
+                Navigator.of(context)
+                    .pushReplacementNamed(AssignmentsView.viewName);
               },
             ),
           ],

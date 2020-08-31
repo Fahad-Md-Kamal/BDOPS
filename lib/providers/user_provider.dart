@@ -53,7 +53,6 @@ class UserProvider with ChangeNotifier {
       _setState(ViewState.Idle);
 
       _setPagination(Pagination.fromJson(response.data));
-      print(response.data);
       for (var _user in response.data['results']) {
         _setUsersList(User.fromJson(_user));
       }
@@ -68,7 +67,7 @@ class UserProvider with ChangeNotifier {
   }
 
   void emptydata() {
-    _usersList.clear();
+    _usersList = [];
     _detailUser = null;
     notifyListeners();
   }

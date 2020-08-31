@@ -1,3 +1,4 @@
+import 'package:bdopsApp/providers/assignment_provider.dart';
 import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/providers/forum_provider.dart';
 import 'package:bdopsApp/views/authentication/login.dart';
@@ -7,6 +8,7 @@ import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:bdopsApp/views/forumApp/blog_form.dart';
 import 'package:bdopsApp/views/forumApp/blog_update_form.dart';
 import 'package:bdopsApp/views/forumApp/blogs_list.dart';
+import 'package:bdopsApp/views/userAssignments/assignments_list.dart';
 import 'package:bdopsApp/views/users/staff_list.dart';
 import 'package:bdopsApp/views/users/user_detail.dart';
 import 'package:flutter/material.dart';
@@ -25,6 +27,8 @@ void main() {
         ChangeNotifierProvider<AuthProvider>(create: (_) => AuthProvider()),
         ChangeNotifierProvider<UserProvider>(create: (_) => UserProvider()),
         ChangeNotifierProvider<ForumProvider>(create: (_) => ForumProvider()),
+        ChangeNotifierProvider<AssignmentProvider>(
+            create: (_) => AssignmentProvider())
       ],
       child: Bdops(),
     ),
@@ -51,6 +55,7 @@ class Bdops extends StatelessWidget {
         BlogPostDetailView.viewName: (context) => BlogPostDetailView(),
         BlogPostCreateView.viewName: (context) => BlogPostCreateView(),
         BlogPostUpdateView.viewName: (context) => BlogPostUpdateView(),
+        AssignmentsView.viewName: (context) => AssignmentsView(),
       },
     );
   }
