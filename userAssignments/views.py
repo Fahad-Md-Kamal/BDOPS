@@ -1,10 +1,10 @@
 from rest_framework import generics
-from django.db.models import Prefetch
+from django.contrib.auth import get_user_model
 
 from .serializers import (AssignmentListSerializer,
-                          TaskListSerializer)
+                          TasksAdminSerializer,
+                          TasksStaffSerializer)
 from .models import Assignment, Task
-from django.contrib.auth import get_user_model
 
 User = get_user_model()
 
@@ -14,8 +14,23 @@ class AssgnmentListApiView(generics.ListAPIView):
     serializer_class = AssignmentListSerializer
 
 
-class CreateTaskView(generics.CreateAPIView):
-    queryset = Task.objects.prefetch_related(
-        Prefetch('assigne_to',
-                 queryset=User.objects.filter(is_staff=True)))
-    serializer_class = TaskListSerializer
+class AssgnmentDetailApiView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Assignment.objects.all()
+    serializer_class = AssignmentListSerializer
+
+
+class TaskCreateView(generics.ListCreateAPIView):
+    queryset = Task.objects.all()
+    serializer_class = TasksAdminSerializer
+
+    def perform_create(self, serializer):
+        serializer.save(created_by=self.request.user)
+
+
+class TaskDetailView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Task.objects.all()
+
+    def get_serializer_class(self):
+        if self.request.user.is_authority:
+            return TasksAdminSerializer
+        return TasksStaffSerializer
