@@ -9,9 +9,17 @@ class Assignment(BaseAbstractModel):
     '''
     Create Assignment for User
     '''
-    # TODO: This needs to be auto created when the Issue
-    # instance is created using django signals
-    case = models.IntegerField(default=1)
+    issue_case = models.IntegerField(default=1)
+    assigned_to = models.ForeignKey(
+        User,
+        on_delete=models.DO_NOTHING,
+        related_name='assigned_staff'
+    )
+    created_by = models.ForeignKey(
+        User,
+        on_delete=models.DO_NOTHING,
+        related_name='created_authority'
+    )
 
     @property
     def tasks(self):
@@ -29,19 +37,13 @@ class Task(BaseAbstractModel):
     '''
     Responsible for Storing and Providing Tasks data
     '''
-    assignment = models.ForeignKey(Assignment,
-                                   on_delete=models.DO_NOTHING,
-                                   related_name='+')
-    assigne_to = models.ForeignKey(User,
-                                   on_delete=models.DO_NOTHING,
-                                   related_name='+')
-
+    assignment = models.ForeignKey(
+        Assignment,
+        on_delete=models.DO_NOTHING,
+        related_name='task_assignment'
+    )
     task_name = models.CharField(max_length=300)
     is_done = models.BooleanField(default=False)
-
-    created_by = models.ForeignKey(User,
-                                   on_delete=models.DO_NOTHING,
-                                   related_name='created_by')
 
     def __str__(self):
         return self.task_name

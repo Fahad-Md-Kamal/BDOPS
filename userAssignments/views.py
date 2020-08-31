@@ -1,36 +1,34 @@
 from rest_framework import generics
 from django.contrib.auth import get_user_model
 
-from .serializers import (AssignmentListSerializer,
-                          TasksAdminSerializer,
-                          TasksStaffSerializer)
+from . import serializers
 from .models import Assignment, Task
 
 User = get_user_model()
 
 
-class AssgnmentListApiView(generics.ListAPIView):
+class AssgnmenCreateApiView(generics.CreateAPIView):
     queryset = Assignment.objects.all()
-    serializer_class = AssignmentListSerializer
-
-
-class AssgnmentDetailApiView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = Assignment.objects.all()
-    serializer_class = AssignmentListSerializer
-
-
-class TaskCreateView(generics.ListCreateAPIView):
-    queryset = Task.objects.all()
-    serializer_class = TasksAdminSerializer
+    serializer_class = serializers.AssignmentDetailSerializer
 
     def perform_create(self, serializer):
         serializer.save(created_by=self.request.user)
 
 
+class AssgnmentListApiView(generics.ListAPIView):
+    queryset = Assignment.objects.all()
+    serializer_class = serializers.AssignmentDetailSerializer
+
+
+class AssgnmentDetailApiView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Assignment.objects.all()
+    serializer_class = serializers.AssignmentDetailSerializer
+
+
+class TaskCreateView(generics.ListCreateAPIView):
+    queryset = Task.objects.all()
+    serializer_class = serializers.TaskDetailSerializer
+
+
 class TaskDetailView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Task.objects.all()
-
-    def get_serializer_class(self):
-        if self.request.user.is_authority:
-            return TasksAdminSerializer
-        return TasksStaffSerializer

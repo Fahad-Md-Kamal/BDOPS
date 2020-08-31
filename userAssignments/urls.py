@@ -4,12 +4,17 @@ from userAssignments import views
 
 urlpatterns = [
     path(
-        'list',
+        'create/',
+        views.AssgnmenCreateApiView.as_view(),
+        name='assignment-create'
+    ),
+    path(
+        'list/',
         views.AssgnmentListApiView.as_view(),
         name='assignment-list'
     ),
     path(
-        '<int:pk>/',
+        'detail/<int:pk>/',
         views.AssgnmentDetailApiView.as_view(),
         name='assignment-detail'
     ),
