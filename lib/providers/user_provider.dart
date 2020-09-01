@@ -20,7 +20,6 @@ class UserProvider with ChangeNotifier {
       _setUserDetail(User.fromJson(response.data));
       return getUserDetail;
     } catch (e) {
-      // TODO: Dynamic error message
       _setMessage('Could not Fetch User');
       _setState(ViewState.Idle);
       return null;
@@ -43,12 +42,23 @@ class UserProvider with ChangeNotifier {
     }
   }
 
-  Future<bool> fetchUsersList({int limit, int offset}) async {
+  Future<bool> fetchUsersList({
+    int limit,
+    int offset,
+    bool isAuthority,
+    bool isGeneralUser,
+    bool isSpecialist,
+    bool isStaff,
+  }) async {
     _setState(ViewState.Busy);
     try {
       var response = await UserApiService().getAllUsers(
         limit: limit,
         offset: offset,
+        isAuthority: isAuthority,
+        isGeneralUser: isGeneralUser,
+        isSpecialist: isSpecialist,
+        isStaff: isStaff,
       );
       _setState(ViewState.Idle);
 

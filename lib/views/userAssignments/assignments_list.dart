@@ -1,6 +1,9 @@
 import 'package:bdopsApp/models/assignment.dart';
 import 'package:bdopsApp/providers/assignment_provider.dart';
+import 'package:bdopsApp/providers/user_provider.dart';
+import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/shared/sidenav.dart';
+import 'package:bdopsApp/views/userAssignments/assignment_Detail.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
@@ -48,7 +51,6 @@ class _AssignmentsViewState extends State<AssignmentsView> {
                         color: Colors.teal,
                         onPressed: () {
                           // TODO: Create Assignment Form
-                          // AssignmentProvider().fetchAllUser();
                         },
                         icon: Icon(
                           FontAwesomeIcons.plus,
@@ -90,7 +92,23 @@ class AssignmentListTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        // Navigate to Assignment page
+        var userProvider = Provider.of<UserProvider>(
+          context,
+          listen: false,
+        );
+        userProvider.emptydata();
+        userProvider
+            .fetchUsersList(
+          isStaff: true,
+        )
+            .then((result) {
+          if (result == true) {
+            Navigator.pushNamed(
+              context,
+              AssignmentDetail.viewName,
+            );
+          }
+        });
       },
       child: Card(
         elevation: 5.0,
@@ -155,9 +173,3 @@ class AssignmentListTile extends StatelessWidget {
     );
   }
 }
-
-const xMidSizedText = TextStyle(
-  color: Colors.black,
-  fontSize: 15.0,
-  fontWeight: FontWeight.w600,
-);

@@ -8,6 +8,7 @@ import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:bdopsApp/views/forumApp/blog_form.dart';
 import 'package:bdopsApp/views/forumApp/blog_update_form.dart';
 import 'package:bdopsApp/views/forumApp/blogs_list.dart';
+import 'package:bdopsApp/views/userAssignments/assignment_Detail.dart';
 import 'package:bdopsApp/views/userAssignments/assignments_list.dart';
 import 'package:bdopsApp/views/users/staff_list.dart';
 import 'package:bdopsApp/views/users/user_detail.dart';
@@ -42,6 +43,7 @@ class Bdops extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         primaryColor: Colors.teal,
+        buttonColor: Colors.orange,
       ),
       initialRoute: ClusterView.viewName,
       routes: {
@@ -56,6 +58,7 @@ class Bdops extends StatelessWidget {
         BlogPostCreateView.viewName: (context) => BlogPostCreateView(),
         BlogPostUpdateView.viewName: (context) => BlogPostUpdateView(),
         AssignmentsView.viewName: (context) => AssignmentsView(),
+        AssignmentDetail.viewName: (context) => AssignmentDetail(),
       },
     );
   }

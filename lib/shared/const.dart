@@ -24,6 +24,12 @@ const xHighligtedText = TextStyle(
   fontWeight: FontWeight.w600,
 );
 
+const xMidSizedText = TextStyle(
+  color: Colors.black,
+  fontSize: 15.0,
+  fontWeight: FontWeight.w600,
+);
+
 class XLayoutDesignConsts {
   static BoxShadow boxShadow() {
     return BoxShadow(
