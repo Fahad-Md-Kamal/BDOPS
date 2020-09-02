@@ -10,7 +10,7 @@ class Assignment(BaseAbstractModel):
     Create Assignment for User
     '''
     issue_case = models.IntegerField(default=1)
-    assigned_to = models.ForeignKey(
+    assign_to = models.ForeignKey(
         User,
         on_delete=models.DO_NOTHING,
         related_name='assigned_staff'
@@ -20,6 +20,10 @@ class Assignment(BaseAbstractModel):
         on_delete=models.DO_NOTHING,
         related_name='created_authority'
     )
+
+    @property
+    def assigned_to(self):
+        return User.objects.get(id=self.assign_to.pk)
 
     @property
     def tasks(self):

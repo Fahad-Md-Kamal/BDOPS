@@ -7,9 +7,9 @@ from .models import Assignment, Task
 class AssignmentAdmin(admin.ModelAdmin):
     list_display = ('issue_case',)
     list_filter = ('issue_case',
-                   'assigned_to',)
+                   'assign_to',)
     search_fields = ('issue_case',
-                     'assigned_to',)
+                     'assign_to',)
     ordering = ('timestamp',)
 
 

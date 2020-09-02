@@ -56,9 +56,6 @@ class BlogPost(BaseAbstractModel):
     def __str__(self):
         return self.title[:20]
 
-    class Meta:
-        ordering = ('-timestamp',)
-
 
 class Comment(BaseAbstractModel):
     '''
@@ -87,6 +84,3 @@ class Comment(BaseAbstractModel):
 
     def __str__(self):
         return self.content[:15]
-
-    class Meta:
-        ordering = ('-timestamp',)

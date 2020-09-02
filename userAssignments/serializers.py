@@ -37,18 +37,19 @@ class AssignmentDetailSerializer(serializers.ModelSerializer):
     '''
     Responsible for serilizing User Assignments
     '''
-    tasks = TaskDetailSerializer(many=True)
+    tasks = TaskDetailSerializer(many=True, required=False)
     created_by = UserListSerializer(read_only=True)
-    assigned_to = serializers.PrimaryKeyRelatedField(
+    assigned_to = UserListSerializer(read_only=True)
+    assign_to = serializers.PrimaryKeyRelatedField(
         queryset=User.objects.filter(is_staff=True, is_active=True))
 
     class Meta:
         model = Assignment
         fields = ('id',
                   'issue_case',
+                  'assign_to',
                   'assigned_to',
                   'created_by',
-                  'assigned_to',
                   'posted_on',
                   'timestamp',
                   'updated_on',
