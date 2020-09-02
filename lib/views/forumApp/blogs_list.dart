@@ -4,6 +4,7 @@ import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/providers/forum_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/shared/sidenav.dart';
+import 'package:bdopsApp/utils/paginator_const.dart';
 import 'package:bdopsApp/views/authentication/login.dart';
 import 'package:bdopsApp/views/forumApp/blog_detail_header.dart';
 import 'package:bdopsApp/widgets/api_fail_view.dart';
@@ -179,14 +180,14 @@ class _BlogPostListViewState extends State<BlogPostListView> {
     _scrollController.addListener(() {
       if (_scrollController.position.maxScrollExtent ==
           _scrollController.position.pixels) {
-        currentItem += 5;
+        currentItem += xRequestItemLimit;
         if (currentItem < _pagination.count) {
           Provider.of<ForumProvider>(
             context,
             listen: false,
           ).fetchAllBlogs(
             offset: currentItem,
-            limit: 1,
+            limit: xRequestItemLimit,
           );
         }
       }

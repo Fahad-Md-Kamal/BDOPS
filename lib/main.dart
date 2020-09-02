@@ -8,7 +8,7 @@ import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:bdopsApp/views/forumApp/blog_form.dart';
 import 'package:bdopsApp/views/forumApp/blog_update_form.dart';
 import 'package:bdopsApp/views/forumApp/blogs_list.dart';
-import 'package:bdopsApp/views/userAssignments/assignment_Detail.dart';
+import 'package:bdopsApp/views/userAssignments/assignment_detail.dart';
 import 'package:bdopsApp/views/userAssignments/assignments_list.dart';
 import 'package:bdopsApp/views/users/staff_list.dart';
 import 'package:bdopsApp/views/users/user_detail.dart';

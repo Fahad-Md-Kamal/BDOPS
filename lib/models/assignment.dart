@@ -4,7 +4,8 @@ import 'package:bdopsApp/models/user.dart';
 class Assignment {
   int id;
   int issueCase;
-  int assignedTo;
+  int assignTo;
+  User assignedTo;
   User createdBy;
   String postedOn;
   String timestamp;
@@ -28,7 +29,10 @@ class Assignment {
   Assignment.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     issueCase = json['issue_case'];
-    assignedTo = json['assigned_to'];
+    assignTo = json['assign_to'];
+    assignedTo = json['assigned_to'] != null
+        ? new User.fromJson(json['assigned_to'])
+        : null;
     createdBy = json['created_by'] != null
         ? new User.fromJson(json['created_by'])
         : null;
@@ -49,7 +53,10 @@ class Assignment {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['id'] = this.id;
     data['issue_case'] = this.issueCase;
-    data['assigned_to'] = this.assignedTo;
+    data['assign_to'] = this.assignTo;
+    if (this.assignedTo != null) {
+      data['assigned_to'] = this.assignedTo.toJson();
+    }
     if (this.createdBy != null) {
       data['created_by'] = this.createdBy.toJson();
     }
