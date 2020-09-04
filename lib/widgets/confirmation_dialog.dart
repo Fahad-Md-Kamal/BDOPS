@@ -1,4 +1,3 @@
-import 'package:bdopsApp/models/comments.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -6,7 +5,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 class ConfirmationDialog {
   static Future confirmationDialog({
     @required BuildContext context,
-    @required CommentModel comment,
+    @required String dialogContent,
     @required Function redButtonPress,
     @required String dialogTitle,
   }) {
@@ -14,10 +13,18 @@ class ConfirmationDialog {
       context: context,
       builder: (context) {
         return AlertDialog(
+          title: Center(
+            child: Text(
+              dialogTitle, //'',
+              style: xAppBardTitle.copyWith(
+                color: Colors.red.shade900,
+              ),
+            ),
+          ),
           content: Text(
-            dialogTitle,
-            style: xHighligtedText.copyWith(
-              color: Colors.teal,
+            dialogContent, // '',
+            style: xAppBardTitle.copyWith(
+              color: Colors.orange,
             ),
           ),
           actions: [
@@ -35,6 +42,7 @@ class ConfirmationDialog {
                 ),
               ),
             ),
+            SizedBox(width: 10),
             RaisedButton.icon(
               color: Colors.teal,
               onPressed: () {
@@ -51,6 +59,7 @@ class ConfirmationDialog {
                 ),
               ),
             ),
+            SizedBox(width: 5),
           ],
         );
       },

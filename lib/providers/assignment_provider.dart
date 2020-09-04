@@ -1,5 +1,6 @@
 import 'package:bdopsApp/models/assignment.dart';
 import 'package:bdopsApp/models/pagination.dart';
+import 'package:bdopsApp/models/task.dart';
 import 'package:bdopsApp/services/assignment_api_services.dart';
 import 'package:flutter/widgets.dart';
 
@@ -62,12 +63,12 @@ class AssignmentProvider with ChangeNotifier {
   }
 
   Future<bool> updateAssignment({
-    @required int assignmentId,
+    @required Assignment assignment,
     @required int userId,
   }) async {
     try {
       var response = await AssignmentApiService().updateAssignment(
-        assignmentId: assignmentId,
+        assignment: assignment,
         userId: userId,
       );
       _setDetailAssignment(Assignment.fromJson(response.data));
@@ -90,6 +91,43 @@ class AssignmentProvider with ChangeNotifier {
       return true;
     } catch (e) {
       String msg = 'Could not Delete Assignment because of Error';
+      _setErrorMessage(msg);
+      return false;
+    }
+  }
+
+  Future<bool> createTask({@required Task task}) async {
+    try {
+      var response = await AssignmentApiService().createTask(task: task);
+      _addTaskToAssignment(Task.fromJson(response.data));
+      return true;
+    } catch (e) {
+      String msg = 'Could not create task because of error $e';
+      _setErrorMessage(msg);
+      return false;
+    }
+  }
+
+// TODO: Wire UP with Task Update
+  Future<bool> updateTask({@required Task task}) async {
+    try {
+      var response = await AssignmentApiService().updateTask(task: task);
+      _updateTask(Task.fromJson(response.data));
+      return true;
+    } catch (e) {
+      String msg = 'Could not delete task because of error $e';
+      _setErrorMessage(msg);
+      return false;
+    }
+  }
+
+  Future<bool> deleteTask({@required int taskId}) async {
+    try {
+      await AssignmentApiService().deleteTask(taskId: taskId);
+      _deleteTaskFromList(taskId);
+      return true;
+    } catch (e) {
+      String msg = 'Could not delete task because of error $e';
       _setErrorMessage(msg);
       return false;
     }
@@ -122,6 +160,33 @@ class AssignmentProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  void _addTaskToAssignment(Task task) {
+    _assignmentDetail.assignmentTasks.insert(0, task);
+    var assignment = _assignmentList.firstWhere(
+      (x) => x.id == task.assignment,
+    );
+    assignment.totalTasks += 1;
+    notifyListeners();
+  }
+
+// TODO: Make Sure Task Update
+  void _updateTask(Task task) {
+    var taskIndex = _assignmentDetail.assignmentTasks.indexOf(task);
+    _assignmentDetail.assignmentTasks.replaceRange(
+      taskIndex,
+      taskIndex + 1,
+      [task],
+    );
+    notifyListeners();
+  }
+
+  void _deleteTaskFromList(int taskId) {
+    _assignmentDetail.assignmentTasks.removeWhere(
+      (x) => x.id == taskId,
+    );
+    notifyListeners();
+  }
+
   void _setErrorMessage(value) {
     _errorMessage = value;
     notifyListeners();
@@ -129,6 +194,11 @@ class AssignmentProvider with ChangeNotifier {
 
   void emptyData() {
     _assignmentList = [];
+    notifyListeners();
+  }
+
+  toggleTask(Task task) {
+    task.toggleIsDone();
     notifyListeners();
   }
 

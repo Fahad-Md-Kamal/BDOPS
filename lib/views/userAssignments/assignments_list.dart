@@ -7,6 +7,7 @@ import 'package:bdopsApp/shared/sidenav.dart';
 import 'package:bdopsApp/utils/paginator_const.dart';
 import 'package:bdopsApp/views/userAssignments/assignment_creation_form.dart';
 import 'package:bdopsApp/views/userAssignments/assignment_detail.dart';
+import 'package:bdopsApp/widgets/confirmation_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
@@ -136,69 +137,30 @@ class AssignmentListTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onLongPress: () {
-        showDialog(
+        ConfirmationDialog.confirmationDialog(
           context: context,
-          builder: (context) {
-            return AlertDialog(
-              content: Text(
-                'Do You want to Delet this assignment ?',
-                style: xAppBardTitle.copyWith(
-                  color: Colors.red.shade900,
-                ),
-              ),
-              actions: [
-                RaisedButton.icon(
-                  color: Colors.red,
-                  onPressed: () {
-                    Provider.of<AssignmentProvider>(
-                      context,
-                      listen: false,
-                    )
-                        .deleteAssignment(
-                      assignmentId: _assignment.id,
-                    )
-                        .then((value) {
-                      if (value) {
-                        AlertDialog(
-                          content: Text(
-                            'Assignment Deleted',
-                            style: TextStyle(
-                              color: Colors.orange,
-                            ),
-                          ),
-                        );
-                      }
-                    });
-                  },
-                  icon: Icon(
-                    Icons.delete,
-                    color: Colors.white,
-                  ),
-                  label: Text(
-                    'YES',
-                    style: xMidSizedText.copyWith(
-                      color: Colors.white,
+          dialogTitle: ' Confirmation !',
+          dialogContent: 'Do You want to Delet this assignment ?',
+          redButtonPress: () {
+            Provider.of<AssignmentProvider>(
+              context,
+              listen: false,
+            )
+                .deleteAssignment(
+              assignmentId: _assignment.id,
+            )
+                .then((value) {
+              if (value) {
+                AlertDialog(
+                  content: Text(
+                    'Assignment Deleted',
+                    style: TextStyle(
+                      color: Colors.orange,
                     ),
                   ),
-                ),
-                RaisedButton.icon(
-                  color: Colors.teal,
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  icon: Icon(
-                    Icons.cancel,
-                    color: Colors.white,
-                  ),
-                  label: Text(
-                    'CANCEL',
-                    style: xMidSizedText.copyWith(
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ],
-            );
+                );
+              }
+            });
           },
         );
       },

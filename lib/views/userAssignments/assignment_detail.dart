@@ -1,9 +1,11 @@
 import 'package:bdopsApp/models/assignment.dart';
+import 'package:bdopsApp/models/task.dart';
 import 'package:bdopsApp/models/user.dart';
 import 'package:bdopsApp/providers/assignment_provider.dart';
 import 'package:bdopsApp/providers/user_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/views/userAssignments/task_form.dart';
+import 'package:bdopsApp/widgets/confirmation_dialog.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -29,33 +31,12 @@ class _AssignmentDetailState extends State<AssignmentDetail> {
         ),
         centerTitle: true,
       ),
-      floatingActionButton: RaisedButton.icon(
-        color: Colors.orange.shade800,
-        onPressed: () {
-          showModalBottomSheet(
-            context: context,
-            builder: (BuildContext context) => AddTaskForm(),
-          );
-        },
-        icon: Icon(
-          Icons.add,
-          color: Colors.white,
-        ),
-        label: Text(
-          'Add Task',
-          style: xMidSizedText.copyWith(
-            color: Colors.white,
-          ),
-        ),
-      ),
       body: Padding(
         padding: EdgeInsets.all(8.0),
         child: Consumer<AssignmentProvider>(
           builder: (_, providerData, __) {
             Assignment _assignmentDetail = providerData.getDetailAssignment;
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            return ListView(
               children: [
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -110,36 +91,50 @@ class _AssignmentDetailState extends State<AssignmentDetail> {
                             ],
                           ),
                           ReUseAbleSeperator(),
-                          Consumer<UserProvider>(
-                            builder: (_, providerUserData, __) {
-                              _usersList = providerUserData.getUsersList;
-                              return DropdownButton(
-                                hint: Text(
-                                  ' Change Staff ?',
-                                  style: xAppBardTitle.copyWith(
-                                    color: Colors.orange,
-                                  ),
-                                ),
-                                iconSize: 35.0,
-                                value: _selectedUser,
-                                onChanged: (value) {
-                                  setState(() {
-                                    _selectedUser = value;
-                                  });
-                                },
-                                items: _usersList.map((value) {
-                                  return DropdownMenuItem(
-                                    value: value,
-                                    child: Text(
-                                      value.email.toString(),
-                                      style: xHighligtedText.copyWith(
+                          Wrap(
+                            children: [
+                              Consumer<UserProvider>(
+                                builder: (_, providerUserData, __) {
+                                  _usersList = providerUserData.getUsersList;
+                                  return DropdownButton(
+                                    hint: Text(
+                                      ' Change Staff ?',
+                                      style: xAppBardTitle.copyWith(
                                         color: Colors.orange,
                                       ),
                                     ),
+                                    iconSize: 35.0,
+                                    value: _selectedUser,
+                                    onChanged: (value) {
+                                      setState(() {
+                                        _selectedUser = value;
+                                      });
+                                    },
+                                    items: _usersList.map((value) {
+                                      return DropdownMenuItem(
+                                        value: value,
+                                        child: Text(
+                                          value.email.toString(),
+                                          style: xHighligtedText.copyWith(
+                                            color: Colors.orange,
+                                          ),
+                                        ),
+                                      );
+                                    }).toList(),
                                   );
-                                }).toList(),
-                              );
-                            },
+                                },
+                              ),
+                              if (_selectedUser != null)
+                                IconButton(
+                                  color: Colors.red,
+                                  onPressed: () {
+                                    setState(() {
+                                      _selectedUser = null;
+                                    });
+                                  },
+                                  icon: Icon(Icons.cancel),
+                                )
+                            ],
                           ),
                         ],
                       ),
@@ -147,63 +142,62 @@ class _AssignmentDetailState extends State<AssignmentDetail> {
                     SizedBox(height: 40.0),
                     Container(
                       alignment: Alignment.center,
-                      padding: EdgeInsets.all(5.0),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 30.0,
+                        vertical: 5.0,
+                      ),
                       color: Colors.teal,
-                      child: Text(
-                        'TASKS',
-                        style: xAppBardTitle.copyWith(
-                          color: Colors.white,
-                        ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'TASKS',
+                            style: xAppBardTitle.copyWith(
+                              color: Colors.white,
+                            ),
+                          ),
+                          RaisedButton.icon(
+                            color: Colors.orange.shade600,
+                            onPressed: () {
+                              showModalBottomSheet(
+                                context: context,
+                                builder: (BuildContext context) =>
+                                    AddTaskForm(),
+                              );
+                            },
+                            icon: Icon(
+                              Icons.add,
+                              color: Colors.white,
+                            ),
+                            label: Text(
+                              'Add Task',
+                              style: xMidSizedText.copyWith(
+                                color: Colors.white,
+                              ),
+                            ),
+                          )
+                        ],
                       ),
                     ),
-                    if (_assignmentDetail.tasks.length > 0)
-                      ListTile(
-                        leading: Checkbox(
-                          value: val,
-                          onChanged: (value) {
-                            setState(() {
-                              this.val = value;
-                            });
-                          },
-                        ),
-                        title: GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              val = !val;
-                            });
-                          },
-                          child: Text(
-                            'Task Detail Goes Here Task Detail Goes Here Task Detail Goes Here Task Detail Goes Here Task Detail Goes Here Task Detail Goes Here Task Detail Goes Here Task Detail Goes Here Task Detail Goes Here ',
-                            style: xMidSizedText,
-                          ),
-                        ),
-                        trailing: IconButton(
-                          icon: Icon(
-                            Icons.delete,
-                            color: Colors.red,
-                          ),
-                          onPressed: () {
-                            print('Delete');
-                          },
-                        ),
-                      ),
+                    if (_assignmentDetail.assignmentTasks.length > 0)
+                      for (Task _task in _assignmentDetail.assignmentTasks)
+                        TaskTile(task: _task),
                   ],
                 ),
                 SizedBox(height: 50),
-                if (_selectedUser != null)
-                  ReUseableRoundedButton(
-                    buttonText: 'Update',
-                    onPressed: () {
-                      Provider.of<AssignmentProvider>(context, listen: false)
-                          .updateAssignment(
-                        assignmentId: _assignmentDetail.id,
-                        userId: _selectedUser.id,
-                      );
-                      setState(() {
-                        _selectedUser = null;
-                      });
-                    },
-                  ),
+                ReUseableRoundedButton(
+                  buttonColor: Colors.teal,
+                  buttonText: 'Update',
+                  onPressed: () {
+                    var userId = _selectedUser == null
+                        ? _assignmentDetail.assignTo
+                        : _selectedUser.id;
+                    providerData.updateAssignment(
+                      assignment: _assignmentDetail,
+                      userId: userId,
+                    );
+                  },
+                ),
                 SizedBox(height: 5),
               ],
             );
@@ -212,6 +206,63 @@ class _AssignmentDetailState extends State<AssignmentDetail> {
       ),
     );
   }
+}
 
-  var val = true;
+class TaskTile extends StatelessWidget {
+  const TaskTile({
+    Key key,
+    @required Task task,
+  })  : _task = task,
+        super(key: key);
+
+  final Task _task;
+
+  @override
+  Widget build(BuildContext context) {
+    return Consumer<AssignmentProvider>(
+      builder: (_, providerData, __) {
+        return ListTile(
+          leading: Checkbox(
+            activeColor: Colors.orange,
+            value: _task.isDone,
+            onChanged: (value) {
+              providerData.toggleTask(_task);
+            },
+          ),
+          title: GestureDetector(
+            onTap: () {
+              providerData.toggleTask(_task);
+            },
+            onLongPress: () {
+              // TODO: Task Name Update Form
+            },
+            child: Text(
+              _task.taskName,
+              style: xMidSizedText.copyWith(
+                color: _task.isDone ? Colors.grey : Colors.orange.shade600,
+                decoration: _task.isDone ? TextDecoration.lineThrough : null,
+              ),
+            ),
+          ),
+          trailing: IconButton(
+            icon: Icon(
+              Icons.delete,
+              color: Colors.red,
+            ),
+            onPressed: () {
+              ConfirmationDialog.confirmationDialog(
+                context: context,
+                dialogTitle: 'Confirm',
+                dialogContent: 'Do you really want to delete the task ?',
+                redButtonPress: () {
+                  providerData.deleteTask(taskId: _task.id);
+                  Navigator.pop(context);
+                },
+              );
+            },
+          ),
+        );
+      },
+    );
+  }
 }

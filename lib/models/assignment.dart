@@ -12,7 +12,7 @@ class Assignment {
   String updatedOn;
   String updated;
   int totalTasks;
-  List<Task> tasks;
+  List<Task> assignmentTasks;
 
   Assignment(
       {this.id,
@@ -24,7 +24,7 @@ class Assignment {
       this.updatedOn,
       this.updated,
       this.totalTasks,
-      this.tasks});
+      this.assignmentTasks});
 
   Assignment.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -41,10 +41,10 @@ class Assignment {
     updatedOn = json['updated_on'];
     updated = json['updated'];
     totalTasks = json['total_tasks'];
-    if (json['tasks'] != null) {
-      tasks = new List<Task>();
-      json['tasks'].forEach((v) {
-        tasks.add(new Task.fromJson(v));
+    if (json['assignment_tasks'] != null) {
+      assignmentTasks = new List<Task>();
+      json['assignment_tasks'].forEach((v) {
+        assignmentTasks.add(new Task.fromJson(v));
       });
     }
   }
@@ -65,8 +65,9 @@ class Assignment {
     data['updated_on'] = this.updatedOn;
     data['updated'] = this.updated;
     data['total_tasks'] = this.totalTasks;
-    if (this.tasks != null) {
-      data['tasks'] = this.tasks.map((v) => v.toJson()).toList();
+    if (this.assignmentTasks != null) {
+      data['assignment_tasks'] =
+          this.assignmentTasks.map((v) => v.toJson()).toList();
     }
     return data;
   }

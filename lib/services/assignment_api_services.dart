@@ -1,4 +1,5 @@
 import 'package:bdopsApp/models/assignment.dart';
+import 'package:bdopsApp/models/task.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:dio/dio.dart' as http_dio;
 import 'package:flutter/widgets.dart';
@@ -51,12 +52,19 @@ class AssignmentApiService {
   }
 
   Future<http_dio.Response> updateAssignment({
-    @required int assignmentId,
+    @required Assignment assignment,
     @required int userId,
   }) {
+    print(assignment.id);
+    for (var task in assignment.assignmentTasks) {
+      print(task.isDone);
+    }
     return _dio.patch(
-      '$baseUrl/assignment/detail/$assignmentId/',
-      data: {"assign_to": userId},
+      '$baseUrl/assignment/detail/${assignment.id}/',
+      data: {
+        'assign_to': userId,
+        'assignment_tasks': assignment.assignmentTasks,
+      },
     );
   }
 
@@ -64,5 +72,28 @@ class AssignmentApiService {
     @required assignmentId,
   }) async {
     return _dio.delete('$baseUrl/assignment/detail/$assignmentId/');
+  }
+
+  Future<http_dio.Response> createTask({@required Task task}) {
+    return _dio.post(
+      '$baseUrl/assignment/task/create/',
+      data: {
+        'assignment': task.assignment,
+        'task_name': task.taskName,
+      },
+    );
+  }
+
+  Future<http_dio.Response> updateTask({@required Task task}) {
+    return _dio.patch(
+      '$baseUrl/assignment/task/${task.id}/',
+      data: {
+        'task_name': task.taskName,
+      },
+    );
+  }
+
+  Future<http_dio.Response> deleteTask({@required int taskId}) {
+    return _dio.delete('$baseUrl/assignment/task/$taskId/');
   }
 }

@@ -99,9 +99,10 @@ class CommentRepresentation extends StatelessWidget {
                         IconButton(
                           onPressed: () {
                             ConfirmationDialog.confirmationDialog(
-                              dialogTitle: 'Delete Comment ?',
+                              dialogTitle: 'Confirm !!',
+                              dialogContent:
+                                  'Do You really want to delete to Comment ?',
                               context: context,
-                              comment: comment,
                               redButtonPress: () {
                                 Provider.of<ForumProvider>(context,
                                         listen: false)
