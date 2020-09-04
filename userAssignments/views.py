@@ -32,3 +32,4 @@ class TaskCreateView(generics.ListCreateAPIView):
 
 class TaskDetailView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Task.objects.all()
+    serializer_class = serializers.TaskDetailSerializer

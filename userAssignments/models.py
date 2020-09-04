@@ -26,12 +26,8 @@ class Assignment(BaseAbstractModel):
         return User.objects.get(id=self.assign_to.pk)
 
     @property
-    def tasks(self):
-        return Task.objects.filter(id=self.id)
-
-    @property
     def total_tasks(self):
-        return Task.objects.filter(id=self.id).count()
+        return Task.objects.filter(assignment=self.id).count()
 
     def __str__(self):
         return str(self.id)
@@ -44,7 +40,7 @@ class Task(BaseAbstractModel):
     assignment = models.ForeignKey(
         Assignment,
         on_delete=models.DO_NOTHING,
-        related_name='task_assignment'
+        related_name='assignment_tasks'
     )
     task_name = models.CharField(max_length=300)
     is_done = models.BooleanField(default=False)
