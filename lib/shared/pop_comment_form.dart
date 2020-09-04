@@ -52,9 +52,7 @@ class PopUpDialogForm {
                         keyboardType: TextInputType.multiline,
                         maxLines: null,
                         validator: (value) {
-                          if (value.isEmpty) {
-                            return 'Field Empty';
-                          }
+                          return value.isEmpty ? 'Field Empty' : null;
                         },
                         onSaved: (newValue) {
                           _commentText = newValue;

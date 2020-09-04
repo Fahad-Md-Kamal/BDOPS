@@ -1,6 +1,8 @@
 import 'package:bdopsApp/models/assignment.dart';
 import 'package:bdopsApp/models/pagination.dart';
+import 'package:bdopsApp/models/user.dart';
 import 'package:bdopsApp/providers/assignment_provider.dart';
+import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/providers/user_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/shared/sidenav.dart';
@@ -58,6 +60,7 @@ class _AssignmentsViewState extends State<AssignmentsView> {
       body: Consumer<AssignmentProvider>(
         builder: (_, providerData, __) {
           _pagination = providerData.getAssignmentPagination;
+          User _authUser = Provider.of<AuthProvider>(context).getAuthUser;
           return ListView.builder(
             controller: _scrollController,
             itemCount: providerData.getAssignmentsList.length,
@@ -74,40 +77,42 @@ class _AssignmentsViewState extends State<AssignmentsView> {
                           hintText: 'Search..',
                         ),
                       ),
-                      trailing: RaisedButton.icon(
-                        color: Colors.teal,
-                        onPressed: () {
-                          // TODO: Create Assignment Form
-                          var userProvider = Provider.of<UserProvider>(
-                            context,
-                            listen: false,
-                          );
-                          userProvider.emptydata();
-                          userProvider
-                              .fetchUsersList(
-                            isStaff: true,
-                          )
-                              .then((result) {
-                            if (result == true) {
-                              showModalBottomSheet(
-                                context: context,
-                                builder: (BuildContext context) =>
-                                    AssignmentCreateForm(),
-                              );
-                            }
-                          });
-                        },
-                        icon: Icon(
-                          FontAwesomeIcons.plus,
-                          color: Colors.white,
-                        ),
-                        label: Text(
-                          'Create',
-                          style: TextStyle(
-                            color: Colors.white,
-                          ),
-                        ),
-                      ),
+                      trailing: _authUser.isAuthority == false
+                          ? SizedBox()
+                          : RaisedButton.icon(
+                              color: Colors.teal,
+                              onPressed: () {
+                                // TODO: Create Assignment Form
+                                var userProvider = Provider.of<UserProvider>(
+                                  context,
+                                  listen: false,
+                                );
+                                userProvider.emptydata();
+                                userProvider
+                                    .fetchUsersList(
+                                  isStaff: true,
+                                )
+                                    .then((result) {
+                                  if (result == true) {
+                                    showModalBottomSheet(
+                                      context: context,
+                                      builder: (BuildContext context) =>
+                                          AssignmentCreateForm(),
+                                    );
+                                  }
+                                });
+                              },
+                              icon: Icon(
+                                FontAwesomeIcons.plus,
+                                color: Colors.white,
+                              ),
+                              label: Text(
+                                'Create',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
                     ),
                     SizedBox(height: 15.0),
                     AssignmentListTile(assignment: _assignment),
@@ -135,34 +140,36 @@ class AssignmentListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    User _authUser = Provider.of<AuthProvider>(context).getAuthUser;
     return GestureDetector(
       onLongPress: () {
-        ConfirmationDialog.confirmationDialog(
-          context: context,
-          dialogTitle: ' Confirmation !',
-          dialogContent: 'Do You want to Delet this assignment ?',
-          redButtonPress: () {
-            Provider.of<AssignmentProvider>(
-              context,
-              listen: false,
-            )
-                .deleteAssignment(
-              assignmentId: _assignment.id,
-            )
-                .then((value) {
-              if (value) {
-                AlertDialog(
-                  content: Text(
-                    'Assignment Deleted',
-                    style: TextStyle(
-                      color: Colors.orange,
+        if (_authUser.isAuthority)
+          ConfirmationDialog.confirmationDialog(
+            context: context,
+            dialogTitle: ' Confirmation !',
+            dialogContent: 'Do You want to Delet this assignment ?',
+            redButtonPress: () {
+              Provider.of<AssignmentProvider>(
+                context,
+                listen: false,
+              )
+                  .deleteAssignment(
+                assignmentId: _assignment.id,
+              )
+                  .then((value) {
+                if (value) {
+                  AlertDialog(
+                    content: Text(
+                      'Assignment Deleted',
+                      style: TextStyle(
+                        color: Colors.orange,
+                      ),
                     ),
-                  ),
-                );
-              }
-            });
-          },
-        );
+                  );
+                }
+              });
+            },
+          );
       },
       onTap: () {
         var userProvider = Provider.of<UserProvider>(

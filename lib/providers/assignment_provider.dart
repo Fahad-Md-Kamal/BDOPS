@@ -108,10 +108,15 @@ class AssignmentProvider with ChangeNotifier {
     }
   }
 
-// TODO: Wire UP with Task Update
-  Future<bool> updateTask({@required Task task}) async {
+  Future<bool> updateTask({
+    @required int taskId,
+    @required String taskName,
+  }) async {
     try {
-      var response = await AssignmentApiService().updateTask(task: task);
+      var response = await AssignmentApiService().updateTask(
+        taskId: taskId,
+        taskName: taskName,
+      );
       _updateTask(Task.fromJson(response.data));
       return true;
     } catch (e) {
@@ -169,9 +174,10 @@ class AssignmentProvider with ChangeNotifier {
     notifyListeners();
   }
 
-// TODO: Make Sure Task Update
   void _updateTask(Task task) {
-    var taskIndex = _assignmentDetail.assignmentTasks.indexOf(task);
+    var taskIndex = _assignmentDetail.assignmentTasks.indexWhere(
+      (x) => x.id == task.id,
+    );
     _assignmentDetail.assignmentTasks.replaceRange(
       taskIndex,
       taskIndex + 1,

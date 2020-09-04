@@ -2,6 +2,7 @@ import 'package:bdopsApp/models/assignment.dart';
 import 'package:bdopsApp/models/task.dart';
 import 'package:bdopsApp/models/user.dart';
 import 'package:bdopsApp/providers/assignment_provider.dart';
+import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/providers/user_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/views/userAssignments/task_form.dart';
@@ -35,6 +36,7 @@ class _AssignmentDetailState extends State<AssignmentDetail> {
         padding: EdgeInsets.all(8.0),
         child: Consumer<AssignmentProvider>(
           builder: (_, providerData, __) {
+            User _authUser = Provider.of<AuthProvider>(context).getAuthUser;
             Assignment _assignmentDetail = providerData.getDetailAssignment;
             return ListView(
               children: [
@@ -91,51 +93,52 @@ class _AssignmentDetailState extends State<AssignmentDetail> {
                             ],
                           ),
                           ReUseAbleSeperator(),
-                          Wrap(
-                            children: [
-                              Consumer<UserProvider>(
-                                builder: (_, providerUserData, __) {
-                                  _usersList = providerUserData.getUsersList;
-                                  return DropdownButton(
-                                    hint: Text(
-                                      ' Change Staff ?',
-                                      style: xAppBardTitle.copyWith(
-                                        color: Colors.orange,
+                          if (_authUser.isAuthority)
+                            Wrap(
+                              children: [
+                                Consumer<UserProvider>(
+                                  builder: (_, providerUserData, __) {
+                                    _usersList = providerUserData.getUsersList;
+                                    return DropdownButton(
+                                      hint: Text(
+                                        ' Change Staff ?',
+                                        style: xAppBardTitle.copyWith(
+                                          color: Colors.orange,
+                                        ),
                                       ),
-                                    ),
-                                    iconSize: 35.0,
-                                    value: _selectedUser,
-                                    onChanged: (value) {
+                                      iconSize: 35.0,
+                                      value: _selectedUser,
+                                      onChanged: (value) {
+                                        setState(() {
+                                          _selectedUser = value;
+                                        });
+                                      },
+                                      items: _usersList.map((value) {
+                                        return DropdownMenuItem(
+                                          value: value,
+                                          child: Text(
+                                            value.email.toString(),
+                                            style: xHighligtedText.copyWith(
+                                              color: Colors.orange,
+                                            ),
+                                          ),
+                                        );
+                                      }).toList(),
+                                    );
+                                  },
+                                ),
+                                if (_selectedUser != null)
+                                  IconButton(
+                                    color: Colors.red,
+                                    onPressed: () {
                                       setState(() {
-                                        _selectedUser = value;
+                                        _selectedUser = null;
                                       });
                                     },
-                                    items: _usersList.map((value) {
-                                      return DropdownMenuItem(
-                                        value: value,
-                                        child: Text(
-                                          value.email.toString(),
-                                          style: xHighligtedText.copyWith(
-                                            color: Colors.orange,
-                                          ),
-                                        ),
-                                      );
-                                    }).toList(),
-                                  );
-                                },
-                              ),
-                              if (_selectedUser != null)
-                                IconButton(
-                                  color: Colors.red,
-                                  onPressed: () {
-                                    setState(() {
-                                      _selectedUser = null;
-                                    });
-                                  },
-                                  icon: Icon(Icons.cancel),
-                                )
-                            ],
-                          ),
+                                    icon: Icon(Icons.cancel),
+                                  )
+                              ],
+                            ),
                         ],
                       ),
                     ),
@@ -156,26 +159,27 @@ class _AssignmentDetailState extends State<AssignmentDetail> {
                               color: Colors.white,
                             ),
                           ),
-                          RaisedButton.icon(
-                            color: Colors.orange.shade600,
-                            onPressed: () {
-                              showModalBottomSheet(
-                                context: context,
-                                builder: (BuildContext context) =>
-                                    AddTaskForm(),
-                              );
-                            },
-                            icon: Icon(
-                              Icons.add,
-                              color: Colors.white,
-                            ),
-                            label: Text(
-                              'Add Task',
-                              style: xMidSizedText.copyWith(
+                          if (_authUser.isAuthority)
+                            RaisedButton.icon(
+                              color: Colors.orange.shade600,
+                              onPressed: () {
+                                showModalBottomSheet(
+                                  context: context,
+                                  builder: (BuildContext context) =>
+                                      AddTaskForm(),
+                                );
+                              },
+                              icon: Icon(
+                                Icons.add,
                                 color: Colors.white,
                               ),
-                            ),
-                          )
+                              label: Text(
+                                'Add Task',
+                                style: xMidSizedText.copyWith(
+                                  color: Colors.white,
+                                ),
+                              ),
+                            )
                         ],
                       ),
                     ),
@@ -219,6 +223,8 @@ class TaskTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    User _authUser = Provider.of<AuthProvider>(context).getAuthUser;
+
     return Consumer<AssignmentProvider>(
       builder: (_, providerData, __) {
         return ListTile(
@@ -234,7 +240,11 @@ class TaskTile extends StatelessWidget {
               providerData.toggleTask(_task);
             },
             onLongPress: () {
-              // TODO: Task Name Update Form
+              if (_authUser.isAuthority)
+                TaskNameUpdateForm.fieldEditingDialogForm(
+                  context: context,
+                  task: _task,
+                );
             },
             child: Text(
               _task.taskName,
@@ -244,22 +254,120 @@ class TaskTile extends StatelessWidget {
               ),
             ),
           ),
-          trailing: IconButton(
-            icon: Icon(
-              Icons.delete,
-              color: Colors.red,
-            ),
-            onPressed: () {
-              ConfirmationDialog.confirmationDialog(
-                context: context,
-                dialogTitle: 'Confirm',
-                dialogContent: 'Do you really want to delete the task ?',
-                redButtonPress: () {
-                  providerData.deleteTask(taskId: _task.id);
-                  Navigator.pop(context);
-                },
-              );
-            },
+          trailing: _authUser.isAuthority == false
+              ? SizedBox()
+              : IconButton(
+                  icon: Icon(
+                    Icons.delete,
+                    color: Colors.red,
+                  ),
+                  onPressed: () {
+                    ConfirmationDialog.confirmationDialog(
+                      context: context,
+                      dialogTitle: 'Confirm',
+                      dialogContent: 'Do you really want to delete the task ?',
+                      redButtonPress: () {
+                        providerData.deleteTask(taskId: _task.id);
+                        Navigator.pop(context);
+                      },
+                    );
+                  },
+                ),
+        );
+      },
+    );
+  }
+}
+
+class TaskNameUpdateForm {
+  static Future fieldEditingDialogForm({
+    @required BuildContext context,
+    @required Task task,
+  }) {
+    final _formKey = GlobalKey<FormState>();
+    String _newTaskName;
+    TextEditingController _taskController = TextEditingController();
+    _taskController.text = task.taskName;
+
+    return showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          content: Stack(
+            overflow: Overflow.visible,
+            children: <Widget>[
+              Positioned(
+                right: -40.0,
+                top: -40.0,
+                child: InkResponse(
+                  onTap: () {
+                    Navigator.pop(context);
+                  },
+                  child: CircleAvatar(
+                    child: Icon(
+                      Icons.close,
+                      color: Colors.white,
+                    ),
+                    backgroundColor: Colors.red,
+                  ),
+                ),
+              ),
+              Form(
+                key: _formKey,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Text(
+                      'Update Task',
+                      style: xHighligtedText,
+                    ),
+                    Padding(
+                      padding: EdgeInsets.all(8.0),
+                      child: TextFormField(
+                        controller: _taskController,
+                        autofocus: true,
+                        keyboardType: TextInputType.multiline,
+                        maxLines: null,
+                        validator: (value) {
+                          return value.isEmpty
+                              ? 'Task name cannot be empty'
+                              : null;
+                        },
+                        onSaved: (newValue) {
+                          _newTaskName = newValue;
+                        },
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Consumer<AssignmentProvider>(
+                        builder: (_, assignmentProvider, __) {
+                          return RaisedButton(
+                            color: Colors.orange.shade800,
+                            child: Text(
+                              "Update",
+                              style: xAppBardTitle.copyWith(
+                                color: Colors.white,
+                              ),
+                            ),
+                            onPressed: () async {
+                              if (_formKey.currentState.validate()) {
+                                _formKey.currentState.save();
+                                assignmentProvider.updateTask(
+                                  taskId: task.id,
+                                  taskName: _newTaskName,
+                                );
+                                Navigator.pop(context);
+                              }
+                            },
+                          );
+                        },
+                      ),
+                    )
+                  ],
+                ),
+              ),
+            ],
           ),
         );
       },

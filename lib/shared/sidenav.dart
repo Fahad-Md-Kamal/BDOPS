@@ -180,15 +180,17 @@ class AppSideNav extends StatelessWidget {
                     .pushReplacementNamed(BlogListView.viewName);
               },
             ),
-            SideNavOption(
-              navName: 'Assignments',
-              iconData: Icons.assessment,
-              iconColor: Colors.teal,
-              onPress: () {
-                Navigator.of(context)
-                    .pushReplacementNamed(AssignmentsView.viewName);
-              },
-            ),
+            if (_authUser != null)
+              if (_authUser.isAuthority || _authUser.isStaff)
+                SideNavOption(
+                  navName: 'Assignments',
+                  iconData: Icons.assessment,
+                  iconColor: Colors.teal,
+                  onPress: () {
+                    Navigator.of(context)
+                        .pushReplacementNamed(AssignmentsView.viewName);
+                  },
+                ),
           ],
         ),
       );
