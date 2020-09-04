@@ -16,8 +16,13 @@ class AssgnmenCreateApiView(generics.CreateAPIView):
 
 
 class AssgnmentListApiView(generics.ListAPIView):
-    queryset = Assignment.objects.all()
     serializer_class = serializers.AssignmentDetailSerializer
+
+    def get_queryset(self):
+        requested_user = self.request.user
+        if not requested_user.is_authority and requested_user.is_staff:
+            return Assignment.objects.filter(assign_to=self.request.user)
+        return Assignment.objects.all()
 
 
 class AssgnmentDetailApiView(generics.RetrieveUpdateDestroyAPIView):

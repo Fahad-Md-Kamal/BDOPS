@@ -14,21 +14,19 @@ class TaskDetailSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Task
-        fields = '__all__'
+        fields = ('id',
+                  'timestamp',
+                  'updated',
+                  'task_name',
+                  'is_done',
+                  'assignment',)
 
-    # def update(self, instance, validated_data):
-    #     instance.assignment = validated_data.get(
-    #         'assignment', instance.assignment
-    #     )
-
-    #     instance.task_name = validated_data.get(
-    #         'task_name', instance.task_name
-    #     )
-    #     instance.is_done = validated_data.get(
-    #         'is_done', instance.is_done
-    #     )
-    #     instance.save()
-    #     return instance
+    def update(self, instance, validated_data):
+        instance.task_name = validated_data.get(
+            'task_name',
+            instance.task_name)
+        instance.save()
+        return instance
 
 
 class AssignmentDetailSerializer(serializers.ModelSerializer):
