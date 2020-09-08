@@ -1,6 +1,7 @@
 
 import os
 import datetime
+import stripe
 
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -17,6 +18,7 @@ INSTALLED_APPS = [
     'userApp.apps.UserappConfig',
     'forumApp.apps.ForumappConfig',
     'userAssignments.apps.UserassignmentsConfig',
+    'donation_app.apps.DonationAppConfig',
 
     'django.contrib.admin',
     'django.contrib.auth',
@@ -143,6 +145,8 @@ MEDIA_URL = '/media_content/'
 
 
 CORS_ORIGIN_ALLOW_ALL = True
+stripe.api_key = "sk_test_TAgqTCslztROJW34fRSVh7jn00z9wh8vnr"
+
 
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': datetime.timedelta(days=1),
