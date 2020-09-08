@@ -4,7 +4,7 @@ import 'package:bdopsApp/views/authentication/login.dart';
 import 'package:bdopsApp/views/authentication/profile.dart';
 import 'package:bdopsApp/views/authentication/registration.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
-import 'package:bdopsApp/views/donation/donation_form.dart';
+import 'package:bdopsApp/views/donation/donation_session_form.dart';
 import 'package:bdopsApp/views/forumApp/blogs_list.dart';
 import 'package:bdopsApp/views/userAssignments/assignments_list.dart';
 import 'package:bdopsApp/views/users/staff_list.dart';
@@ -198,7 +198,7 @@ class AppSideNav extends StatelessWidget {
               iconColor: Colors.teal,
               onPress: () {
                 Navigator.of(context)
-                    .pushReplacementNamed(DonationFormView.viewName);
+                    .pushReplacementNamed(DonationSessionFormView.viewName);
               },
             ),
           ],

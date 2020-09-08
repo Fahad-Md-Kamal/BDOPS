@@ -3,14 +3,22 @@ import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 
 class DonationProvider extends ChangeNotifier {
-  String _clientSecret;
+  String _sessionId;
+  dynamic _sessionResponse;
 
-  Future<bool> createDonationSession({@required double amount}) async {
+  Future<bool> createDonationSession({
+    @required double amount,
+    @required String donatorName,
+  }) async {
     try {
       var response = await PaymentApiService().createPyamentSession(
-        amount: amount,
+        amount: amount * 100,
+        donatorName: donatorName,
       );
-      _setClientSecret(response.data['client_secret']['id']);
+
+      _setSessionResponse(response.data);
+      _setClientSecret(response.data['client_session']['id']);
+
       return true;
     } on DioError catch (e) {
       print(e.error);
@@ -18,15 +26,27 @@ class DonationProvider extends ChangeNotifier {
     }
   }
 
+  Future<bool> storeDonationData() async {
+    await PaymentApiService().storeDonationData(
+      donator: _sessionResponse['donated_by'],
+      donatedAmount: _sessionResponse['amount'] / 100,
+    );
+  }
+
   void emptyData() {
-    _clientSecret = null;
+    _sessionId = null;
     notifyListeners();
+  }
+
+  void _setSessionResponse(data) {
+    _sessionResponse = data;
   }
 
   void _setClientSecret(String data) {
-    _clientSecret = data;
+    _sessionId = data;
     notifyListeners();
   }
 
-  String get getClientSecret => _clientSecret;
+  String get getClientSecret => _sessionId;
+  dynamic get getSessonResponse => _sessionResponse;
 }
