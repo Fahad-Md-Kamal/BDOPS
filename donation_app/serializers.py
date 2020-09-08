@@ -6,18 +6,19 @@ from .models import Donation
 
 class DonationSessionSerializer(serializers.ModelSerializer):
 
-    client_secret = serializers.SerializerMethodField()
+    client_session = serializers.SerializerMethodField()
 
     class Meta:
         model = Donation
         fields = ('id',
+                  'donated_by',
                   'amount',
-                  'client_secret',)
+                  'client_session',)
 
     def create(self, validated_data):
         return validated_data
 
-    def get_client_secret(self, validated_data):
+    def get_client_session(self, validated_data):
         amount = validated_data['amount']
 
         session = stripe.checkout.Session.create(
@@ -37,7 +38,6 @@ class DonationSessionSerializer(serializers.ModelSerializer):
             cancel_url='https://cancel.com/',
         )
 
-        # intent = stripe.PaymentIntent.create(amount=amount,
-        #                                     currency='usd')
-        print(session)
         return session
+
+
