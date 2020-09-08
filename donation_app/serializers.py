@@ -41,3 +41,12 @@ class DonationSessionSerializer(serializers.ModelSerializer):
         return session
 
 
+class DonationDetailSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Donation
+        fields = ('id',
+                  'timestamp',
+                  'updated',
+                  'donated_by',
+                  'amount',
+                  'posted_on',)
