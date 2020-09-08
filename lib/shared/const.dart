@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
-const String baseUrl = 'http://192.168.0.100:8000';
+const String baseUrl = 'http://192.168.0.101:8000';
+
+const stripeKey = 'pk_test_K05P8fUTdXXbEEqMiLAmbjie00UpDcH7J0';
 
 const TextStyle xAppBardTitle = TextStyle(
   fontSize: 25.0,

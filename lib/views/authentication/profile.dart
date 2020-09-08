@@ -70,7 +70,6 @@ class _ProfileState extends State<Profile> {
             ),
           ),
         ),
-        drawer: AppSideNav(),
         body: providerData.getAuthUser == null
             ? ApiFailedData(message: providerData.getMessage)
             : SingleChildScrollView(
