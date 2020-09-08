@@ -22,8 +22,20 @@ class PaymentApiService {
     @required donator,
     @required donatedAmount,
   }) {
-    print('Form Service');
-    print(donator);
-    print(donatedAmount);
+    return _dio.post(
+      '$baseUrl/donation/list-create/',
+      data: {
+        'donated_by': donator,
+        'amount': donatedAmount,
+      },
+    );
+  }
+
+  Future<http_dio.Response> getDonationList({
+    int limit,
+    int offset,
+  }) async {
+    return _dio
+        .get('$baseUrl/donation/list-create/?limit=$limit&offset=$offset');
   }
 }

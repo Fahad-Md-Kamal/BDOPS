@@ -6,6 +6,7 @@ import 'package:bdopsApp/views/authentication/login.dart';
 import 'package:bdopsApp/views/authentication/profile.dart';
 import 'package:bdopsApp/views/authentication/registration.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
+import 'package:bdopsApp/views/donation/donation_list.dart';
 import 'package:bdopsApp/views/donation/donation_session_form.dart';
 import 'package:bdopsApp/views/donation/donation_webform.dart';
 import 'package:bdopsApp/views/forumApp/blog_form.dart';
@@ -67,6 +68,7 @@ class Bdops extends StatelessWidget {
         DonationSessionFormView.viewName: (context) =>
             DonationSessionFormView(),
         DonationWebView.viewName: (context) => DonationWebView(),
+        DonationListView.viewName: (context) => DonationListView(),
       },
     );
   }

@@ -1,10 +1,33 @@
+import 'package:bdopsApp/models/donation.dart';
+import 'package:bdopsApp/models/pagination.dart';
 import 'package:bdopsApp/services/payment_api_service.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 
 class DonationProvider extends ChangeNotifier {
+  Pagination _donationPagination = Pagination();
+  List<Donation> _donationList = List<Donation>();
   String _sessionId;
   dynamic _sessionResponse;
+
+  Future<bool> fetchDonationList({
+    int limit,
+    int offset,
+  }) async {
+    // try {
+    var response = await PaymentApiService().getDonationList(
+      limit: limit,
+      offset: offset,
+    );
+    _setPagination(Pagination.fromJson(response.data));
+    for (var donation in response.data['results']) {
+      _setDonationList(Donation.fromJson(donation));
+    }
+
+    // } on DioError catch (e) {
+
+    // }
+  }
 
   Future<bool> createDonationSession({
     @required double amount,
@@ -27,14 +50,38 @@ class DonationProvider extends ChangeNotifier {
   }
 
   Future<bool> storeDonationData() async {
-    await PaymentApiService().storeDonationData(
+    // try {
+    var response = await PaymentApiService().storeDonationData(
       donator: _sessionResponse['donated_by'],
       donatedAmount: _sessionResponse['amount'] / 100,
     );
+
+    _addToDonationList(Donation.fromJson(response.data));
+    return true;
+    // } catch (e) {
+
+    // }
   }
 
   void emptyData() {
+    _donationList = [];
+    _donationPagination = null;
     _sessionId = null;
+    notifyListeners();
+  }
+
+  void _setPagination(value) {
+    _donationPagination = value;
+    notifyListeners();
+  }
+
+  void _setDonationList(value) {
+    _donationList.add(value);
+    notifyListeners();
+  }
+
+  void _addToDonationList(value) {
+    _donationList.insert(0, value);
     notifyListeners();
   }
 
@@ -47,6 +94,8 @@ class DonationProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  Pagination get getDonationPagination => _donationPagination;
   String get getClientSecret => _sessionId;
   dynamic get getSessonResponse => _sessionResponse;
+  List<Donation> get getDonationList => _donationList;
 }

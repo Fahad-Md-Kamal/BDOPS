@@ -1,12 +1,30 @@
+import 'package:bdopsApp/models/donation.dart';
 import 'package:bdopsApp/providers/donation_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/shared/sidenav.dart';
+import 'package:bdopsApp/views/donation/donation_list.dart';
 import 'package:bdopsApp/views/donation/donation_webform.dart';
+import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 
-class DonationSessionFormView extends StatelessWidget {
+class DonationSessionFormView extends StatefulWidget {
   static const viewName = 'DonationSessionFormView';
+
+  @override
+  _DonationSessionFormViewState createState() =>
+      _DonationSessionFormViewState();
+}
+
+class _DonationSessionFormViewState extends State<DonationSessionFormView> {
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() => context.read<DonationProvider>().emptyData());
+    Future.microtask(
+        () => context.read<DonationProvider>().fetchDonationList());
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -14,13 +32,27 @@ class DonationSessionFormView extends StatelessWidget {
     double _amount;
     String _donatorName;
     return Scaffold(
-      appBar: AppBar(),
-      drawer: AppSideNav(),
-      body: Container(
-        padding: EdgeInsets.symmetric(
-          horizontal: 20.0,
+      appBar: AppBar(
+        title: Text(
+          'Donations',
+          style: xAppBardTitle,
         ),
-        child: SingleChildScrollView(
+        centerTitle: true,
+        actions: [
+          IconButton(
+            icon: Icon(FontAwesomeIcons.donate),
+            onPressed: () {
+              Navigator.pushNamed(context, DonationListView.viewName);
+            },
+          ),
+        ],
+      ),
+      drawer: AppSideNav(),
+      body: SingleChildScrollView(
+        child: Container(
+          padding: EdgeInsets.symmetric(
+            horizontal: 20.0,
+          ),
           child: Form(
             key: _formKey,
             child: Column(
@@ -76,10 +108,9 @@ class DonationSessionFormView extends StatelessWidget {
                 SizedBox(height: 30.0),
                 Consumer<DonationProvider>(
                   builder: (_, dataProvider, __) {
-                    return RaisedButton(
-                      color: Colors.teal,
+                    return ReUseableRoundedButton(
+                      buttonText: 'Complete Donation',
                       onPressed: () async {
-                        dataProvider.storeDonationData();
                         if (_formKey.currentState.validate()) {
                           _formKey.currentState.save();
                           dataProvider.emptyData();
@@ -98,15 +129,10 @@ class DonationSessionFormView extends StatelessWidget {
                           });
                         }
                       },
-                      child: Text(
-                        'Complete Donation',
-                        style: xAppBardTitle.copyWith(
-                          color: Colors.white,
-                        ),
-                      ),
                     );
                   },
                 ),
+                SizedBox(height: 30.0)
               ],
             ),
           ),

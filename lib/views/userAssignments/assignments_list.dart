@@ -38,7 +38,7 @@ class _AssignmentsViewState extends State<AssignmentsView> {
     _scrollController.addListener(() {
       if (_scrollController.position.maxScrollExtent ==
           _scrollController.position.pixels) {
-        currentItem += 5;
+        currentItem += xRequestItemLimit;
         if (currentItem < _pagination.count) {
           Provider.of<AssignmentProvider>(
             context,

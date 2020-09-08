@@ -75,8 +75,8 @@ const kStripeHtmlPage = '''
 <script src="https://js.stripe.com/v3/"></script>
 <head><title>Stripe checkout</title></head>
 <body>
-Hello Webview
-Hello Webview
+Please wait .... <br>
+Rediracting To Donation Form
 </body>
 </html>
 ''';

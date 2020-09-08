@@ -1,4 +1,6 @@
+import 'package:bdopsApp/models/donation.dart';
 import 'package:bdopsApp/providers/auth_provider.dart';
+import 'package:bdopsApp/providers/donation_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/views/authentication/login.dart';
 import 'package:bdopsApp/views/authentication/profile.dart';
@@ -194,7 +196,7 @@ class AppSideNav extends StatelessWidget {
                 ),
             SideNavOption(
               navName: 'Donate',
-              iconData: Icons.assessment,
+              iconData: FontAwesomeIcons.donate,
               iconColor: Colors.teal,
               onPress: () {
                 Navigator.of(context)

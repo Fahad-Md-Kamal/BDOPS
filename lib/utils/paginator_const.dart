@@ -1,1 +1,1 @@
-const int xRequestItemLimit = 5;
+const int xRequestItemLimit = 10;
