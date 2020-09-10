@@ -19,6 +19,7 @@ INSTALLED_APPS = [
     'forumApp.apps.ForumappConfig',
     'userAssignments.apps.UserassignmentsConfig',
     'donation_app.apps.DonationAppConfig',
+    'chatting_app.apps.ChattingAppConfig',
 
     'django.contrib.admin',
     'django.contrib.auth',
@@ -32,6 +33,8 @@ INSTALLED_APPS = [
     'corsheaders',
     'dj_rest_auth',
     'django_filters',
+
+    'channels',
 
     # TODO: Activate Social Authentication
 
@@ -69,6 +72,7 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'config.wsgi.application'
+ASGI_APPLICATION = "config.routing.application"
 
 DATABASES = {
     'default': {
