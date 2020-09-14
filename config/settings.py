@@ -14,12 +14,14 @@ ALLOWED_HOSTS = ['*']
 
 
 INSTALLED_APPS = [
+    'channels',
+
     # My Apps
     'userApp.apps.UserappConfig',
     'forumApp.apps.ForumappConfig',
     'userAssignments.apps.UserassignmentsConfig',
     'donation_app.apps.DonationAppConfig',
-    'chatting_app.apps.ChattingAppConfig',
+    'chat.apps.ChatConfig',
 
     'django.contrib.admin',
     'django.contrib.auth',
@@ -34,7 +36,6 @@ INSTALLED_APPS = [
     'dj_rest_auth',
     'django_filters',
 
-    'channels',
 
     # TODO: Activate Social Authentication
 
@@ -58,7 +59,9 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [
+            os.path.join(BASE_DIR, 'templates')
+        ],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -72,7 +75,7 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'config.wsgi.application'
-ASGI_APPLICATION = "config.routing.application"
+
 
 DATABASES = {
     'default': {
@@ -116,6 +119,7 @@ STATIC_URL = '/static/'
 
 
 AUTH_USER_MODEL = 'userApp.User'
+
 
 REST_FRAMEWORK = {
     # 'DEFAULT_PERMISSION_CLASSES': [
@@ -176,4 +180,14 @@ SIMPLE_JWT = {
     'SLIDING_TOKEN_REFRESH_EXP_CLAIM': 'refresh_exp',
     'SLIDING_TOKEN_LIFETIME': datetime.timedelta(minutes=5),
     'SLIDING_TOKEN_REFRESH_LIFETIME': datetime.timedelta(days=1),
+}
+
+ASGI_APPLICATION = "config.routing.application"
+CHANNEL_LAYERS = {
+    'default': {
+        'BACKEND': 'channels_redis.core.RedisChannelLayer',
+        'CONFIG': {
+            "hosts": [('127.0.0.1', 6379)],
+        },
+    },
 }

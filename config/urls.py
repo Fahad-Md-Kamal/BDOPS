@@ -10,5 +10,6 @@ urlpatterns = [
     path('forum/', include('forumApp.urls')),
     path('assignment/', include('userAssignments.urls')),
     path('donation/', include('donation_app.urls')),
+    path('chat/', include('chat.urls')),
 
 ]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
