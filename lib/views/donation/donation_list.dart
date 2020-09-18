@@ -58,7 +58,6 @@ class _DonationListViewState extends State<DonationListView> {
           return donationProvider.getDonationList == null
               ? Container()
               : ListView.builder(
-                  reverse: true,
                   controller: _scrollController,
                   itemCount: donationProvider.getDonationList.length,
                   itemBuilder: (context, index) {
