@@ -13,10 +13,20 @@ class Thread(BaseAbstractModel):
         ('group', 'Group')
     )
 
-    name = models.CharField(max_length=50, null=True, blank=True)
+    name = models.CharField(
+        max_length=50,
+        null=True,
+        blank=True
+    )
     thread_type = models.CharField(
-        max_length=15, choices=THREAD_TYPE, default='group')
-    users = models.ManyToManyField(User)
+        max_length=15,
+        choices=THREAD_TYPE,
+        default='group'
+    )
+    users = models.ManyToManyField(
+        User,
+        related_name='thread_users'
+    )
 
     objects = ThreadManager()
 

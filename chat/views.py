@@ -1,11 +1,16 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
+from django.contrib.auth import get_user_model
+
+User = get_user_model()
 
 
 def index(request):
     return render(request, 'chat/index.html')
 
 
-def room(request, room_user_id):
+def room(request, room_user_id, token):
     return render(request, 'chat/room.html', {
-        'room_name': room_user_id
+        'room_name': room_user_id,
+        'token': token,
+        'other_user': get_object_or_404(User, id=room_user_id)
     })

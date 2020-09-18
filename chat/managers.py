@@ -1,5 +1,8 @@
 from django.db import models
 from django.db.models import Count
+from django.contrib.auth import get_user_model
+
+User = get_user_model()
 
 
 class ThreadManager(models.Manager):
@@ -17,3 +20,10 @@ class ThreadManager(models.Manager):
 
     def by_user(self, user):
         return self.get_queryset().filter(users__in=[user])
+
+    def get_thread_by_users(self, user1, user2):
+        threads = self.get_queryset().filter(thread_type='personal')
+        threads = threads.filter(users__in=[user1, user2]).distinct()
+        threads = threads.annotate(u_count=Count('users')).filter(u_count=2)
+        if threads.exists():
+            return threads.first()
