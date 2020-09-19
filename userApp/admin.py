@@ -18,6 +18,7 @@ class UserAdmin(BaseUserAdmin):
                                     'is_superuser',
                                     'is_staff',
                                     'is_authority',
+                                    'is_specialist',
                                     'is_general_user')}),
         ('Read Only Fields', {'fields': ('timestamps', 'updated_on')})
     )
@@ -34,7 +35,7 @@ class UserAdmin(BaseUserAdmin):
                     'is_staff', 'is_authority', 'is_general_user')
     readonly_fields = ('timestamps', 'updated_on')
     search_fields = ('nid', 'email')
-    list_filter = ('is_active', 'is_superuser', 'is_staff',
+    list_filter = ('is_active', 'is_superuser', 'is_staff', 'is_specialist',
                    'is_authority', 'is_general_user')
     filter_horizontal = ()
 

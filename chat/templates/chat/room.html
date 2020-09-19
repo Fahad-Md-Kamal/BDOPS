@@ -43,6 +43,7 @@
     <script src="{% static 'js/jquery.3.js' %}"></script>
     <script src="{% static 'js/bootstrap.min.js' %}"></script>
     <script src="{% static 'js/reconnecting-websocket.js' %}"></script>
+    <script src="https://use.fontawesome.com/101035f8a1.js"></script>
     <script>
         const roomName = JSON.parse(document.getElementById('room-name').textContent);
         const token = JSON.parse(document.getElementById('token').textContent);
@@ -100,13 +101,16 @@
         }
 
         function createMessage(data) {
-            console.log(data)
 
             var sender_id = data['sender_id'];
             if (sender_id === user_id) {
                 $("#chat-log").append(
                     `<div class='container'>
-                        <img src='{{me.image.url}}' alt='Avatar' style='width:100%;'>
+                        {% if me.image.url != null %}
+                        <img src='{{ me.image.url }}' alt='Avatar' style='width:100%;'>
+                        {% else %}
+                        <i class="fa fa-user-circle-o" aria-hidden="true"></i>
+                        {% endif %}
                         <p>${data.message}</p>
                         <span class='time-right'>${data.timestamp} </span>
                     </div>`
@@ -115,7 +119,12 @@
             else {
                 $("#chat-log").append(
                     `<div class="container darker">
+
+                        {% if other_user.image.url != null %}
                         <img src="{{other_user.image.url}}" alt="Avatar" class="right" style="width:100%;">
+                        {% else %}
+                        <i class="fa fa-user-circle-o" aria-hidden="true"></i>
+                        {% endif %}
                         <p>${data.message}</p>
                         <span class="time-left">${data.timestamp}</span>
                     </div>`
