@@ -49,7 +49,7 @@
         const other_user_id = JSON.parse(document.getElementById('other_user_id').textContent);
         const user_id = JSON.parse(document.getElementById('user_id').textContent);
 
-        var chatSocket = new ReconnectingWebSocket(
+        var chatSocket = new WebSocket(
             'ws://'
             + window.location.host
             + '/ws/chat/'
@@ -69,8 +69,8 @@
                 for (let i = 0; i < data['messages'].length; i++) {
                     createMessage(data['messages'][i]);
                 }
-            } else if (data['command'] === 'new_message') {
-                createMessage(data['message']);
+            } else {
+                createMessage(data);
             }
         };
 
@@ -100,13 +100,14 @@
         }
 
         function createMessage(data) {
+            console.log(data)
 
             var sender_id = data['sender_id'];
             if (sender_id === user_id) {
                 $("#chat-log").append(
                     `<div class='container'>
                         <img src='{{user.image.url}}' alt='Avatar' style='width:100%;'>
-                        <p>${data.content}</p>
+                        <p>${data.message}</p>
                         <span class='time-right'>${data.timestamp} </span>
                     </div>`
                 )
@@ -115,12 +116,41 @@
                 $("#chat-log").append(
                     `<div class="container darker">
                         <img src="{{other_user.image.url}}" alt="Avatar" class="right" style="width:100%;">
-                        <p>${data.content}</p>
+                        <p>${data.message}</p>
                         <span class="time-left">${data.timestamp}</span>
                     </div>`
                 )
             }
         }
+
+
+
+        // function createMessage(data) {
+        //     console.log(data)
+        //     var message = data['message'];
+        //     var posted_on = data['timestamp'];
+
+        //     var sender_id = data['sender_id'];
+        //     if (sender_id === user_id) {
+        //         $("#chat-log").append(
+        //             `<div class='container'>
+        //                 <img src='{{user.image.url}}' alt='Avatar' style='width:100%;'>
+        //                 <p>${message}</p>
+        //                 <span class='time-right'>${posted_on} </span>
+        //             </div>`
+        //         )
+        //     }
+        //     else {
+        //         $("#chat-log").append(
+        //             `<div class="container darker">
+        //                 <img src="{{other_user.image.url}}" alt="Avatar" class="right" style="width:100%;">
+        //                 <p>${message}</p>
+        //                 <span class="time-left">${posted_on}</span>
+        //             </div>`
+        //         )
+        //     }
+        // }
+
 
     </script>
 
