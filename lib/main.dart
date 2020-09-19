@@ -2,11 +2,11 @@ import 'package:bdopsApp/providers/assignment_provider.dart';
 import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/providers/donation_provider.dart';
 import 'package:bdopsApp/providers/forum_provider.dart';
-import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/views/authentication/login.dart';
 import 'package:bdopsApp/views/authentication/profile.dart';
 import 'package:bdopsApp/views/authentication/registration.dart';
-import 'package:bdopsApp/views/chat/specialistList.dart';
+import 'package:bdopsApp/views/chat/specialist_chat.dart';
+import 'package:bdopsApp/views/chat/specialist_list.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:bdopsApp/views/donation/donation_list.dart';
 import 'package:bdopsApp/views/donation/donation_session_form.dart';
@@ -24,12 +24,8 @@ import 'package:provider/provider.dart';
 import 'providers/user_provider.dart';
 import 'views/forumApp/blog_detail.dart';
 
-import 'package:web_socket_channel/io.dart';
 // TODO: Notify User's when logged out.
 // TODO: Notify User's for for profile and user detail update.
-
-String token =
-    'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNjAwMzAxNTgxLCJqdGkiOiJjYWU5NDEwMmRhN2U0ZGUzYWE0Y2IzNWRjOTdjMTlkYiIsInVzZXJfaWQiOjF9.s9I_WZV3aElTYASs0ojQPL_Ao7-6Nb18ut9-S10LkwQ';
 
 void main() {
   runApp(
@@ -75,6 +71,7 @@ class Bdops extends StatelessWidget {
             DonationSessionFormView(),
         DonationWebView.viewName: (context) => DonationWebView(),
         DonationListView.viewName: (context) => DonationListView(),
+        SpecialistChatView.viewName: (context) => SpecialistChatView(),
         SpecialistListView.viewName: (context) => SpecialistListView(),
       },
     );
