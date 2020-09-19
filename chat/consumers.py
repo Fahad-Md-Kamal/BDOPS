@@ -77,7 +77,7 @@ class ChatConsumer(WebsocketConsumer):
                     'type': 'chat_message',
                     'sender_id': new_message.sender.id,
                     'message': new_message.message,
-                    'timestamp': new_message.posted_on
+                    'timestamp': new_message.posted_on,
                 }
             )
 

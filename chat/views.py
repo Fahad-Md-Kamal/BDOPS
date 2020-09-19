@@ -8,9 +8,10 @@ def index(request):
     return render(request, 'chat/index.html')
 
 
-def room(request, room_user_id, token):
+def room(request, my_id, room_user_id, token):
     return render(request, 'chat/room.html', {
         'room_name': room_user_id,
         'token': token,
+        'me': get_object_or_404(User, id=my_id),
         'other_user': get_object_or_404(User, id=room_user_id)
     })

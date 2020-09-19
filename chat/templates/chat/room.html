@@ -17,7 +17,7 @@
         <div class="row">
             <div class="col-sm-10 col-xl-6 offset-sm-1 offset-xl-3 mt-3">
 
-                <h2>Your Chat Messages With {{other_user.username}}</h2>
+                <h5>{{me.username}}'s Chat With {{other_user.username}}</h5>
                 <div id="chat-log" class="chat-log"></div>
 
             </div>
@@ -36,7 +36,7 @@
     {{ room_name|json_script:"room-name" }}
     {{ token|json_script:"token" }}
     {{ other_user.id|json_script:"other_user_id" }}
-    {{ user.id|json_script:"user_id" }}
+    {{ me.id|json_script:"user_id" }}
     </div>
 
 
@@ -49,7 +49,7 @@
         const other_user_id = JSON.parse(document.getElementById('other_user_id').textContent);
         const user_id = JSON.parse(document.getElementById('user_id').textContent);
 
-        var chatSocket = new WebSocket(
+        var chatSocket = new ReconnectingWebSocket(
             'ws://'
             + window.location.host
             + '/ws/chat/'
@@ -106,7 +106,7 @@
             if (sender_id === user_id) {
                 $("#chat-log").append(
                     `<div class='container'>
-                        <img src='{{user.image.url}}' alt='Avatar' style='width:100%;'>
+                        <img src='{{me.image.url}}' alt='Avatar' style='width:100%;'>
                         <p>${data.message}</p>
                         <span class='time-right'>${data.timestamp} </span>
                     </div>`
@@ -123,33 +123,6 @@
             }
         }
 
-
-
-        // function createMessage(data) {
-        //     console.log(data)
-        //     var message = data['message'];
-        //     var posted_on = data['timestamp'];
-
-        //     var sender_id = data['sender_id'];
-        //     if (sender_id === user_id) {
-        //         $("#chat-log").append(
-        //             `<div class='container'>
-        //                 <img src='{{user.image.url}}' alt='Avatar' style='width:100%;'>
-        //                 <p>${message}</p>
-        //                 <span class='time-right'>${posted_on} </span>
-        //             </div>`
-        //         )
-        //     }
-        //     else {
-        //         $("#chat-log").append(
-        //             `<div class="container darker">
-        //                 <img src="{{other_user.image.url}}" alt="Avatar" class="right" style="width:100%;">
-        //                 <p>${message}</p>
-        //                 <span class="time-left">${posted_on}</span>
-        //             </div>`
-        //         )
-        //     }
-        // }
 
 
     </script>

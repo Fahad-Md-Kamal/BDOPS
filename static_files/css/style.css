@@ -57,7 +57,7 @@ body {
 }
 
 .chat-log{
-    height: 600px !important;
+    max-height: 300px !important;
     overflow: scroll;
     padding: 0 10px;
 }
