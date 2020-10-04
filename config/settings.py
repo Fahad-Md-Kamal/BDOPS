@@ -22,6 +22,7 @@ INSTALLED_APPS = [
     'userAssignments.apps.UserassignmentsConfig',
     'donation_app.apps.DonationAppConfig',
     'chat.apps.ChatConfig',
+    'image_app.apps.ImageAppConfig',
 
     'django.contrib.admin',
     'django.contrib.auth',
