@@ -1,10 +1,16 @@
-# from PIL import Image
-# import numpy as np
 from rest_framework import serializers
 
-from .models import RawImage
+from .models import DetectedImage
 from userApp.serializers import UserListSerializer
-# from .utils import detect
+from PIL import Image
+from io import BytesIO
+import cv2
+import os
+import numpy as np
+from django.core.files.uploadedfile import InMemoryUploadedFile
+
+CASCADE_TRAINED_DATA = cv2.CascadeClassifier(
+    f'{os.path.abspath(os.path.dirname(__file__))}/cascade/cascade.xml')
 
 
 class ImageCheckerSerializer(serializers.ModelSerializer):
@@ -13,27 +19,40 @@ class ImageCheckerSerializer(serializers.ModelSerializer):
     is_detected = serializers.BooleanField(read_only=True)
 
     class Meta:
-        model = RawImage
+        model = DetectedImage
         fields = ('image',
-                  'user',
-                  'is_detected')
+                  'is_detected',
+                  'user',)
 
-    # def create(self, validated_data):
-    #     image = validated_data['image']
-        # Open the image with pillow pkg
-        # print(validated_data)
+    def create(self, validated_data):
+        request = self.context.get('request')
+        user = request.user
 
-        # pil_img = Image.open(image)
+        # Open Image
+        pil_img = Image.open(validated_data['image'])
 
-        # # Convert the image into numpy array
-        # img_arr = np.array(pil_img)
+        # convert image to array
+        converted_colored_image = np.array(pil_img)
 
-        # # Check for larva
-        # checked_image = detect(img_arr)
+        # check the image
+        img_grey = cv2.cvtColor(converted_colored_image, cv2.COLOR_BGR2GRAY)
+        larva = CASCADE_TRAINED_DATA.detectMultiScale(img_grey, 1.01, 7)
+        for (x, y, w, h) in larva:
+            image = cv2.rectangle(converted_colored_image,
+                                  (x, y), (x+w, y+h), (255, 0, 0), 2)
 
-        # # Return to original image
-        # im_pil = Image.fromarray(checked_image)
+        # convert the image from the array
+        detected_img = Image.fromarray(image)
 
-        # detected_image = RawImage(image=im_pil, user=self.request.user)
-        # detected_image.save()
-        # return validated_data
+        # # Save image
+        buffer = BytesIO()
+        detected_img.save(buffer, format='jpeg')
+        img_file = InMemoryUploadedFile(buffer,
+                                        'photo',
+                                        'detected_image.jpeg',
+                                        'image/jpeg',
+                                        None,
+                                        None)
+        obj = DetectedImage(user=user, image=img_file)
+        obj.save()
+        return obj

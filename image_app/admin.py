@@ -1,11 +1,11 @@
 from django.contrib import admin
 
-from .models import RawImage
+from .models import DetectedImage
 
 
-@admin.register(RawImage)
-class RawImageAdmin(admin.ModelAdmin):
-    list_display = ('user',)
-    list_filter = ('user',)
+@admin.register(DetectedImage)
+class DetectedImageAdmin(admin.ModelAdmin):
+    list_display = ('user', 'is_detected')
+    list_filter = ('user', 'is_detected')
     search_fields = ('user',)
     ordering = ('-timestamp',)

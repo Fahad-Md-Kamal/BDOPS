@@ -1,13 +1,13 @@
 
 from rest_framework import generics
 
-from .models import RawImage
+from .models import DetectedImage
 from . import serializers
 
 
 class ImageCheckApiView(generics.CreateAPIView):
-    queryset = RawImage.objects.all()
+    queryset = DetectedImage.objects.all()
     serializer_class = serializers.ImageCheckerSerializer
 
-    def perform_create(self, serializer):
-        serializer.save(user=self.request.user)
+    def get_serializer_context(self):
+        return {'request': self.request}
