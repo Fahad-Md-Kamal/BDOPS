@@ -5,6 +5,7 @@ import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/views/authentication/login.dart';
 import 'package:bdopsApp/views/authentication/profile.dart';
 import 'package:bdopsApp/views/authentication/registration.dart';
+import 'package:bdopsApp/views/casesApp/casesList.dart';
 import 'package:bdopsApp/views/chat/specialist_list.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:bdopsApp/views/donation/donation_session_form.dart';
@@ -162,6 +163,16 @@ class AppSideNav extends StatelessWidget {
                 Navigator.of(context).pushReplacementNamed(
                   ClusterView.viewName,
                 );
+              },
+            ),
+            // if (_authUser != null)
+            SideNavOption(
+              navName: 'Cases List',
+              iconData: Icons.warning,
+              iconColor: Colors.yellow.shade700,
+              onPress: () {
+                Navigator.of(context)
+                    .pushReplacementNamed(CaseListView.viewName);
               },
             ),
             if (_authUser != null && _authUser.isAuthority == true)

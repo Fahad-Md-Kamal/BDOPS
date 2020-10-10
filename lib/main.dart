@@ -1,10 +1,13 @@
 import 'package:bdopsApp/providers/assignment_provider.dart';
 import 'package:bdopsApp/providers/auth_provider.dart';
+import 'package:bdopsApp/providers/casesProvider.dart';
 import 'package:bdopsApp/providers/donation_provider.dart';
 import 'package:bdopsApp/providers/forum_provider.dart';
 import 'package:bdopsApp/views/authentication/login.dart';
 import 'package:bdopsApp/views/authentication/profile.dart';
 import 'package:bdopsApp/views/authentication/registration.dart';
+import 'package:bdopsApp/views/casesApp/caseSubmitForm.dart';
+import 'package:bdopsApp/views/casesApp/casesList.dart';
 import 'package:bdopsApp/views/chat/specialist_chat.dart';
 import 'package:bdopsApp/views/chat/specialist_list.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
@@ -38,6 +41,9 @@ void main() {
             create: (_) => AssignmentProvider()),
         ChangeNotifierProvider<DonationProvider>(
             create: (_) => DonationProvider()),
+        ChangeNotifierProvider<CasesProvider>(
+          create: (_) => CasesProvider(),
+        )
       ],
       child: Bdops(),
     ),
@@ -73,6 +79,8 @@ class Bdops extends StatelessWidget {
         DonationListView.viewName: (context) => DonationListView(),
         SpecialistChatView.viewName: (context) => SpecialistChatView(),
         SpecialistListView.viewName: (context) => SpecialistListView(),
+        CaseListView.viewName: (context) => CaseListView(),
+        CaseSubmitFormView.viewName: (context) => CaseSubmitFormView(),
       },
     );
   }

@@ -11,7 +11,7 @@ class SpecialistChatView extends StatefulWidget {
 
   final int specialistId;
 
-  SpecialistChatView({@required this.specialistId});
+  SpecialistChatView({this.specialistId});
 
   @override
   _SpecialistChatViewState createState() => _SpecialistChatViewState();
