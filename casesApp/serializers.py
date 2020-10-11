@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import DetectedImage
+from .models import DetectedImage, RaisedCase
 from userApp.serializers import UserListSerializer
 from PIL import Image
 from io import BytesIO
@@ -16,12 +16,10 @@ CASCADE_TRAINED_DATA = cv2.CascadeClassifier(
 class ImageCheckerSerializer(serializers.ModelSerializer):
 
     user = UserListSerializer(required=False, read_only=True)
-    is_detected = serializers.BooleanField(read_only=True)
 
     class Meta:
         model = DetectedImage
         fields = ('image',
-                  'is_detected',
                   'user',)
 
     def create(self, validated_data):
@@ -56,3 +54,25 @@ class ImageCheckerSerializer(serializers.ModelSerializer):
         obj = DetectedImage(user=user, image=img_file)
         obj.save()
         return obj
+
+
+class CasesSerializer(serializers.ModelSerializer):
+
+    user = UserListSerializer(read_only=True)
+    updated_by = UserListSerializer(read_only=True)
+    checked_image = ImageCheckerSerializer(
+        source='detected_image', read_only=True)
+
+    class Meta:
+        model = RaisedCase
+        fields = ('user',
+                  'detected_image',
+                  'checked_image',
+                  'updated_by',
+                  'is_solved',)
+
+        read_only_fields = (
+            'user',
+            'updated_by',
+            'is_solved'
+        )
