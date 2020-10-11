@@ -7,8 +7,6 @@ import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-String _taskName = '';
-
 class AssignmentCreateForm extends StatefulWidget {
   @override
   _AssignmentCreateFormState createState() => _AssignmentCreateFormState();

@@ -1,11 +1,8 @@
 import 'package:bdopsApp/models/task.dart';
 import 'package:bdopsApp/providers/assignment_provider.dart';
-import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
-String _taskName = '';
 
 class AddTaskForm extends StatefulWidget {
   @override

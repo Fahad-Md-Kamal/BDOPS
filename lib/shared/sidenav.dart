@@ -1,6 +1,4 @@
-import 'package:bdopsApp/models/donation.dart';
 import 'package:bdopsApp/providers/auth_provider.dart';
-import 'package:bdopsApp/providers/donation_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/views/authentication/login.dart';
 import 'package:bdopsApp/views/authentication/profile.dart';

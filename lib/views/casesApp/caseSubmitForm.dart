@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:bdopsApp/providers/casesProvider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
@@ -46,6 +45,14 @@ class _CaseSubmitFormViewState extends State<CaseSubmitFormView> {
                     child: Icon(Icons.image,
                         size: 100, color: Colors.grey.shade300),
                   )
+                else if (casesProvider.getCheckedImageResult != null)
+                  Center(
+                    child: Image(
+                      image: NetworkImage(
+                        casesProvider.getCheckedImageResult.image,
+                      ),
+                    ),
+                  )
                 else
                   Center(
                     child: Image(
@@ -69,7 +76,7 @@ class _CaseSubmitFormViewState extends State<CaseSubmitFormView> {
                     ),
                     color: Colors.teal.shade600,
                   )
-                else
+                else if (casesProvider.getCheckedImageResult == null)
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -95,6 +102,25 @@ class _CaseSubmitFormViewState extends State<CaseSubmitFormView> {
                         },
                         child: Text(
                           'Submit to Check',
+                          style: xAppBardTitle.copyWith(
+                            color: Colors.white,
+                            fontSize: 18.0,
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
+                else
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      RaisedButton(
+                        color: Colors.red.shade300,
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
+                        child: Text(
+                          'Cancel Submission',
                           style: xAppBardTitle.copyWith(
                             color: Colors.white,
                             fontSize: 18.0,

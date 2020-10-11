@@ -1,6 +1,5 @@
 import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
-import 'package:bdopsApp/shared/sidenav.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -30,8 +29,9 @@ class _SpecialistChatViewState extends State<SpecialistChatView> {
   Future<String> getToken() async {
     final preferences = await SharedPreferences.getInstance();
     setState(() {
-      return _token = preferences.getString('accessToken');
+      _token = preferences.getString('accessToken');
     });
+    return _token;
   }
 
   WebViewController _controller;
@@ -50,7 +50,10 @@ class _SpecialistChatViewState extends State<SpecialistChatView> {
                   initialUrl:
                       '$baseUrl/chat/${dataProvider.getAuthUser.id}/${widget.specialistId}/$_token/',
                   javascriptMode: JavascriptMode.unrestricted,
-                  onWebViewCreated: (controller) => _controller = controller,
+                  onWebViewCreated: (controller) {
+                    _controller = controller;
+                    return _controller;
+                  },
                 );
               },
             ),

@@ -1,5 +1,4 @@
 import 'package:bdopsApp/models/pagination.dart';
-import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/providers/user_provider.dart';
 import 'package:bdopsApp/shared/sidenav.dart';
 import 'package:bdopsApp/views/chat/specialist_chat.dart';
@@ -47,7 +46,7 @@ class _SpecialistListViewState extends State<SpecialistListView> {
 
   @override
   Widget build(BuildContext context) {
-    var authUser = Provider.of<AuthProvider>(context).getAuthUser;
+    // var authUser = Provider.of<AuthProvider>(context).getAuthUser;
     return Scaffold(
       appBar: AppBar(),
       drawer: AppSideNav(),

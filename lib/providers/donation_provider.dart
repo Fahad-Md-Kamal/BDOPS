@@ -8,25 +8,27 @@ class DonationProvider extends ChangeNotifier {
   Pagination _donationPagination = Pagination();
   List<Donation> _donationList = List<Donation>();
   String _sessionId;
+  String _message;
   dynamic _sessionResponse;
 
   Future<bool> fetchDonationList({
     int limit,
     int offset,
   }) async {
-    // try {
-    var response = await PaymentApiService().getDonationList(
-      limit: limit,
-      offset: offset,
-    );
-    _setPagination(Pagination.fromJson(response.data));
-    for (var donation in response.data['results']) {
-      _setDonationList(Donation.fromJson(donation));
+    try {
+      var response = await PaymentApiService().getDonationList(
+        limit: limit,
+        offset: offset,
+      );
+      _setPagination(Pagination.fromJson(response.data));
+      for (var donation in response.data['results']) {
+        _setDonationList(Donation.fromJson(donation));
+      }
+      return true;
+    } on DioError catch (e) {
+      _setMessage(e.error);
+      return false;
     }
-
-    // } on DioError catch (e) {
-
-    // }
   }
 
   Future<bool> createDonationSession({
@@ -44,23 +46,24 @@ class DonationProvider extends ChangeNotifier {
 
       return true;
     } on DioError catch (e) {
-      print(e.error);
+      _setMessage(e.error);
       return false;
     }
   }
 
   Future<bool> storeDonationData() async {
-    // try {
-    var response = await PaymentApiService().storeDonationData(
-      donator: _sessionResponse['donated_by'],
-      donatedAmount: _sessionResponse['amount'] / 100,
-    );
+    try {
+      var response = await PaymentApiService().storeDonationData(
+        donator: _sessionResponse['donated_by'],
+        donatedAmount: _sessionResponse['amount'] / 100,
+      );
 
-    _addToDonationList(Donation.fromJson(response.data));
-    return true;
-    // } catch (e) {
-
-    // }
+      _addToDonationList(Donation.fromJson(response.data));
+      return true;
+    } on DioError catch (e) {
+      _setMessage(e.error);
+      return false;
+    }
   }
 
   void emptyData() {
@@ -94,8 +97,14 @@ class DonationProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  void _setMessage(data) {
+    _message = data;
+    notifyListeners();
+  }
+
   Pagination get getDonationPagination => _donationPagination;
   String get getClientSecret => _sessionId;
+  String get getMessage => _message;
   dynamic get getSessonResponse => _sessionResponse;
   List<Donation> get getDonationList => _donationList;
 }
