@@ -1,0 +1,142 @@
+import 'package:bdopsApp/providers/casesProvider.dart';
+import 'package:bdopsApp/shared/const.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+class CaseDetailView extends StatefulWidget {
+  static const String viewName = "CaseDetailView";
+
+  @override
+  _CaseDetailViewState createState() => _CaseDetailViewState();
+}
+
+class _CaseDetailViewState extends State<CaseDetailView> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(),
+      body: Consumer<CasesProvider>(
+        builder: (_, casesProvider, __) {
+          var _detailCase = casesProvider.getDetailCase;
+          return Padding(
+            padding: EdgeInsets.symmetric(horizontal: 35.00),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Center(
+                  child: Text(
+                    'Case No: #${_detailCase.id}',
+                    style: xAppBardTitle.copyWith(
+                      color: Colors.grey.shade700,
+                    ),
+                  ),
+                ),
+                Center(
+                  child: Text(
+                    'This case is  ${_detailCase.isSolved == true ? 'Solved' : 'Not - Solved'}',
+                    style: xMidSizedText.copyWith(
+                      fontSize: 20.00,
+                      color: Colors.grey.shade700,
+                    ),
+                  ),
+                ),
+                SizedBox(height: 10.0),
+                Image.network(_detailCase.checkedImage.image),
+                SizedBox(height: 10.0),
+                Center(
+                  child: Text(
+                    'Lengitude & Longitude',
+                    style: xHighligtedText.copyWith(
+                      color: Colors.grey.shade700,
+                    ),
+                  ),
+                ),
+                SizedBox(height: 30.0),
+                Text(
+                  'Submitted By: ${casesProvider.getDetailCase.user.email}',
+                  style: xMidSizedText.copyWith(
+                    fontSize: 20.00,
+                    color: Colors.grey.shade700,
+                  ),
+                ),
+                SizedBox(height: 10.0),
+                Text(
+                  'Submitted On: ${casesProvider.getDetailCase.postedOn}',
+                  style: xMidSizedText.copyWith(
+                    fontSize: 20.00,
+                    color: Colors.grey.shade700,
+                  ),
+                ),
+                SizedBox(height: 40.0),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    RaisedButton(
+                      color: _detailCase.isSolved == true
+                          ? Colors.teal.shade700
+                          : Colors.purple.shade900,
+                      onPressed: () {
+                        casesProvider.caseUpdate(
+                          caseState: CaseState.Solved,
+                        );
+                      },
+                      child: Text(
+                        _detailCase.isSolved != true ? 'Solved' : 'Not Solved',
+                        style: xMidSizedText.copyWith(
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                    if (_detailCase.isApproved)
+                      RaisedButton(
+                        color: Colors.yellow.shade900,
+                        onPressed: () {},
+                        child: Text(
+                          'Assign Task',
+                          style: xMidSizedText.copyWith(
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    _detailCase.isApproved == false
+                        ? RaisedButton(
+                            color: Colors.green.shade600,
+                            onPressed: () {
+                              casesProvider.caseUpdate(
+                                caseState: CaseState.Approve,
+                              );
+                            },
+                            child: Text(
+                              'Approve',
+                              style: xMidSizedText.copyWith(
+                                color: Colors.white,
+                              ),
+                            ),
+                          )
+                        : RaisedButton(
+                            color: Colors.red.shade600,
+                            onPressed: () {
+                              casesProvider.caseUpdate(
+                                caseState: CaseState.Approve,
+                              );
+                            },
+                            child: Text(
+                              'Dismiss',
+                              style: xMidSizedText.copyWith(
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                  ],
+                )
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+// Image.network(detailCase.checkedImage.image)

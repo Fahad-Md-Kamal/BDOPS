@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:bdopsApp/models/CasesModels.dart';
+import 'package:bdopsApp/providers/casesProvider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:dio/dio.dart' as http_dio;
 import 'package:flutter/material.dart';
@@ -7,6 +9,29 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class CasesApiService {
   http_dio.Dio _dio = http_dio.Dio();
+
+  // GET: get all Cases
+  Future<http_dio.Response> getAllCases({
+    int limit,
+    int offset,
+  }) async {
+    final preferences = await SharedPreferences.getInstance();
+    var token = preferences.getString('accessToken');
+    return await _dio.get(
+      '$baseUrl/case/',
+    );
+  }
+
+  Future<http_dio.Response> getACases({
+    int caseId,
+  }) async {
+    final preferences = await SharedPreferences.getInstance();
+    var token = preferences.getString('accessToken');
+    return await _dio.get(
+      '$baseUrl/case/',
+    );
+  }
+
   // POST: Image to check
   Future<http_dio.Response> checkImage({@required File image}) async {
     final preferences = await SharedPreferences.getInstance();
@@ -28,6 +53,31 @@ class CasesApiService {
   }
 
   // POST: Case to Store
-  // GET: get all Cases
+
   // GET: get single single case
+
+  Future<http_dio.Response> updateCase({
+    @required CaseDetail caseObject,
+    @required changeState,
+  }) async {
+    final preferences = await SharedPreferences.getInstance();
+
+    return await _dio.patch(
+      '$baseUrl/case/detail/${caseObject.id}/',
+      data: {
+        'is_solved': changeState == CaseState.Solved
+            ? !caseObject.isSolved
+            : caseObject.isSolved,
+        'is_approved': changeState == CaseState.Approve
+            ? !caseObject.isApproved
+            : caseObject.isApproved,
+      },
+      // options: http_dio.Options(
+      //   responseType: http_dio.ResponseType.json,
+      //   headers: {
+      //     'authorization': 'Bearer ${preferences.getString('accessToken')}',
+      //   },
+      // ),
+    );
+  }
 }

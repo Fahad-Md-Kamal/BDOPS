@@ -1,10 +1,11 @@
+import 'package:bdopsApp/models/CasesModels.dart';
+import 'package:bdopsApp/providers/casesProvider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/shared/sidenav.dart';
+import 'package:bdopsApp/views/casesApp/caseDetail.dart';
 import 'package:bdopsApp/views/casesApp/caseSubmitForm.dart';
 import 'package:flutter/material.dart';
-
-String img =
-    'https://1.bp.blogspot.com/-0nj23Qx1LRs/XVO7GKY69OI/AAAAAAAAASE/UvyTpKvYiy85_nG0mM9RJBoYnGz9Sq1dwCLcBGAs/s320/1%2B%25281%2529.jpg';
+import 'package:provider/provider.dart';
 
 class CaseListView extends StatefulWidget {
   static const String viewName = "CaseListView";
@@ -15,49 +16,63 @@ class CaseListView extends StatefulWidget {
 
 class _CaseListViewState extends State<CaseListView> {
   @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    Future.microtask(() => context.read<CasesProvider>().emptydata());
+    Future.microtask(() => context.read<CasesProvider>().fetchAllCases());
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(),
       drawer: AppSideNav(),
-      body: ListView.builder(
-        itemCount: 101,
-        itemBuilder: (context, index) {
-          if (index == 0) {
-            return Column(
-              children: [
-                ListTile(
-                  title: TextField(
-                    textAlign: TextAlign.center,
-                    decoration: InputDecoration(
-                      icon: Icon(Icons.search),
-                      hintText: 'Search..',
-                    ),
-                  ),
-                  trailing: RaisedButton.icon(
-                    onPressed: () {
-                      Navigator.pushNamed(context, CaseSubmitFormView.viewName);
-                    },
-                    icon: Icon(
-                      Icons.add,
-                      color: Colors.white,
-                    ),
-                    label: Text(
-                      'Case',
-                      style: xHighligtedText.copyWith(
-                        color: Colors.white,
+      body: Consumer<CasesProvider>(
+        builder: (_, casesData, __) {
+          return ListView.builder(
+            itemCount: casesData.getCasesList.length,
+            itemBuilder: (context, index) {
+              CaseDetail _caseObject = casesData.getCasesList[index];
+              if (index == 0) {
+                return Column(
+                  children: [
+                    ListTile(
+                      title: TextField(
+                        textAlign: TextAlign.center,
+                        decoration: InputDecoration(
+                          icon: Icon(Icons.search),
+                          hintText: 'Search..',
+                        ),
+                      ),
+                      trailing: RaisedButton.icon(
+                        onPressed: () {
+                          Navigator.pushNamed(
+                              context, CaseSubmitFormView.viewName);
+                        },
+                        icon: Icon(
+                          Icons.add,
+                          color: Colors.white,
+                        ),
+                        label: Text(
+                          'Case',
+                          style: xHighligtedText.copyWith(
+                            color: Colors.white,
+                          ),
+                        ),
                       ),
                     ),
-                  ),
-                ),
-                Divider(
-                  height: 50.0,
-                ),
-                CasesListItem(caseIndex: index),
-              ],
-            );
-          } else {
-            return CasesListItem(caseIndex: index);
-          }
+                    Divider(
+                      height: 50.0,
+                    ),
+                    CasesListItem(caseObject: _caseObject),
+                  ],
+                );
+              } else {
+                return CasesListItem(caseObject: _caseObject);
+              }
+            },
+          );
         },
       ),
     );
@@ -65,17 +80,31 @@ class _CaseListViewState extends State<CaseListView> {
 }
 
 class CasesListItem extends StatelessWidget {
-  CasesListItem({@required this.caseIndex});
-  final int caseIndex;
+  CasesListItem({@required this.caseObject});
+  final CaseDetail caseObject;
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      onTap: () {},
-      leading: Image.network(img),
-      title: Text('Case # $caseIndex'),
-      subtitle: Text('10-October-2020'),
-      trailing: Text('Fahad Md Kamal'),
+      onTap: () {
+        Provider.of<CasesProvider>(
+          context,
+          listen: false,
+        ).fetchCaseDetail(caseObject.id);
+        Navigator.pushNamed(context, CaseDetailView.viewName);
+      },
+      leading: Image.network(caseObject.checkedImage.image),
+      title: Text('Case # ${caseObject.id}'),
+      subtitle: Text('faahadmdkamal@gmail.com \n10-October-2020'),
+      trailing: caseObject.isSolved == false
+          ? Icon(
+              Icons.warning,
+              color: Colors.red.shade700,
+            )
+          : Icon(
+              Icons.check,
+              color: Colors.green,
+            ),
     );
   }
 }

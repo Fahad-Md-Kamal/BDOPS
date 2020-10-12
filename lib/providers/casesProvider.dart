@@ -1,15 +1,115 @@
 import 'dart:io';
 
+import 'package:bdopsApp/models/CasesModels.dart';
+import 'package:bdopsApp/models/pagination.dart';
 import 'package:bdopsApp/services/casesApiService.dart';
-import 'package:bdopsApp/services/forum_api_service.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 
+enum CaseState { Approve, Solved }
+
 class CasesProvider with ChangeNotifier {
+  Pagination _pagination = Pagination();
+  String _message;
+  DetectedImage _checkedImage;
+  List<CaseDetail> _casesList = [];
+  CaseDetail _caseDetail;
+
   // POST: Image to check
-  Future checkImage({@required File image}) {
-    CasesApiService().checkImage(image: image);
+  Future checkImage({@required File image}) async {
+    var response = await CasesApiService().checkImage(image: image);
+    _setCheckdImage(DetectedImage.fromJson(response.data));
   }
+
   // POST: Case to Store
   // GET: get all Cases
+  Future<bool> fetchAllCases({
+    int limit,
+    int offset,
+  }) async {
+    try {
+      var response = await CasesApiService().getAllCases(
+        limit: limit,
+        offset: offset,
+      );
+      _setPagination(Pagination.fromJson(response.data));
+      for (var obj in response.data['results']) {
+        _setCasesList(CaseDetail.fromJson(obj));
+      }
+      return true;
+    } on DioError catch (e) {
+      _setMessage(e.error);
+      return false;
+    }
+  }
+
   // GET: get single single case
+  void fetchCaseDetail(int caseId) {
+    _setDetailCase(_casesList.firstWhere((x) => x.id == caseId));
+  }
+
+  Future<bool> caseUpdate({@required caseState}) async {
+    try {
+      var response = await CasesApiService().updateCase(
+        caseObject: _caseDetail,
+        changeState: caseState,
+      );
+
+      _updateCase(CaseDetail.fromJson(response.data));
+
+      return true;
+    } on DioError catch (e) {
+      _setMessage(e.error);
+      return false;
+    }
+  }
+
+  void _setDetailCase(value) {
+    _caseDetail = value;
+    notifyListeners();
+  }
+
+  void _setCasesList(value) {
+    _casesList.add(value);
+    notifyListeners();
+  }
+
+  void _updateCase(CaseDetail caseDetail) {
+    int idx = _casesList.indexWhere(
+      (element) => element.id == caseDetail.id,
+    );
+    _casesList.replaceRange(
+      idx,
+      idx + 1,
+      [caseDetail],
+    );
+    _setDetailCase(caseDetail);
+    notifyListeners();
+  }
+
+  void _setCheckdImage(data) {
+    _checkedImage = data;
+    notifyListeners();
+  }
+
+  void emptydata() {
+    _casesList.clear();
+    notifyListeners();
+  }
+
+  void _setPagination(value) {
+    _pagination = value;
+    notifyListeners();
+  }
+
+  void _setMessage(value) {
+    _message = value;
+    notifyListeners();
+  }
+
+  DetectedImage get getCheckedImageResult => _checkedImage;
+  String get getMessage => _message;
+  List<CaseDetail> get getCasesList => _casesList;
+  Pagination get getCasesPaginator => _pagination;
+  CaseDetail get getDetailCase => _caseDetail;
 }
