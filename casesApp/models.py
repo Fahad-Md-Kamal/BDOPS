@@ -51,6 +51,7 @@ class RaisedCase(abstract_model.BaseAbstractModel):
                                    related_name='last_updator',
                                    blank=True, null=True)
     is_solved = models.BooleanField(default=False)
+    is_approved = models.BooleanField(default=False)
 
     def __str__(self):
         return f'{self.user}\'s case of {self.posted_on}'

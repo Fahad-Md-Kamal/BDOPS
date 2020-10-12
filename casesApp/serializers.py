@@ -19,7 +19,10 @@ class ImageCheckerSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = DetectedImage
-        fields = ('image',
+        fields = ('id',
+                  'image',
+                  'posted_on',
+                  'updated_on',
                   'user',)
 
     def create(self, validated_data):
@@ -65,14 +68,29 @@ class CasesSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = RaisedCase
-        fields = ('user',
+        fields = ('id',
                   'detected_image',
-                  'checked_image',
+                  'posted_on',
+                  'updated_on',
                   'updated_by',
-                  'is_solved',)
+                  'is_solved',
+                  'is_approved',
+                  'user',
+                  'checked_image',)
 
         read_only_fields = (
             'user',
             'updated_by',
-            'is_solved'
         )
+
+    def update(self, instance, validated_data):
+        instance.is_solved = validated_data.get(
+            'is_solved',
+            instance.is_solved
+        )
+        instance.is_approved = validated_data.get(
+            'is_approved',
+            instance.is_approved
+        )
+        instance.save()
+        return instance
