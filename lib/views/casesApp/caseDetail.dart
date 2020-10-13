@@ -1,5 +1,7 @@
 import 'package:bdopsApp/providers/casesProvider.dart';
+import 'package:bdopsApp/providers/user_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
+import 'package:bdopsApp/views/userAssignments/assignment_creation_form.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -91,7 +93,28 @@ class _CaseDetailViewState extends State<CaseDetailView> {
                     if (_detailCase.isApproved)
                       RaisedButton(
                         color: Colors.yellow.shade900,
-                        onPressed: () {},
+                        onPressed: () {
+                          var userProvider = Provider.of<UserProvider>(
+                            context,
+                            listen: false,
+                          );
+                          userProvider.emptydata();
+                          userProvider
+                              .fetchUsersList(
+                            isStaff: true,
+                          )
+                              .then((result) {
+                            if (result == true) {
+                              showModalBottomSheet(
+                                context: context,
+                                builder: (BuildContext context) =>
+                                    AssignmentCreateForm(
+                                  caseNo: _detailCase.id,
+                                ),
+                              );
+                            }
+                          });
+                        },
                         child: Text(
                           'Assign Task',
                           style: xMidSizedText.copyWith(

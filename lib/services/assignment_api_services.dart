@@ -31,8 +31,8 @@ class AssignmentApiService {
     return await _dio.post(
       '$baseUrl/assignment/create/',
       data: {
-        'Issue_case': 'null',
-        "assign_to": assignment.assignTo,
+        'Issue_case': assignment.issueCase,
+        'assign_to': assignment.assignTo,
       },
       options: http_dio.Options(
         responseType: http_dio.ResponseType.json,

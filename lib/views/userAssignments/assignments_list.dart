@@ -82,7 +82,6 @@ class _AssignmentsViewState extends State<AssignmentsView> {
                           : RaisedButton.icon(
                               color: Colors.teal,
                               onPressed: () {
-                                // TODO: Create Assignment Form
                                 var userProvider = Provider.of<UserProvider>(
                                   context,
                                   listen: false,

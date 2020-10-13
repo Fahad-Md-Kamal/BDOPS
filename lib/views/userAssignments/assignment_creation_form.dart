@@ -3,11 +3,14 @@ import 'package:bdopsApp/models/user.dart';
 import 'package:bdopsApp/providers/assignment_provider.dart';
 import 'package:bdopsApp/providers/user_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
+import 'package:bdopsApp/views/userAssignments/assignments_list.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class AssignmentCreateForm extends StatefulWidget {
+  final int caseNo;
+  AssignmentCreateForm({this.caseNo});
   @override
   _AssignmentCreateFormState createState() => _AssignmentCreateFormState();
 }
@@ -46,6 +49,13 @@ class _AssignmentCreateFormState extends State<AssignmentCreateForm> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      if (widget.caseNo != null)
+                        Text(
+                          'Case No: #${widget.caseNo}',
+                          style: xAppBardTitle.copyWith(
+                            color: Colors.teal,
+                          ),
+                        ),
                       SizedBox(height: 30.0),
                       Text(
                         'Assign To :',
@@ -92,7 +102,7 @@ class _AssignmentCreateFormState extends State<AssignmentCreateForm> {
                 );
               },
             ),
-            SizedBox(height: 30.0),
+            SizedBox(height: 10.0),
             Consumer<AssignmentProvider>(
               builder: (_, providerAssignment, __) {
                 return ReUseableRoundedButton(
@@ -101,6 +111,7 @@ class _AssignmentCreateFormState extends State<AssignmentCreateForm> {
                     if (_selectedUser != null) {
                       Assignment assignment = Assignment();
                       assignment.assignTo = _selectedUser.id;
+                      assignment.issueCase = widget.caseNo ?? null;
                       providerAssignment.createAssignment(assignment);
                       Navigator.pop(context);
                     }
