@@ -2,6 +2,8 @@ from django.db import models
 from django.contrib.auth import get_user_model
 from config.abstract_model import BaseAbstractModel
 
+from casesApp.models import RaisedCase
+
 User = get_user_model()
 
 
@@ -9,7 +11,9 @@ class Assignment(BaseAbstractModel):
     '''
     Create Assignment for User
     '''
-    issue_case = models.IntegerField(default=1)
+    issue_case = models.ForeignKey(RaisedCase,
+                                   on_delete=models.DO_NOTHING,
+                                   blank=True, null=True)
     assign_to = models.ForeignKey(
         User,
         on_delete=models.DO_NOTHING,

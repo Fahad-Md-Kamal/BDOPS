@@ -54,4 +54,4 @@ class RaisedCase(abstract_model.BaseAbstractModel):
     is_approved = models.BooleanField(default=False)
 
     def __str__(self):
-        return f'{self.user}\'s case of {self.posted_on}'
+        return f'Case No: {self.id}'
