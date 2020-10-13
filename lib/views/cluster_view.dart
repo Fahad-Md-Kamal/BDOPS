@@ -1,5 +1,10 @@
+import 'dart:async';
+
 import 'package:bdopsApp/shared/sidenav.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 String img =
     'https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcS_rbrCDbss3kRmbeiZoslsXiTdENOYg9iXCA&usqp=CAU';
@@ -11,6 +16,53 @@ class ClusterView extends StatefulWidget {
 }
 
 class _ClusterViewState extends State<ClusterView> {
+  Completer<GoogleMapController> _controller = Completer();
+  MapType _currentMapType = MapType.normal;
+  final Set<Marker> _markers = {};
+  final Set<Circle> _circles = {};
+
+  static final CameraPosition _initialPosition = CameraPosition(
+    target: LatLng(23.6493249, 90.4830689),
+    zoom: 13.0,
+  );
+
+  void _onMapTypeToggle() {
+    setState(() {
+      _currentMapType =
+          _currentMapType == MapType.normal ? MapType.hybrid : MapType.normal;
+    });
+  }
+
+  void _createMarker(LatLng latLng) {
+    setState(() {
+      _markers.add(
+        Marker(
+          markerId: MarkerId('bigTech Corp.'),
+          position: LatLng(latLng.latitude, latLng.longitude),
+          infoWindow: InfoWindow(
+            title: 'Fahad',
+            snippet: 'Home Sweet Home',
+          ),
+        ),
+      );
+    });
+    _createCircle(latLng);
+  }
+
+  void _createCircle(LatLng latLng) {
+    setState(() {
+      _circles.add(
+        Circle(
+          circleId: CircleId('value'),
+          center: LatLng(latLng.latitude, latLng.longitude),
+          fillColor: Color.fromRGBO(255, 0, 0, -80),
+          radius: 1000,
+          strokeWidth: 0,
+        ),
+      );
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -26,105 +78,74 @@ class _ClusterViewState extends State<ClusterView> {
         ),
       ),
       drawer: AppSideNav(),
-      body: Card(
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // CLUSTER LABEL
-              Container(
-                margin: EdgeInsets.only(bottom: 10.0),
-                decoration: BoxDecoration(
-                    // color: Colors.deepPurple,
-                    // borderRadius: BorderRadius.circular(12.0),
-                    ),
-                padding: EdgeInsets.symmetric(vertical: 10.0),
-                child: Center(
-                  child: Text(
-                    'CLUSTER MAP',
-                    style: TextStyle(
-                      color: Colors.teal,
-                      fontSize: 30.0,
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                ),
-              ),
-              // MAP IMAGE
-              Image.network(
-                img,
-                fit: BoxFit.fill,
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // RED ZONE message area.
-                  ZoneWarningCard(
-                    zoneColor: Colors.red.shade700,
-                    headingText: 'RED ZONE',
-                    zoneMessage:
-                        'Red zone area\'s residences are requested to take extra precautions since there is a big chance of and outbreak.',
-                  ),
-                  // GREEN ZONE message area.
-                  ZoneWarningCard(
-                    zoneColor: Colors.yellow.shade800,
-                    headingText: 'Yellow Zone',
-                    zoneMessage:
-                        'We have some dengue cases that is related with this zone(s). Residences of this zone(s) are requested to be causious till further update.',
-                  )
-                ],
-              )
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class ZoneWarningCard extends StatelessWidget {
-  final Color zoneColor;
-  final String headingText;
-  final String zoneMessage;
-
-  ZoneWarningCard({
-    @required this.zoneColor,
-    @required this.headingText,
-    @required this.zoneMessage,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(top: 10.0),
-      padding: EdgeInsets.symmetric(
-        horizontal: 10.0,
-        vertical: 20.0,
-      ),
-      color: zoneColor,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
+      body: ListView(
+        physics: NeverScrollableScrollPhysics(),
         children: [
-          Text(
-            headingText,
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 25.0,
-              fontWeight: FontWeight.w600,
+          Container(
+            height: 400.0,
+            child: mapView(),
+          ),
+          Padding(
+            padding: EdgeInsets.all(8.0),
+            child: Align(
+              alignment: Alignment.topRight,
+              child: Column(
+                children: [
+                  FloatingActionButton(
+                    backgroundColor: Colors.orange.shade500,
+                    child: Icon(Icons.map, size: 40.00),
+                    onPressed: _onMapTypeToggle,
+                  ),
+                  SizedBox(height: 10.0),
+                  FloatingActionButton(
+                    backgroundColor: Colors.orange.shade500,
+                    child: Icon(Icons.add_location, size: 40.00),
+                    onPressed: _onMapTypeToggle,
+                  ),
+                ],
+              ),
             ),
           ),
-          SizedBox(height: 20.0),
-          Text(
-            zoneMessage,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 22.0,
-              fontWeight: FontWeight.w600,
+          Padding(
+            padding: EdgeInsets.all(16.00),
+            child: Align(
+              alignment: Alignment.bottomCenter,
+              child: Text(
+                'B-DOPS \u00a9Fahad Md Kamal',
+                style: _currentMapType == MapType.normal
+                    ? TextStyle(
+                        color: Colors.grey.shade700,
+                        fontWeight: FontWeight.w900,
+                      )
+                    : TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w900,
+                      ),
+              ),
             ),
           ),
         ],
       ),
+    );
+  }
+
+  GoogleMap mapView() {
+    return GoogleMap(
+      myLocationEnabled: true,
+      onTap: (argument) {
+        _createMarker(argument);
+      },
+      mapType: _currentMapType,
+      initialCameraPosition: _initialPosition,
+      onMapCreated: (GoogleMapController controller) {
+        _controller.complete(controller);
+      },
+      markers: _markers,
+      circles: _circles,
+      // gestureRecognizers: Set()
+      //   ..add(
+      //     Factory<EagerGestureRecognizer>(() => EagerGestureRecognizer()),
+      //   ),
     );
   }
 }
