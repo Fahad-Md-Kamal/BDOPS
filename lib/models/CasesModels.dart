@@ -7,7 +7,9 @@ class CaseDetail {
   DetectedImage checkedImage;
   String postedOn;
   String updatedOn;
-  Null updatedBy;
+  User updatedBy;
+  String lat;
+  String lng;
   bool isSolved;
   bool isApproved;
 
@@ -19,6 +21,8 @@ class CaseDetail {
       this.postedOn,
       this.updatedOn,
       this.updatedBy,
+      this.lat,
+      this.lng,
       this.isSolved,
       this.isApproved});
 
@@ -32,6 +36,8 @@ class CaseDetail {
     postedOn = json['posted_on'];
     updatedOn = json['updated_on'];
     updatedBy = json['updated_by'];
+    lat = json['lat'];
+    lng = json['lng'];
     isSolved = json['is_solved'];
     isApproved = json['is_approved'];
   }
@@ -49,6 +55,8 @@ class CaseDetail {
     data['posted_on'] = this.postedOn;
     data['updated_on'] = this.updatedOn;
     data['updated_by'] = this.updatedBy;
+    data['lat'] = this.lat;
+    data['lng'] = this.lng;
     data['is_solved'] = this.isSolved;
     data['is_approved'] = this.isApproved;
     return data;

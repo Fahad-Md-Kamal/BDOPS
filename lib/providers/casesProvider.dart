@@ -107,6 +107,11 @@ class CasesProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  void removeCheckedImage() {
+    _checkedImage = null;
+    notifyListeners();
+  }
+
   DetectedImage get getCheckedImageResult => _checkedImage;
   String get getMessage => _message;
   List<CaseDetail> get getCasesList => _casesList;

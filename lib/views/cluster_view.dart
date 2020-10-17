@@ -92,12 +92,14 @@ class _ClusterViewState extends State<ClusterView> {
               child: Column(
                 children: [
                   FloatingActionButton(
+                    heroTag: 'btn1',
                     backgroundColor: Colors.orange.shade500,
                     child: Icon(Icons.map, size: 40.00),
                     onPressed: _onMapTypeToggle,
                   ),
                   SizedBox(height: 10.0),
                   FloatingActionButton(
+                    heroTag: 'btn2',
                     backgroundColor: Colors.orange.shade500,
                     child: Icon(Icons.add_location, size: 40.00),
                     onPressed: _onMapTypeToggle,

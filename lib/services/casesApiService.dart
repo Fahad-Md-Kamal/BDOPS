@@ -63,7 +63,7 @@ class CasesApiService {
     final preferences = await SharedPreferences.getInstance();
 
     return await _dio.patch(
-      '$baseUrl/case/detail/${caseObject.id}/',
+      '$baseUrl/case/${caseObject.id}/',
       data: {
         'is_solved': changeState == CaseState.Solved
             ? !caseObject.isSolved

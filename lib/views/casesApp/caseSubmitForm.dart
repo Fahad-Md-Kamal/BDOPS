@@ -117,6 +117,7 @@ class _CaseSubmitFormViewState extends State<CaseSubmitFormView> {
                       RaisedButton(
                         color: Colors.red.shade300,
                         onPressed: () {
+                          casesProvider.removeCheckedImage();
                           Navigator.pop(context);
                         },
                         child: Text(
