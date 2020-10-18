@@ -25,6 +25,7 @@ class ImageCheckerSerializer(serializers.ModelSerializer):
                   'updated_on',
                   'user',)
 
+    # TODO: if there is checked image send result else send original image
     def create(self, validated_data):
         request = self.context.get('request')
         user = request.user
@@ -75,6 +76,8 @@ class CasesSerializer(serializers.ModelSerializer):
                   'updated_by',
                   'is_solved',
                   'is_approved',
+                  'lat',
+                  'lng',
                   'user',
                   'checked_image',)
 
@@ -91,6 +94,14 @@ class CasesSerializer(serializers.ModelSerializer):
         instance.is_approved = validated_data.get(
             'is_approved',
             instance.is_approved
+        )
+        instance.lat = validated_data.get(
+            'lat',
+            instance.lat
+        )
+        instance.lng = validated_data.get(
+            'lng',
+            instance.lng
         )
         instance.save()
         return instance

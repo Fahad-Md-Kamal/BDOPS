@@ -38,6 +38,8 @@ class DetectedImage(abstract_model.BaseAbstractModel):
     def __str__(self):
         return f'{self.user}\'s checked image on {self.posted_on}'
 
+# 23.6493543,90.4830464
+
 
 class RaisedCase(abstract_model.BaseAbstractModel):
     user = models.ForeignKey(User,
@@ -50,6 +52,12 @@ class RaisedCase(abstract_model.BaseAbstractModel):
                                    on_delete=models.DO_NOTHING,
                                    related_name='last_updator',
                                    blank=True, null=True)
+    lat = models.DecimalField(max_digits=22,
+                              decimal_places=16,
+                              blank=False, null=True)
+    lng = models.DecimalField(max_digits=22,
+                              decimal_places=16,
+                              blank=False, null=True)
     is_solved = models.BooleanField(default=False)
     is_approved = models.BooleanField(default=False)
 
