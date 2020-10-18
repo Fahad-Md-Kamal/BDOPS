@@ -1,0 +1,34 @@
+import 'package:flutter/material.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+
+class MapUtility {
+  static final CameraPosition initialPosition = CameraPosition(
+    target: LatLng(23.6493249, 90.4830689),
+    zoom: 13.0,
+  );
+
+  Marker createMarker(
+      {@required LatLng latLng,
+      @required String markerId,
+      title = '',
+      snippet = ''}) {
+    return Marker(
+      markerId: MarkerId(markerId),
+      position: LatLng(latLng.latitude, latLng.longitude),
+      infoWindow: InfoWindow(
+        title: title,
+        snippet: snippet,
+      ),
+    );
+  }
+
+  Circle createCircle({@required LatLng latLng, @required String circleId}) {
+    return Circle(
+      circleId: CircleId(circleId),
+      center: LatLng(latLng.latitude, latLng.longitude),
+      fillColor: Color.fromRGBO(255, 0, 0, -80),
+      radius: 500,
+      strokeWidth: 0,
+    );
+  }
+}

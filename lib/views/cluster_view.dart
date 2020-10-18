@@ -1,13 +1,11 @@
 import 'dart:async';
 
+import 'package:bdopsApp/providers/casesProvider.dart';
 import 'package:bdopsApp/shared/sidenav.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter/gestures.dart';
+import 'package:bdopsApp/utils/mapUtility.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-
-String img =
-    'https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcS_rbrCDbss3kRmbeiZoslsXiTdENOYg9iXCA&usqp=CAU';
+import 'package:provider/provider.dart';
 
 class ClusterView extends StatefulWidget {
   static const viewName = 'ClusterView';
@@ -21,50 +19,72 @@ class _ClusterViewState extends State<ClusterView> {
   final Set<Marker> _markers = {};
   final Set<Circle> _circles = {};
 
-  static final CameraPosition _initialPosition = CameraPosition(
-    target: LatLng(23.6493249, 90.4830689),
-    zoom: 13.0,
-  );
-
   void _onMapTypeToggle() {
-    setState(() {
-      _currentMapType =
-          _currentMapType == MapType.normal ? MapType.hybrid : MapType.normal;
-    });
+    setState(
+      () {
+        _currentMapType =
+            _currentMapType == MapType.normal ? MapType.hybrid : MapType.normal;
+      },
+    );
   }
 
   void _createMarker(LatLng latLng) {
-    setState(() {
-      _markers.add(
-        Marker(
-          markerId: MarkerId('bigTech Corp.'),
-          position: LatLng(latLng.latitude, latLng.longitude),
-          infoWindow: InfoWindow(
-            title: 'Fahad',
-            snippet: 'Home Sweet Home',
-          ),
-        ),
-      );
-    });
+    setState(
+      () {
+        _markers.add(
+          MapUtility().createMarker(
+              latLng: latLng,
+              markerId: 'BigTechCo.',
+              title: 'Big Tech Corp.',
+              snippet: 'A Place where all it Begins'),
+        );
+      },
+    );
     _createCircle(latLng);
   }
 
   void _createCircle(LatLng latLng) {
-    setState(() {
-      _circles.add(
-        Circle(
-          circleId: CircleId('value'),
-          center: LatLng(latLng.latitude, latLng.longitude),
-          fillColor: Color.fromRGBO(255, 0, 0, -80),
-          radius: 1000,
-          strokeWidth: 0,
-        ),
-      );
-    });
+    setState(
+      () {
+        _circles.add(
+          Circle(
+            circleId: CircleId('value'),
+            center: LatLng(latLng.latitude, latLng.longitude),
+            fillColor: Color.fromRGBO(255, 255, 0, -80),
+            radius: 100,
+            strokeWidth: 0,
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() => context.read<CasesProvider>().emptydata());
+    Future.microtask(() => context.read<CasesProvider>().fetchAllCases());
+    _createMarker(MapUtility.initialPosition.target);
   }
 
   @override
   Widget build(BuildContext context) {
+    var casesList = Provider.of<CasesProvider>(context).getCasesList;
+    for (var caseItem in casesList) {
+      var latLang = LatLng(caseItem.lat, caseItem.lng);
+      _markers.add(
+        MapUtility().createMarker(
+          latLng: latLang,
+          markerId: caseItem.id.toString(),
+        ),
+      );
+      _circles.add(
+        MapUtility().createCircle(
+          circleId: caseItem.id.toString(),
+          latLng: latLang,
+        ),
+      );
+    }
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.teal,
@@ -78,12 +98,20 @@ class _ClusterViewState extends State<ClusterView> {
         ),
       ),
       drawer: AppSideNav(),
-      body: ListView(
-        physics: NeverScrollableScrollPhysics(),
+      body: Stack(
         children: [
-          Container(
-            height: 400.0,
-            child: mapView(),
+          GoogleMap(
+            myLocationEnabled: true,
+            // onTap: (argument) {
+            //   _createMarker(argument);
+            // },
+            mapType: _currentMapType,
+            initialCameraPosition: MapUtility.initialPosition,
+            onMapCreated: (GoogleMapController controller) {
+              _controller.complete(controller);
+            },
+            markers: _markers,
+            circles: _circles,
           ),
           Padding(
             padding: EdgeInsets.all(8.0),
@@ -95,13 +123,6 @@ class _ClusterViewState extends State<ClusterView> {
                     heroTag: 'btn1',
                     backgroundColor: Colors.orange.shade500,
                     child: Icon(Icons.map, size: 40.00),
-                    onPressed: _onMapTypeToggle,
-                  ),
-                  SizedBox(height: 10.0),
-                  FloatingActionButton(
-                    heroTag: 'btn2',
-                    backgroundColor: Colors.orange.shade500,
-                    child: Icon(Icons.add_location, size: 40.00),
                     onPressed: _onMapTypeToggle,
                   ),
                 ],
@@ -128,26 +149,6 @@ class _ClusterViewState extends State<ClusterView> {
           ),
         ],
       ),
-    );
-  }
-
-  GoogleMap mapView() {
-    return GoogleMap(
-      myLocationEnabled: true,
-      onTap: (argument) {
-        _createMarker(argument);
-      },
-      mapType: _currentMapType,
-      initialCameraPosition: _initialPosition,
-      onMapCreated: (GoogleMapController controller) {
-        _controller.complete(controller);
-      },
-      markers: _markers,
-      circles: _circles,
-      // gestureRecognizers: Set()
-      //   ..add(
-      //     Factory<EagerGestureRecognizer>(() => EagerGestureRecognizer()),
-      //   ),
     );
   }
 }

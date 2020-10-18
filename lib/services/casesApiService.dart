@@ -54,6 +54,25 @@ class CasesApiService {
 
   // POST: Case to Store
 
+  Future<http_dio.Response> postNewCase(
+      {@required CaseDetail caseDetail}) async {
+    final preferences = await SharedPreferences.getInstance();
+    return await _dio.post(
+      '$baseUrl/case/',
+      data: {
+        "detected_image": caseDetail.checkedImage.id,
+        "lat": caseDetail.lat,
+        "lng": caseDetail.lng,
+      },
+      options: http_dio.Options(
+        responseType: http_dio.ResponseType.json,
+        headers: {
+          'authorization': 'Bearer ${preferences.getString('accessToken')}',
+        },
+      ),
+    );
+  }
+
   // GET: get single single case
 
   Future<http_dio.Response> updateCase({

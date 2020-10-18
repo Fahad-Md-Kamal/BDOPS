@@ -8,8 +8,8 @@ class CaseDetail {
   String postedOn;
   String updatedOn;
   User updatedBy;
-  String lat;
-  String lng;
+  double lat;
+  double lng;
   bool isSolved;
   bool isApproved;
 
@@ -36,8 +36,8 @@ class CaseDetail {
     postedOn = json['posted_on'];
     updatedOn = json['updated_on'];
     updatedBy = json['updated_by'];
-    lat = json['lat'];
-    lng = json['lng'];
+    lat = double.parse(json['lat']);
+    lng = double.parse(json['lng']);
     isSolved = json['is_solved'];
     isApproved = json['is_approved'];
   }

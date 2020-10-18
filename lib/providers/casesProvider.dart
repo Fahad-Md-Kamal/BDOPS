@@ -22,25 +22,39 @@ class CasesProvider with ChangeNotifier {
   }
 
   // POST: Case to Store
-  // GET: get all Cases
-  Future<bool> fetchAllCases({
-    int limit,
-    int offset,
-  }) async {
+
+  Future<bool> createNewCase({@required CaseDetail caseDetail}) async {
     try {
-      var response = await CasesApiService().getAllCases(
-        limit: limit,
-        offset: offset,
+      var response = await CasesApiService().postNewCase(
+        caseDetail: caseDetail,
       );
-      _setPagination(Pagination.fromJson(response.data));
-      for (var obj in response.data['results']) {
-        _setCasesList(CaseDetail.fromJson(obj));
-      }
+      _addToList(CaseDetail.fromJson(response.data));
       return true;
     } on DioError catch (e) {
       _setMessage(e.error);
       return false;
     }
+  }
+
+  // GET: get all Cases
+  Future<bool> fetchAllCases({
+    int limit,
+    int offset,
+  }) async {
+    // try {
+    var response = await CasesApiService().getAllCases(
+      limit: limit,
+      offset: offset,
+    );
+    _setPagination(Pagination.fromJson(response.data));
+    for (var obj in response.data['results']) {
+      _setCasesList(CaseDetail.fromJson(obj));
+    }
+    return true;
+    // } on DioError catch (e) {
+    //   _setMessage(e.error);
+    //   return false;
+    // }
   }
 
   // GET: get single single case
@@ -71,6 +85,11 @@ class CasesProvider with ChangeNotifier {
 
   void _setCasesList(value) {
     _casesList.add(value);
+    notifyListeners();
+  }
+
+  void _addToList(value) {
+    _casesList.insert(0, value);
     notifyListeners();
   }
 

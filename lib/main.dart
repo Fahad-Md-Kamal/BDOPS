@@ -35,13 +35,21 @@ void main() {
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider<AuthProvider>(create: (_) => AuthProvider()),
-        ChangeNotifierProvider<UserProvider>(create: (_) => UserProvider()),
-        ChangeNotifierProvider<ForumProvider>(create: (_) => ForumProvider()),
+        ChangeNotifierProvider<AuthProvider>(
+          create: (_) => AuthProvider(),
+        ),
+        ChangeNotifierProvider<UserProvider>(
+          create: (_) => UserProvider(),
+        ),
+        ChangeNotifierProvider<ForumProvider>(
+          create: (_) => ForumProvider(),
+        ),
         ChangeNotifierProvider<AssignmentProvider>(
-            create: (_) => AssignmentProvider()),
+          create: (_) => AssignmentProvider(),
+        ),
         ChangeNotifierProvider<DonationProvider>(
-            create: (_) => DonationProvider()),
+          create: (_) => DonationProvider(),
+        ),
         ChangeNotifierProvider<CasesProvider>(
           create: (_) => CasesProvider(),
         )
