@@ -16,7 +16,8 @@ class FileManager:
         basefilename, file_extension = os.path.splitext(filename)
         date = datetime.datetime.today()
         uid = uuid.uuid4()
-        return f'Chekced_Images/{instance.user.email}/{uid}-{date}{file_extension}'
+        return f'Chekced_Images/{instance.user.email}/{uid}-{date}\
+            {file_extension}'
 
 
 class DetectedImage(abstract_model.BaseAbstractModel):

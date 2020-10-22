@@ -20,14 +20,19 @@ urlpatterns = [
         views.ImageCheckApiView.as_view(),
         name='check-image'
     ),
-    # path(
-    #     'statistic/',
-    #     views.ChartView.as_view(),
-    #     name='cases-chart-view'
-    # ),
+
     path(
         'chart-data/',
         views.CasesChartData.as_view(),
         name='chart-data'
     ),
+
+    path(
+        'report/',
+        views.generate_report,
+        name='chart-report'
+    ),
+
+
+
 ]

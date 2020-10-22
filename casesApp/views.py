@@ -1,10 +1,12 @@
-
 from rest_framework import generics, views
-# from django.shortcuts import render
-# from django.views import View
+from django.shortcuts import HttpResponse
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter
 from rest_framework.response import Response
+
+from django.template.loader import get_template
+import pdfkit
+from datetime import date
 
 from .models import DetectedImage, RaisedCase
 from . import serializers
@@ -43,7 +45,7 @@ class CasesChartData(views.APIView):
     def get(self, request, format=None):
         labels = {}
 
-        queryset = RaisedCase.objects.filter(is_solved=False)
+        queryset = RaisedCase.objects.filter()
         for case in queryset:
             month = case.timestamp.strftime("%B %y")
             labels[month] = labels.setdefault(month, 0) + 1
@@ -51,20 +53,23 @@ class CasesChartData(views.APIView):
         return Response(labels)
 
 
-# class ChartView(View):
+def generate_report(request):
+    template = get_template('casesApp/cases_report.html')
+    cases = RaisedCase.objects.filter(is_approved=True)
+    today = date.today()
+    formated_date = today.strftime("%B %d, %Y")
+    html = template.render({'cases': cases, 'date': formated_date})
+    options = {
+        'page-size': 'A4',
+        'margin-top': '0.75in',
+        'margin-right': '0.75in',
+        'margin-bottom': '0.75in',
+        'margin-left': '0.75in',
+        'encoding': 'UTF-8',
+    }
 
-#     def get(self, request, *args, **kwargs):
-#         return render(request, 'casesApp/pie_chart.html',
-#                       {'cases': 'Dengue Cases'})
-
-
-# def casesStatistic(request):
-#     labels = {}
-
-#     queryset = RaisedCase.objects.filter(is_solved=False)
-#     for case in queryset:
-#         month = case.timestamp.strftime("%B %y")
-#         labels[month] = labels.setdefault(month, 0) + 1
-
-#     return render(request, 'casesApp/pie_chart.html', {
-#         'labels': labels, })
+    pdf = pdfkit.from_string(html, False, options)
+    response = HttpResponse(pdf, content_type='application/pdf')
+    response['Content-Disposition'] = 'attachment;\
+        filename="bdops-raised-cases.pdf"'
+    return response
