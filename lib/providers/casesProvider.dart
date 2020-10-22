@@ -1,8 +1,11 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:bdopsApp/models/CasesModels.dart';
+import 'package:bdopsApp/models/chartData.dart';
 import 'package:bdopsApp/models/pagination.dart';
 import 'package:bdopsApp/services/casesApiService.dart';
+import 'package:charts_flutter/flutter.dart' as _charts;
 import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 
@@ -14,6 +17,9 @@ class CasesProvider with ChangeNotifier {
   DetectedImage _checkedImage;
   List<CaseDetail> _casesList = [];
   CaseDetail _caseDetail;
+  List<ChartData> _chartDataList = [];
+
+  var timeSeries;
 
   // POST: Image to check
   Future checkImage({@required File image}) async {
@@ -40,11 +46,13 @@ class CasesProvider with ChangeNotifier {
   Future<bool> fetchAllCases({
     int limit,
     int offset,
+    bool isSolved,
   }) async {
     // try {
     var response = await CasesApiService().getAllCases(
       limit: limit,
       offset: offset,
+      isSolved: isSolved,
     );
     _setPagination(Pagination.fromJson(response.data));
     for (var obj in response.data['results']) {
@@ -76,6 +84,19 @@ class CasesProvider with ChangeNotifier {
       _setMessage(e.error);
       return false;
     }
+  }
+
+  Future<bool> fetchChartData() async {
+    if (_chartDataList.isNotEmpty) {
+      return false;
+    }
+
+    var response = await CasesApiService().getChartData();
+    Map data = response.data;
+    data.forEach((key, value) {
+      _chartDataList.add(new ChartData(key, value));
+    });
+    print(_chartDataList.length);
   }
 
   void _setDetailCase(value) {
@@ -136,4 +157,5 @@ class CasesProvider with ChangeNotifier {
   List<CaseDetail> get getCasesList => _casesList;
   Pagination get getCasesPaginator => _pagination;
   CaseDetail get getDetailCase => _caseDetail;
+  List<ChartData> get getChartData => _chartDataList;
 }

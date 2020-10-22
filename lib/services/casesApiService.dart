@@ -14,11 +14,12 @@ class CasesApiService {
   Future<http_dio.Response> getAllCases({
     int limit,
     int offset,
+    bool isSolved,
   }) async {
     final preferences = await SharedPreferences.getInstance();
     var token = preferences.getString('accessToken');
     return await _dio.get(
-      '$baseUrl/case/',
+      '$baseUrl/case/?is_solved=$isSolved',
     );
   }
 
@@ -98,5 +99,9 @@ class CasesApiService {
       //   },
       // ),
     );
+  }
+
+  Future<http_dio.Response> getChartData() async {
+    return await _dio.get('$baseUrl/case/chart-data/');
   }
 }

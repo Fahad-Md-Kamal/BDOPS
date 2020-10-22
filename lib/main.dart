@@ -8,6 +8,7 @@ import 'package:bdopsApp/views/authentication/profile.dart';
 import 'package:bdopsApp/views/authentication/registration.dart';
 import 'package:bdopsApp/views/casesApp/caseDetail.dart';
 import 'package:bdopsApp/views/casesApp/caseSubmitForm.dart';
+import 'package:bdopsApp/views/casesApp/casesChart.dart';
 import 'package:bdopsApp/views/casesApp/casesList.dart';
 import 'package:bdopsApp/views/chat/specialist_chat.dart';
 import 'package:bdopsApp/views/chat/specialist_list.dart';
@@ -91,6 +92,7 @@ class Bdops extends StatelessWidget {
         CaseListView.viewName: (context) => CaseListView(),
         CaseSubmitFormView.viewName: (context) => CaseSubmitFormView(),
         CaseDetailView.viewName: (context) => CaseDetailView(),
+        CasesChartView.viewName: (context) => CasesChartView(),
       },
     );
   }

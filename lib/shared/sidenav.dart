@@ -1,8 +1,10 @@
 import 'package:bdopsApp/providers/auth_provider.dart';
+import 'package:bdopsApp/providers/casesProvider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/views/authentication/login.dart';
 import 'package:bdopsApp/views/authentication/profile.dart';
 import 'package:bdopsApp/views/authentication/registration.dart';
+import 'package:bdopsApp/views/casesApp/casesChart.dart';
 import 'package:bdopsApp/views/casesApp/casesList.dart';
 import 'package:bdopsApp/views/chat/specialist_list.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
@@ -191,6 +193,19 @@ class AppSideNav extends StatelessWidget {
               onPress: () {
                 Navigator.of(context)
                     .pushReplacementNamed(BlogListView.viewName);
+              },
+            ),
+            SideNavOption(
+              navName: 'Chart',
+              iconData: Icons.forum,
+              iconColor: Colors.teal,
+              onPress: () {
+                Provider.of<CasesProvider>(context, listen: false)
+                    .fetchChartData()
+                    .then((value) => {
+                          Navigator.of(context)
+                              .pushReplacementNamed(CasesChartView.viewName)
+                        });
               },
             ),
             if (_authUser != null)
