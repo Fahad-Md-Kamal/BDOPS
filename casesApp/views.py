@@ -1,7 +1,10 @@
 
-from rest_framework import generics
+from rest_framework import generics, views
+# from django.shortcuts import render
+# from django.views import View
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter
+from rest_framework.response import Response
 
 from .models import DetectedImage, RaisedCase
 from . import serializers
@@ -33,3 +36,35 @@ class CaseDetailApiView(generics.RetrieveUpdateDestroyAPIView):
 
     def perform_update(self, serializer):
         serializer.save(user=self.request.user)
+
+
+class CasesChartData(views.APIView):
+
+    def get(self, request, format=None):
+        labels = {}
+
+        queryset = RaisedCase.objects.filter(is_solved=False)
+        for case in queryset:
+            month = case.timestamp.strftime("%B %y")
+            labels[month] = labels.setdefault(month, 0) + 1
+
+        return Response(labels)
+
+
+# class ChartView(View):
+
+#     def get(self, request, *args, **kwargs):
+#         return render(request, 'casesApp/pie_chart.html',
+#                       {'cases': 'Dengue Cases'})
+
+
+# def casesStatistic(request):
+#     labels = {}
+
+#     queryset = RaisedCase.objects.filter(is_solved=False)
+#     for case in queryset:
+#         month = case.timestamp.strftime("%B %y")
+#         labels[month] = labels.setdefault(month, 0) + 1
+
+#     return render(request, 'casesApp/pie_chart.html', {
+#         'labels': labels, })
