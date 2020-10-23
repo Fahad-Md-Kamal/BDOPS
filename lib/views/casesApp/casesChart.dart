@@ -5,6 +5,7 @@ import 'package:bdopsApp/shared/sidenav.dart';
 import 'package:charts_flutter/flutter.dart' as charts;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class CasesChartView extends StatefulWidget {
   static const viewName = 'CasesChartView';
@@ -76,7 +77,7 @@ class _CasesChartViewState extends State<CasesChartView> {
                         fontSize: 20.0,
                       ),
                     ),
-                    onPressed: () {},
+                    onPressed: _launchURL,
                   ),
                 ],
               ),
@@ -85,5 +86,14 @@ class _CasesChartViewState extends State<CasesChartView> {
         ),
       ),
     );
+  }
+
+  _launchURL() async {
+    const url = '$baseUrl/case/report/';
+    if (await canLaunch(url)) {
+      await launch(url);
+    } else {
+      throw 'Could not launch $url';
+    }
   }
 }
