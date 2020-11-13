@@ -12,5 +12,7 @@ urlpatterns = [
     path('donation/', include('donation_app.urls')),
     path('chat/', include('chat.urls')),
     path('case/', include('casesApp.urls', namespace='casesApp')),
+    path('patient/', include('patientTracking.urls',
+                             namespace='patientTracking')),
 
 ]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

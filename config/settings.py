@@ -23,6 +23,7 @@ INSTALLED_APPS = [
     'donation_app.apps.DonationAppConfig',
     'chat.apps.ChatConfig',
     'casesApp.apps.CasesappConfig',
+    'patientTracking.apps.PatienttrackingConfig',
 
     'django.contrib.admin',
     'django.contrib.auth',
