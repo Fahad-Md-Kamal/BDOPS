@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from . import models
+from userApp.serializers import UserListSerializer
 
 
 class WarnedAreaSerializer(serializers.ModelSerializer):
@@ -19,18 +20,17 @@ class WarnedAreaSerializer(serializers.ModelSerializer):
 class PatientInfoSerializer(serializers.ModelSerializer):
 
     warned_areas = WarnedAreaSerializer(many=True, read_only=True)
+    stored_by = UserListSerializer(many=False, read_only=True)
 
     class Meta:
         model = models.PatientInfo
         fields = ('id',
                   'name',
                   'date_of_birth',
-                  'lat',
-                  'lng',
                   'stored_by',
                   'is_still_positive',
                   'posted_on',
                   'updated_on',
                   'timestamp',
                   'updated',
-                  'warned_areas')
+                  'warned_areas',)
