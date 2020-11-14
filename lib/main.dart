@@ -3,6 +3,7 @@ import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/providers/casesProvider.dart';
 import 'package:bdopsApp/providers/donation_provider.dart';
 import 'package:bdopsApp/providers/forum_provider.dart';
+import 'package:bdopsApp/providers/patient_track_provider.dart';
 import 'package:bdopsApp/views/authentication/login.dart';
 import 'package:bdopsApp/views/authentication/profile.dart';
 import 'package:bdopsApp/views/authentication/registration.dart';
@@ -19,6 +20,7 @@ import 'package:bdopsApp/views/donation/donation_webform.dart';
 import 'package:bdopsApp/views/forumApp/blog_form.dart';
 import 'package:bdopsApp/views/forumApp/blog_update_form.dart';
 import 'package:bdopsApp/views/forumApp/blogs_list.dart';
+import 'package:bdopsApp/views/patientTracker/patinet_list.dart';
 import 'package:bdopsApp/views/userAssignments/assignment_detail.dart';
 import 'package:bdopsApp/views/userAssignments/assignments_list.dart';
 import 'package:bdopsApp/views/users/staff_list.dart';
@@ -53,7 +55,10 @@ void main() {
         ),
         ChangeNotifierProvider<CasesProvider>(
           create: (_) => CasesProvider(),
-        )
+        ),
+        ChangeNotifierProvider<PatientTrackerProvider>(
+          create: (_) => PatientTrackerProvider(),
+        ),
       ],
       child: Bdops(),
     ),
@@ -93,6 +98,7 @@ class Bdops extends StatelessWidget {
         CaseSubmitFormView.viewName: (context) => CaseSubmitFormView(),
         CaseDetailView.viewName: (context) => CaseDetailView(),
         CasesChartView.viewName: (context) => CasesChartView(),
+        PatientListView.viewName: (context) => PatientListView(),
       },
     );
   }

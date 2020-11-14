@@ -10,6 +10,7 @@ import 'package:bdopsApp/views/chat/specialist_list.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:bdopsApp/views/donation/donation_session_form.dart';
 import 'package:bdopsApp/views/forumApp/blogs_list.dart';
+import 'package:bdopsApp/views/patientTracker/patinet_list.dart';
 import 'package:bdopsApp/views/userAssignments/assignments_list.dart';
 import 'package:bdopsApp/views/users/staff_list.dart';
 import 'package:flutter/material.dart';
@@ -239,6 +240,15 @@ class AppSideNav extends StatelessWidget {
                       .pushReplacementNamed(SpecialistListView.viewName);
                 },
               ),
+            SideNavOption(
+              navName: 'Track Report',
+              iconData: Icons.chat_bubble,
+              iconColor: Colors.teal,
+              onPress: () {
+                Navigator.of(context)
+                    .pushReplacementNamed(PatientListView.viewName);
+              },
+            ),
           ],
         ),
       );
