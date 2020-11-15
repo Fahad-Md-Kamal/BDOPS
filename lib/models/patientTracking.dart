@@ -66,8 +66,8 @@ class PatientInfo {
 class WarnedAreas {
   int id;
   int patient;
-  String lat;
-  String lng;
+  double lat;
+  double lng;
   String postedOn;
   String updatedOn;
   String timestamp;
@@ -86,8 +86,8 @@ class WarnedAreas {
   WarnedAreas.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     patient = json['patient'];
-    lat = json['lat'];
-    lng = json['lng'];
+    lat = double.parse(json['lat']);
+    lng = double.parse(json['lng']);
     postedOn = json['posted_on'];
     updatedOn = json['updated_on'];
     timestamp = json['timestamp'];

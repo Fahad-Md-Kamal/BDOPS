@@ -3,7 +3,9 @@ import 'package:bdopsApp/providers/patient_track_provider.dart';
 import 'package:bdopsApp/services/patientTrackingService.dart';
 import 'package:bdopsApp/shared/sidenav.dart';
 import 'package:bdopsApp/utils/paginator_const.dart';
+import 'package:bdopsApp/views/patientTracker/patient_detail.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
 class PatientListView extends StatefulWidget {
@@ -47,7 +49,10 @@ class _PatientListViewState extends State<PatientListView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        title: Text('Patient\'s List'),
+        centerTitle: true,
+      ),
       drawer: AppSideNav(),
       body: Consumer<PatientTrackerProvider>(
         builder: (_, patientTrackerProvider, __) {
@@ -55,13 +60,29 @@ class _PatientListViewState extends State<PatientListView> {
             controller: _scrollController,
             itemCount: patientTrackerProvider.getPatientList.length,
             itemBuilder: (context, index) {
+              var patient = patientTrackerProvider.getPatientList[index];
               return ListTile(
-                onTap: () {},
+                onTap: () {
+                  patientTrackerProvider
+                      .fetchPatientDetail(patient.id)
+                      .then((value) {
+                    if (value == true) {
+                      Navigator.pushNamed(context, PatientDetailView.viewName);
+                    } else {
+                      Fluttertoast.showToast(
+                        msg: patientTrackerProvider.getMessage,
+                        backgroundColor: Colors.red,
+                      );
+                    }
+                  });
+                },
                 // TODO: This should be updated with real data.
-                leading: Text('Patient Name'),
-                title: Text('Identified on'),
-                subtitle: Text('Stored By'),
-                trailing: Text('Is Still Positive'),
+                leading: Text(patient.name),
+                title: Text(patient.postedOn),
+                subtitle: Text(patient.storedBy.email),
+                trailing: Text(
+                  patient.isStillPositive == true ? "Positive" : "Negetive",
+                ),
               );
             },
           );

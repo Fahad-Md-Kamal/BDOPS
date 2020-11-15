@@ -28,44 +28,13 @@ class _ClusterViewState extends State<ClusterView> {
     );
   }
 
-  void _createMarker(LatLng latLng) {
-    setState(
-      () {
-        _markers.add(
-          MapUtility().createMarker(
-              latLng: latLng,
-              markerId: 'BigTechCo.',
-              title: 'Big Tech Corp.',
-              snippet: 'A Place where all it Begins'),
-        );
-      },
-    );
-    _createCircle(latLng);
-  }
-
-  void _createCircle(LatLng latLng) {
-    setState(
-      () {
-        _circles.add(
-          Circle(
-            circleId: CircleId('value'),
-            center: LatLng(latLng.latitude, latLng.longitude),
-            fillColor: Color.fromRGBO(255, 255, 0, -80),
-            radius: 100,
-            strokeWidth: 0,
-          ),
-        );
-      },
-    );
-  }
-
   @override
   void initState() {
     super.initState();
     Future.microtask(() => context.read<CasesProvider>().emptydata());
     Future.microtask(
         () => context.read<CasesProvider>().fetchAllCases(isSolved: false));
-    _createMarker(MapUtility.initialPosition.target);
+    // _createMarker(MapUtility.initialPosition.target);
   }
 
   @override
@@ -83,6 +52,7 @@ class _ClusterViewState extends State<ClusterView> {
         MapUtility().createCircle(
           circleId: caseItem.id.toString(),
           latLng: latLang,
+          circleColor: Color.fromRGBO(255, 0, 0, -80),
         ),
       );
     }

@@ -8,6 +8,7 @@ class PatientTrackerProvider with ChangeNotifier {
   Pagination _pagination = Pagination();
   PatientInfo _patientInfo = PatientInfo();
   List<PatientInfo> _patientInfoList = [];
+  String _message;
 
   Future<bool> fetchPatientList({
     int limit,
@@ -29,11 +30,23 @@ class PatientTrackerProvider with ChangeNotifier {
     // }
   }
 
-  Future<bool> fetchPatientDetail(patientId) async {
+  Future<bool> createPatientData({PatientInfo patientInfo}) async {
     var response = await PatientTrackingApiService()
-        .getPatientDetail(patientId: patientId);
+        .createPatientData(patient: patientInfo);
     _setPatientDetail(PatientInfo.fromJson(response.data));
     return true;
+  }
+
+  Future<bool> fetchPatientDetail(patientId) async {
+    try {
+      var response = await PatientTrackingApiService()
+          .getPatientDetail(patientId: patientId);
+      _setPatientDetail(PatientInfo.fromJson(response.data));
+      return true;
+    } on DioError catch (e) {
+      _setMessage('Sorry....! \nCould not Fetch data');
+      return false;
+    }
   }
 
   void _setPatientDetail(value) {
@@ -56,7 +69,13 @@ class PatientTrackerProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  void _setMessage(value) {
+    _message = value;
+    notifyListeners();
+  }
+
   Pagination get getPagination => _pagination;
   List<PatientInfo> get getPatientList => _patientInfoList;
   PatientInfo get getPatientDetail => _patientInfo;
+  String get getMessage => _message;
 }

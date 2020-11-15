@@ -170,7 +170,7 @@ class AppSideNav extends StatelessWidget {
             SideNavOption(
               navName: 'Cases List',
               iconData: Icons.warning,
-              iconColor: Colors.yellow.shade700,
+              iconColor: Colors.teal,
               onPress: () {
                 Navigator.of(context)
                     .pushReplacementNamed(CaseListView.viewName);
@@ -198,7 +198,7 @@ class AppSideNav extends StatelessWidget {
             ),
             SideNavOption(
               navName: 'Chart',
-              iconData: Icons.forum,
+              iconData: Icons.chat_outlined,
               iconColor: Colors.teal,
               onPress: () {
                 Provider.of<CasesProvider>(context, listen: false)
@@ -241,8 +241,8 @@ class AppSideNav extends StatelessWidget {
                 },
               ),
             SideNavOption(
-              navName: 'Track Report',
-              iconData: Icons.chat_bubble,
+              navName: 'Tracker',
+              iconData: Icons.track_changes_sharp,
               iconColor: Colors.teal,
               onPress: () {
                 Navigator.of(context)

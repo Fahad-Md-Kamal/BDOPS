@@ -1,6 +1,8 @@
+import 'package:bdopsApp/models/patientTracking.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:dio/dio.dart' as http_dio;
 import 'package:flutter/widgets.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class PatientTrackingApiService {
   http_dio.Dio _dio = http_dio.Dio();
@@ -22,6 +24,30 @@ class PatientTrackingApiService {
       '$baseUrl/patient/detail/$patientId',
       options: http_dio.Options(
         responseType: http_dio.ResponseType.json,
+      ),
+    );
+  }
+
+  Future<http_dio.Response> createPatientData({
+    @required PatientInfo patient,
+  }) async {
+    final preferences = await SharedPreferences.getInstance();
+    http_dio.FormData formData = http_dio.FormData.fromMap(
+      {
+        "name": "${patient.name}",
+        "date_of_birth": "${patient.dateOfBirth}",
+        "is_still_positive": "${patient.isStillPositive}",
+      },
+    );
+
+    return await _dio.post(
+      '$baseUrl/patient/create/',
+      data: formData,
+      options: http_dio.Options(
+        responseType: http_dio.ResponseType.json,
+        headers: {
+          'authorization': 'Bearer ${preferences.getString('accessToken')}',
+        },
       ),
     );
   }

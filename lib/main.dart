@@ -20,6 +20,7 @@ import 'package:bdopsApp/views/donation/donation_webform.dart';
 import 'package:bdopsApp/views/forumApp/blog_form.dart';
 import 'package:bdopsApp/views/forumApp/blog_update_form.dart';
 import 'package:bdopsApp/views/forumApp/blogs_list.dart';
+import 'package:bdopsApp/views/patientTracker/patient_detail.dart';
 import 'package:bdopsApp/views/patientTracker/patinet_list.dart';
 import 'package:bdopsApp/views/userAssignments/assignment_detail.dart';
 import 'package:bdopsApp/views/userAssignments/assignments_list.dart';
@@ -99,6 +100,7 @@ class Bdops extends StatelessWidget {
         CaseDetailView.viewName: (context) => CaseDetailView(),
         CasesChartView.viewName: (context) => CasesChartView(),
         PatientListView.viewName: (context) => PatientListView(),
+        PatientDetailView.viewName: (context) => PatientDetailView(),
       },
     );
   }
