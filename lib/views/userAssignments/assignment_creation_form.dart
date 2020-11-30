@@ -6,6 +6,7 @@ import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/views/userAssignments/assignments_list.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
 class AssignmentCreateForm extends StatefulWidget {
@@ -112,8 +113,17 @@ class _AssignmentCreateFormState extends State<AssignmentCreateForm> {
                       Assignment assignment = Assignment();
                       assignment.assignTo = _selectedUser.id;
                       assignment.issueCase = widget.caseNo ?? null;
-                      providerAssignment.createAssignment(assignment);
-                      Navigator.pop(context);
+                      providerAssignment
+                          .createAssignment(assignment)
+                          .then((value) => {
+                                if (value == true)
+                                  {
+                                    Fluttertoast.showToast(
+                                        msg:
+                                            'Assignment Created.\n Go to assignment Detail to add tasks'),
+                                    Navigator.pop(context),
+                                  }
+                              });
                     }
                     setState(() {
                       _blankUser = true;

@@ -32,8 +32,10 @@ class _ClusterViewState extends State<ClusterView> {
   void initState() {
     super.initState();
     Future.microtask(() => context.read<CasesProvider>().emptydata());
-    Future.microtask(
-        () => context.read<CasesProvider>().fetchAllCases(isSolved: false));
+    Future.microtask(() => context.read<CasesProvider>().fetchAllCases(
+          isSolved: false,
+          isApproved: true,
+        ));
     // _createMarker(MapUtility.initialPosition.target);
   }
 

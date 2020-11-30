@@ -28,7 +28,6 @@ class _RegisterViewState extends State<RegisterView> {
     pr.style(message: 'Fetching User data');
 
     return Scaffold(
-      // drawer: AppSideNav(),
       appBar: AppBar(
         backgroundColor: Colors.teal,
         centerTitle: true,

@@ -8,6 +8,7 @@ import 'package:bdopsApp/utils/mapUtility.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
@@ -34,11 +35,18 @@ class _CaseSubmitFormViewState extends State<CaseSubmitFormView> {
   double _longitude;
 
   Future _getImage() async {
-    Provider.of<CasesProvider>(context, listen: false).removeCheckedImage();
-    final pickedFile = await picker.getImage(source: ImageSource.gallery);
-    setState(() {
-      _image = File(pickedFile.path);
-    });
+    try {
+      Provider.of<CasesProvider>(context, listen: false).removeCheckedImage();
+      final pickedFile = await picker.getImage(source: ImageSource.gallery);
+      setState(() {
+        _image = File(pickedFile.path);
+      });
+    } catch (e) {
+      Fluttertoast.showToast(
+        msg: 'No Picture was Selected !',
+        backgroundColor: Colors.yellow.shade900,
+      );
+    }
   }
 
   void _onMapTypeToggle() {
@@ -63,10 +71,17 @@ class _CaseSubmitFormViewState extends State<CaseSubmitFormView> {
         .then((value) => value == true
             ? {
                 casesProvider.removeCheckedImage(),
+                Fluttertoast.showToast(
+                  msg: 'Case Submitted for authortiy review',
+                  backgroundColor: Colors.green.shade900,
+                ),
                 Navigator.pop(context),
               }
             : {
-                // Show Message on Failure
+                Fluttertoast.showToast(
+                  msg: 'Sorry..!! Could not Post the Case',
+                  backgroundColor: Colors.red.shade900,
+                )
               });
   }
 
@@ -142,7 +157,16 @@ class _CaseSubmitFormViewState extends State<CaseSubmitFormView> {
                         RaisedButton(
                           color: Colors.teal.shade600,
                           onPressed: () {
-                            casesProvider.checkImage(image: _image);
+                            casesProvider
+                                .checkImage(image: _image)
+                                .then((value) {
+                              if (value == false) {
+                                Fluttertoast.showToast(
+                                  msg: 'Sorry..!! Could not perform the action',
+                                  backgroundColor: Colors.red.shade900,
+                                );
+                              }
+                            });
                           },
                           child: Text(
                             'Submit to Check',

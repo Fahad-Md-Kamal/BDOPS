@@ -15,11 +15,12 @@ class CasesApiService {
     int limit,
     int offset,
     bool isSolved,
+    bool isApproved,
   }) async {
     final preferences = await SharedPreferences.getInstance();
     var token = preferences.getString('accessToken');
     return await _dio.get(
-      '$baseUrl/case/?is_solved=$isSolved',
+      '$baseUrl/case/?is_solved=$isSolved&is_approved=$isApproved',
     );
   }
 

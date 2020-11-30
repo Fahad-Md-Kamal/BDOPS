@@ -5,7 +5,6 @@ import 'package:bdopsApp/models/CasesModels.dart';
 import 'package:bdopsApp/models/chartData.dart';
 import 'package:bdopsApp/models/pagination.dart';
 import 'package:bdopsApp/services/casesApiService.dart';
-import 'package:charts_flutter/flutter.dart' as _charts;
 import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 
@@ -37,7 +36,7 @@ class CasesProvider with ChangeNotifier {
       _addToList(CaseDetail.fromJson(response.data));
       return true;
     } on DioError catch (e) {
-      _setMessage(e.error);
+      _setMessage("Sorry, Could not complete the action");
       return false;
     }
   }
@@ -47,13 +46,14 @@ class CasesProvider with ChangeNotifier {
     int limit,
     int offset,
     bool isSolved,
+    bool isApproved,
   }) async {
     // try {
     var response = await CasesApiService().getAllCases(
-      limit: limit,
-      offset: offset,
-      isSolved: isSolved,
-    );
+        limit: limit,
+        offset: offset,
+        isSolved: isSolved,
+        isApproved: isApproved);
     _setPagination(Pagination.fromJson(response.data));
     for (var obj in response.data['results']) {
       _setCasesList(CaseDetail.fromJson(obj));

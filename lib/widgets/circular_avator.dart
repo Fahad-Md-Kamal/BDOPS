@@ -16,7 +16,7 @@ class ReUseableCircularAvaterImage extends StatelessWidget {
             color: Colors.grey.withOpacity(0.3),
             spreadRadius: 1,
             blurRadius: 10.0,
-            offset: Offset(0, 8), // changes position of shadow
+            offset: Offset(0, 8),
           ),
         ],
       ),

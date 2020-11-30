@@ -45,8 +45,6 @@ class _ProfileState extends State<Profile> {
     _user = Provider.of<AuthProvider>(context).getAuthUser;
   }
 
-  // TODO: loggin out Bug Fix
-
   @override
   Widget build(BuildContext context) {
     _usernameController.text = _user.username;

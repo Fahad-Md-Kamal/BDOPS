@@ -26,7 +26,39 @@ class _CaseListViewState extends State<CaseListView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        title: Text(
+          'Cases List',
+          style: xAppBardTitle,
+        ),
+        actions: [
+          RaisedButton.icon(
+            onPressed: () {
+              Navigator.pushNamed(context, CaseSubmitFormView.viewName);
+            },
+            color: Colors.yellow.shade900,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.only(
+                bottomLeft: Radius.circular(100.0),
+                topLeft: Radius.circular(100.0),
+              ),
+            ),
+            icon: Icon(
+              Icons.add,
+              size: 25.0,
+              color: Colors.white,
+            ),
+            label: Text(
+              'Post New Case',
+              style: TextStyle(
+                fontSize: 15.0,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+          ),
+        ],
+      ),
       drawer: AppSideNav(),
       body: Consumer<CasesProvider>(
         builder: (_, casesData, __) {
@@ -37,33 +69,33 @@ class _CaseListViewState extends State<CaseListView> {
               if (index == 0) {
                 return Column(
                   children: [
-                    ListTile(
-                      title: TextField(
-                        textAlign: TextAlign.center,
-                        decoration: InputDecoration(
-                          icon: Icon(Icons.search),
-                          hintText: 'Search..',
-                        ),
-                      ),
-                      trailing: RaisedButton.icon(
-                        onPressed: () {
-                          Navigator.pushNamed(
-                              context, CaseSubmitFormView.viewName);
-                        },
-                        icon: Icon(
-                          Icons.add,
-                          color: Colors.white,
-                        ),
-                        label: Text(
-                          'Case',
-                          style: xHighligtedText.copyWith(
-                            color: Colors.white,
-                          ),
-                        ),
-                      ),
-                    ),
+                    // ListTile(
+                    //   title: TextField(
+                    //     textAlign: TextAlign.center,
+                    //     decoration: InputDecoration(
+                    //       icon: Icon(Icons.search),
+                    //       hintText: 'Search..',
+                    //     ),
+                    //   ),
+                    //   trailing: RaisedButton.icon(
+                    //     onPressed: () {
+                    //       Navigator.pushNamed(
+                    //           context, CaseSubmitFormView.viewName);
+                    //     },
+                    //     icon: Icon(
+                    //       Icons.add,
+                    //       color: Colors.white,
+                    //     ),
+                    //     label: Text(
+                    //       'search',
+                    //       style: xHighligtedText.copyWith(
+                    //         color: Colors.white,
+                    //       ),
+                    //     ),
+                    //   ),
+                    // ),
                     Divider(
-                      height: 50.0,
+                      height: 10.0,
                     ),
                     CasesListItem(caseObject: _caseObject),
                   ],

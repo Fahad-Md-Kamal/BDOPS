@@ -15,14 +15,14 @@ class ConfirmationDialog {
         return AlertDialog(
           title: Center(
             child: Text(
-              dialogTitle, //'',
+              dialogTitle,
               style: xAppBardTitle.copyWith(
                 color: Colors.red.shade900,
               ),
             ),
           ),
           content: Text(
-            dialogContent, // '',
+            dialogContent,
             style: xAppBardTitle.copyWith(
               color: Colors.orange,
             ),

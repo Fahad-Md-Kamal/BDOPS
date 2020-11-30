@@ -1,3 +1,4 @@
+import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/providers/casesProvider.dart';
 import 'package:bdopsApp/providers/user_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
@@ -15,6 +16,7 @@ class CaseDetailView extends StatefulWidget {
 class _CaseDetailViewState extends State<CaseDetailView> {
   @override
   Widget build(BuildContext context) {
+    var _autUser = Provider.of<AuthProvider>(context).getAuthUser;
     return Scaffold(
       appBar: AppBar(),
       body: Consumer<CasesProvider>(
@@ -94,38 +96,39 @@ class _CaseDetailViewState extends State<CaseDetailView> {
                             ),
                           ),
                         ),
-                        if (_detailCase.isApproved)
-                          RaisedButton(
-                            color: Colors.yellow.shade900,
-                            onPressed: () {
-                              var userProvider = Provider.of<UserProvider>(
-                                context,
-                                listen: false,
-                              );
-                              userProvider.emptydata();
-                              userProvider
-                                  .fetchUsersList(
-                                isStaff: true,
-                              )
-                                  .then((result) {
-                                if (result == true) {
-                                  showModalBottomSheet(
-                                    context: context,
-                                    builder: (BuildContext context) =>
-                                        AssignmentCreateForm(
-                                      caseNo: _detailCase.id,
-                                    ),
-                                  );
-                                }
-                              });
-                            },
-                            child: Text(
-                              'Assign Task',
-                              style: xMidSizedText.copyWith(
-                                color: Colors.white,
+                        if (_autUser != null)
+                          if (_detailCase.isApproved && _autUser.isAuthority)
+                            RaisedButton(
+                              color: Colors.yellow.shade900,
+                              onPressed: () {
+                                var userProvider = Provider.of<UserProvider>(
+                                  context,
+                                  listen: false,
+                                );
+                                userProvider.emptydata();
+                                userProvider
+                                    .fetchUsersList(
+                                  isStaff: true,
+                                )
+                                    .then((result) {
+                                  if (result == true) {
+                                    showModalBottomSheet(
+                                      context: context,
+                                      builder: (BuildContext context) =>
+                                          AssignmentCreateForm(
+                                        caseNo: _detailCase.id,
+                                      ),
+                                    );
+                                  }
+                                });
+                              },
+                              child: Text(
+                                'Assign Task',
+                                style: xMidSizedText.copyWith(
+                                  color: Colors.white,
+                                ),
                               ),
                             ),
-                          ),
                         _detailCase.isApproved == false
                             ? RaisedButton(
                                 color: Colors.green.shade600,
