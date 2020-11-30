@@ -95,7 +95,7 @@ class CasesListItem extends StatelessWidget {
       },
       leading: Image.network(caseObject.checkedImage.image),
       title: Text('Case # ${caseObject.id}'),
-      subtitle: Text('faahadmdkamal@gmail.com \n10-October-2020'),
+      subtitle: Text('${caseObject.user.email}\n${caseObject.postedOn}'),
       trailing: caseObject.isSolved == false
           ? Icon(
               Icons.warning,

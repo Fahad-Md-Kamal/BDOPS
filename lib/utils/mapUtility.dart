@@ -12,6 +12,7 @@ class MapUtility {
   Marker createMarker(
       {@required LatLng latLng,
       @required String markerId,
+      Function onTap,
       title = '',
       snippet = ''}) {
     return Marker(
@@ -21,6 +22,7 @@ class MapUtility {
         title: title,
         snippet: snippet,
       ),
+      onTap: onTap,
     );
   }
 

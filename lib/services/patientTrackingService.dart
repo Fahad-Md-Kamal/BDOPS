@@ -29,19 +29,45 @@ class PatientTrackingApiService {
   }
 
   Future<http_dio.Response> createPatientData({
-    @required PatientInfo patient,
+    @required String patientName,
+    @required DateTime patientDoB,
   }) async {
     final preferences = await SharedPreferences.getInstance();
     http_dio.FormData formData = http_dio.FormData.fromMap(
       {
-        "name": "${patient.name}",
-        "date_of_birth": "${patient.dateOfBirth}",
-        "is_still_positive": "${patient.isStillPositive}",
+        "name": patientName,
+        "date_of_birth": patientDoB,
       },
     );
 
     return await _dio.post(
       '$baseUrl/patient/create/',
+      data: formData,
+      options: http_dio.Options(
+        responseType: http_dio.ResponseType.json,
+        headers: {
+          'authorization': 'Bearer ${preferences.getString('accessToken')}',
+        },
+      ),
+    );
+  }
+
+  Future<http_dio.Response> storeWarnedAreas({
+    @required int patientId,
+    @required double lat,
+    @required double lng,
+  }) async {
+    final preferences = await SharedPreferences.getInstance();
+    http_dio.FormData formData = http_dio.FormData.fromMap(
+      {
+        "patient": patientId,
+        "lat": lat,
+        "lng": lng,
+      },
+    );
+
+    return await _dio.post(
+      '$baseUrl/patient/warned-area/create/',
       data: formData,
       options: http_dio.Options(
         responseType: http_dio.ResponseType.json,
