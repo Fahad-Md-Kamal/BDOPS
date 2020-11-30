@@ -7,8 +7,9 @@ User = get_user_model()
 
 class PatientInfo(abstract_model.BaseAbstractModel):
     name = models.CharField(max_length=100)
-    date_of_birth = models.DateField(null=True, blank=True)
-    identified_positive = models.DateField(null=True, blank=True)
+    date_of_birth = models.DateTimeField(null=True, blank=True)
+    identified_positive = models.BooleanField(
+        null=True, blank=True, default=True)
     stored_by = models.ForeignKey(User, on_delete=models.DO_NOTHING)
     is_still_positive = models.BooleanField(default=True)
 

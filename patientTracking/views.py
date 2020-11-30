@@ -33,7 +33,7 @@ class PatientInfoRetrieveApiView(generics.RetrieveUpdateDestroyAPIView):
     queryset = PatientInfo.objects.all()
 
 
-class WarnedAreaCreateView(generics.CreateAPIView):
+class WarnedAreaCreateView(generics.ListCreateAPIView):
     '''
     Responsible for storing Warned area information
     '''
