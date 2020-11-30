@@ -158,7 +158,7 @@ class AppSideNav extends StatelessWidget {
             ),
             SideNavOption(
               navName: 'Cluster',
-              iconData: Icons.map,
+              iconData: FontAwesomeIcons.map,
               iconColor: Colors.teal,
               onPress: () {
                 Navigator.of(context).pushReplacementNamed(
@@ -166,16 +166,16 @@ class AppSideNav extends StatelessWidget {
                 );
               },
             ),
-            // if (_authUser != null)
-            SideNavOption(
-              navName: 'Cases List',
-              iconData: Icons.warning,
-              iconColor: Colors.teal,
-              onPress: () {
-                Navigator.of(context)
-                    .pushReplacementNamed(CaseListView.viewName);
-              },
-            ),
+            if (_authUser != null)
+              SideNavOption(
+                navName: 'Cases List',
+                iconData: FontAwesomeIcons.bookDead,
+                iconColor: Colors.teal,
+                onPress: () {
+                  Navigator.of(context)
+                      .pushReplacementNamed(CaseListView.viewName);
+                },
+              ),
             if (_authUser != null && _authUser.isAuthority == true)
               SideNavOption(
                 navName: 'Staffs',
@@ -196,24 +196,26 @@ class AppSideNav extends StatelessWidget {
                     .pushReplacementNamed(BlogListView.viewName);
               },
             ),
-            SideNavOption(
-              navName: 'Chart',
-              iconData: Icons.chat_outlined,
-              iconColor: Colors.teal,
-              onPress: () {
-                Provider.of<CasesProvider>(context, listen: false)
-                    .fetchChartData()
-                    .then((value) => {
-                          Navigator.of(context)
-                              .pushReplacementNamed(CasesChartView.viewName)
-                        });
-              },
-            ),
+            if (_authUser != null)
+              if (_authUser.isAuthority || _authUser.isStaff)
+                SideNavOption(
+                  navName: 'Chart',
+                  iconData: FontAwesomeIcons.chartBar,
+                  iconColor: Colors.teal,
+                  onPress: () {
+                    Provider.of<CasesProvider>(context, listen: false)
+                        .fetchChartData()
+                        .then((value) => {
+                              Navigator.of(context)
+                                  .pushReplacementNamed(CasesChartView.viewName)
+                            });
+                  },
+                ),
             if (_authUser != null)
               if (_authUser.isAuthority || _authUser.isStaff)
                 SideNavOption(
                   navName: 'Assignments',
-                  iconData: Icons.assessment,
+                  iconData: Icons.assignment,
                   iconColor: Colors.teal,
                   onPress: () {
                     Navigator.of(context)
@@ -233,22 +235,24 @@ class AppSideNav extends StatelessWidget {
             if (_authUser != null)
               SideNavOption(
                 navName: 'Chat',
-                iconData: Icons.chat_bubble,
+                iconData: FontAwesomeIcons.commentMedical,
                 iconColor: Colors.teal,
                 onPress: () {
                   Navigator.of(context)
                       .pushReplacementNamed(SpecialistListView.viewName);
                 },
               ),
-            SideNavOption(
-              navName: 'Tracker',
-              iconData: Icons.track_changes_sharp,
-              iconColor: Colors.teal,
-              onPress: () {
-                Navigator.of(context)
-                    .pushReplacementNamed(PatientListView.viewName);
-              },
-            ),
+            if (_authUser != null)
+              if (_authUser.isAuthority || _authUser.isStaff)
+                SideNavOption(
+                  navName: 'Patinet',
+                  iconData: Icons.hotel,
+                  iconColor: Colors.teal,
+                  onPress: () {
+                    Navigator.of(context)
+                        .pushReplacementNamed(PatientListView.viewName);
+                  },
+                ),
           ],
         ),
       );
