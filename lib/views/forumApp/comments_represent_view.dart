@@ -74,18 +74,17 @@ class CommentRepresentation extends StatelessWidget {
                           color: Colors.teal.shade800,
                         ),
                       ),
-                      Text(
-                        comment.postedOn,
-                        style: xAppBardTitle.copyWith(
-                          fontSize: 12.0,
-                          color: Colors.grey,
-                        ),
-                      ),
+                      // Text(
+                      //   comment.postedOn == null ? comment.postedOn : '',
+                      //   style: xAppBardTitle.copyWith(
+                      //     fontSize: 12.0,
+                      //     color: Colors.grey,
+                      //   ),
+                      // ),
                     ],
                   ),
                 ],
               ),
-              ReUseAbleSeperator(),
               Text(comment.content, style: xHighligtedText),
               ReUseAbleSeperator(),
               Column(

@@ -78,26 +78,32 @@ class _CaseDetailViewState extends State<CaseDetailView> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        RaisedButton(
-                          color: _detailCase.isSolved == true
-                              ? Colors.teal.shade700
-                              : Colors.purple.shade900,
-                          onPressed: () {
-                            casesProvider.caseUpdate(
-                              caseState: CaseState.Solved,
-                            );
-                          },
-                          child: Text(
-                            _detailCase.isSolved != true
-                                ? 'Solved'
-                                : 'Not Solved',
-                            style: xMidSizedText.copyWith(
-                              color: Colors.white,
-                            ),
-                          ),
-                        ),
                         if (_autUser != null)
-                          if (_detailCase.isApproved && _autUser.isAuthority)
+                          if (_detailCase.isApproved &&
+                              (_autUser.isAuthority == true ||
+                                  _autUser.isStaff == true))
+                            RaisedButton(
+                              color: _detailCase.isSolved == true
+                                  ? Colors.teal.shade700
+                                  : Colors.purple.shade900,
+                              onPressed: () {
+                                casesProvider.caseUpdate(
+                                  caseState: CaseState.Solved,
+                                );
+                              },
+                              child: Text(
+                                _detailCase.isSolved != true
+                                    ? 'Solved'
+                                    : 'Not Solved',
+                                style: xMidSizedText.copyWith(
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                        if (_autUser != null)
+                          if (_detailCase.isApproved &&
+                              (_autUser.isAuthority == true ||
+                                  _autUser.isStaff == true))
                             RaisedButton(
                               color: Colors.yellow.shade900,
                               onPressed: () {
@@ -129,35 +135,37 @@ class _CaseDetailViewState extends State<CaseDetailView> {
                                 ),
                               ),
                             ),
-                        _detailCase.isApproved == false
-                            ? RaisedButton(
-                                color: Colors.green.shade600,
-                                onPressed: () {
-                                  casesProvider.caseUpdate(
-                                    caseState: CaseState.Approve,
-                                  );
-                                },
-                                child: Text(
-                                  'Approve',
-                                  style: xMidSizedText.copyWith(
-                                    color: Colors.white,
+                        if (_autUser.isAuthority == true ||
+                            _autUser.isStaff == true)
+                          _detailCase.isApproved == false
+                              ? RaisedButton(
+                                  color: Colors.green.shade600,
+                                  onPressed: () {
+                                    casesProvider.caseUpdate(
+                                      caseState: CaseState.Approve,
+                                    );
+                                  },
+                                  child: Text(
+                                    'Approve',
+                                    style: xMidSizedText.copyWith(
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                )
+                              : RaisedButton(
+                                  color: Colors.red.shade600,
+                                  onPressed: () {
+                                    casesProvider.caseUpdate(
+                                      caseState: CaseState.Approve,
+                                    );
+                                  },
+                                  child: Text(
+                                    'Dismiss',
+                                    style: xMidSizedText.copyWith(
+                                      color: Colors.white,
+                                    ),
                                   ),
                                 ),
-                              )
-                            : RaisedButton(
-                                color: Colors.red.shade600,
-                                onPressed: () {
-                                  casesProvider.caseUpdate(
-                                    caseState: CaseState.Approve,
-                                  );
-                                },
-                                child: Text(
-                                  'Dismiss',
-                                  style: xMidSizedText.copyWith(
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ),
                       ],
                     )
                   ],

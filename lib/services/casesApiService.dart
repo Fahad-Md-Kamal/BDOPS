@@ -23,6 +23,7 @@ class CasesApiService {
       '$baseUrl/case/?is_solved=$isSolved&is_approved=$isApproved',
     );
   }
+  // ?is_solved=true&is_approved=false
 
   Future<http_dio.Response> getACases({
     int caseId,

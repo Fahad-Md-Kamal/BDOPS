@@ -50,10 +50,11 @@ class CasesProvider with ChangeNotifier {
   }) async {
     // try {
     var response = await CasesApiService().getAllCases(
-        limit: limit,
-        offset: offset,
-        isSolved: isSolved,
-        isApproved: isApproved);
+      limit: limit,
+      offset: offset,
+      isSolved: isSolved,
+      isApproved: isApproved,
+    );
     _setPagination(Pagination.fromJson(response.data));
     for (var obj in response.data['results']) {
       _setCasesList(CaseDetail.fromJson(obj));
