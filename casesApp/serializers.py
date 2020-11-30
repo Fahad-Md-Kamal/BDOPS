@@ -40,14 +40,19 @@ class ImageCheckerSerializer(serializers.ModelSerializer):
         # check the image
         img_grey = cv2.cvtColor(converted_colored_image, cv2.COLOR_BGR2GRAY)
         larva = CASCADE_TRAINED_DATA.detectMultiScale(img_grey, 1.01, 7)
-        if larva:
-            for (x, y, w, h) in larva:
-                image = cv2.rectangle(converted_colored_image,
-                                      (x, y), (x+w, y+h), (255, 0, 0), 2)
-            # convert the image from the array
-            detected_img = Image.fromarray(image)
-        else:
-            detected_img = Image.fromarray(converted_colored_image)
+        for (x, y, w, h) in larva:
+            image = cv2.rectangle(converted_colored_image,
+                                  (x, y), (x+w, y+h), (255, 0, 0), 2)
+        # convert the image from the array
+        detected_img = Image.fromarray(image)
+        # if larva:
+        #     for (x, y, w, h) in larva:
+        #         image = cv2.rectangle(converted_colored_image,
+        #                               (x, y), (x+w, y+h), (255, 0, 0), 2)
+        #     # convert the image from the array
+        #     detected_img = Image.fromarray(image)
+        # else:
+        #     detected_img = Image.fromarray(converted_colored_image)
 
         # # Save image
         buffer = BytesIO()
