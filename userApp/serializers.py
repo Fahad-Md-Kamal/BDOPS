@@ -1,6 +1,6 @@
 
 from rest_framework import serializers
-from .models import User
+from .models import User, user_manager
 
 
 class UserAdminDetailSerializers(serializers.HyperlinkedModelSerializer):
@@ -64,7 +64,9 @@ class UserCreateSerializer(UserAdminDetailSerializers):
                   'password')
 
     def create(self, validated_data):
+        # user = User.objects.create_user()
         user = User(**validated_data)
+        user.is_general_user = True
         user.set_password(validated_data['password'])
         user.save()
         return user

@@ -17,7 +17,8 @@ class UserManager(BaseUserManager):
         if len(password) < 6:
             raise ValueError(_('Password cannot be less than 4 charector'))
         # TODO: Validate Mixed type password
-        user = self.model(email=self.normalize_email(email), **kwargs)
+        user = self.model(email=self.normalize_email(email) ** kwargs)
+        user.is_general_user = True
         user.set_password(password)
         user.save(using=self._db)
 

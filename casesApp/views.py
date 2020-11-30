@@ -26,7 +26,7 @@ class CaseCreateListApiView(generics.ListCreateAPIView):
     # permission_classes = [IsAuthenticatedOrReadOnly]
     filter_backends = [DjangoFilterBackend, SearchFilter]
     search_fields = ['id']
-    filterset_fields = ['is_solved']
+    filterset_fields = ['is_solved', 'is_approved']
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)

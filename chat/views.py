@@ -5,7 +5,9 @@ User = get_user_model()
 
 
 def index(request):
-    return render(request, 'chat/index.html')
+    context = {}
+    context["users"] = User.objects.all()
+    return render(request, 'chat/index.html', context=context)
 
 
 def room(request, my_id, room_user_id, token):
