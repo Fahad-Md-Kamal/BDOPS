@@ -1,6 +1,6 @@
 # Bangladesh Dengue Outbreak Prevention Surveillance System (B-DOPS)
 
-### **RESTful API **- **Django Rest Framewok**
+### **RESTful API**- **Django Rest Framewok**
 ![API](https://user-images.githubusercontent.com/34704464/100951259-6989a080-3538-11eb-985b-7877a4a9de3c.png)
 
 
