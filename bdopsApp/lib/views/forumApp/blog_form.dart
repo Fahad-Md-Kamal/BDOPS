@@ -1,0 +1,187 @@
+import 'dart:io';
+
+import 'package:bdopsApp/models/blog_data.dart';
+import 'package:bdopsApp/providers/forum_provider.dart';
+import 'package:bdopsApp/shared/const.dart';
+import 'package:bdopsApp/widgets/rounded_button.dart';
+import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:provider/provider.dart';
+
+import 'blog_detail.dart';
+
+class BlogPostCreateView extends StatefulWidget {
+  static const viewName = 'BlogPostCreateView';
+
+  @override
+  _BlogPostCreateViewState createState() => _BlogPostCreateViewState();
+}
+
+class _BlogPostCreateViewState extends State<BlogPostCreateView> {
+  BlogPost _blogPost = BlogPost();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
+  final picker = ImagePicker();
+
+  File _image;
+
+  void _getImage() async {
+    final pickedFile = await picker.getImage(source: ImageSource.gallery);
+    setState(() {
+      _image = File(pickedFile.path);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        elevation: 10,
+        title: Text('Share Thought'),
+        centerTitle: true,
+      ),
+      body: SingleChildScrollView(
+        child: Container(
+          margin: EdgeInsets.symmetric(horizontal: 10.0, vertical: 50.0),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                TextFormField(
+                  autofocus: true,
+                  decoration: InputDecoration(
+                    labelText: '* Blog Title',
+                  ),
+                  validator: (value) {
+                    if (value.isEmpty) {
+                      return 'Blog Title is Required';
+                    } else if (value.length > 100) {
+                      return 'Title must be within 100 character';
+                    }
+                  },
+                  onSaved: (value) {
+                    _blogPost.title = value;
+                  },
+                ),
+                SizedBox(height: 20.0),
+                TextFormField(
+                  keyboardType: TextInputType.multiline,
+                  maxLines: null,
+                  decoration: InputDecoration(
+                    hintText: '(Post)',
+                  ),
+                  validator: (value) {
+                    if (value.length > 600) {
+                      return 'Content must be within 600 characters';
+                    }
+                    _blogPost.content = value;
+                    if (_blogPost.content == null && _image == null) {
+                      return 'Blog content or Image is Required';
+                    }
+                  },
+                  onSaved: (value) {
+                    _blogPost.content = value;
+                  },
+                ),
+                Column(
+                  children: [
+                    SizedBox(height: 10.0),
+                    _image == null
+                        ? RaisedButton.icon(
+                            onPressed: _getImage,
+                            icon: Icon(
+                              Icons.image,
+                              color: Colors.white,
+                            ),
+                            label: Text(
+                              'Attach Image',
+                              style: xAppBardTitle.copyWith(
+                                color: Colors.white,
+                                fontSize: 18.0,
+                              ),
+                            ),
+                            color: Colors.teal.shade600,
+                          )
+                        : RaisedButton.icon(
+                            onPressed: () {
+                              setState(() {
+                                _image = null;
+                              });
+                            },
+                            icon: Icon(
+                              Icons.cancel,
+                              color: Colors.white,
+                            ),
+                            label: Text(
+                              'Remove Image',
+                              style: xAppBardTitle.copyWith(
+                                color: Colors.white,
+                                fontSize: 18.0,
+                              ),
+                            ),
+                            color: Colors.orange.shade500,
+                          ),
+                    SizedBox(height: 10.0),
+                    _image == null
+                        ? Container(
+                            alignment: Alignment.center,
+                            child: Icon(Icons.image,
+                                size: 100, color: Colors.grey.shade300),
+                          )
+                        : Center(
+                            child: Image(
+                              image: FileImage(_image),
+                            ),
+                          )
+                  ],
+                ),
+                SizedBox(height: 50.0),
+                Consumer<ForumProvider>(
+                  builder: (_, providerFunction, __) {
+                    return ReUseableRoundedButton(
+                      buttonText: 'Submit',
+                      onPressed: () async {
+                        bool result;
+
+                        if (!_formKey.currentState.validate()) {
+                          return;
+                        }
+                        _formKey.currentState.save();
+                        result = await providerFunction.createABlogPost(
+                          _blogPost,
+                          _image,
+                        );
+                        if (result == true) {
+                          setState(() {
+                            _image = null;
+                          });
+                        }
+                        Fluttertoast.showToast(
+                          msg: result == true ? 'Success' : 'Failed',
+                          toastLength: Toast.LENGTH_SHORT,
+                          gravity: ToastGravity.BOTTOM,
+                          timeInSecForIosWeb: 2,
+                          backgroundColor: result == true
+                              ? Colors.green.shade700
+                              : Colors.red.shade700,
+                          textColor: Colors.white,
+                          fontSize: 16.0,
+                        );
+                        Navigator.pushReplacementNamed(
+                          context,
+                          BlogPostDetailView.viewName,
+                        );
+                      },
+                    );
+                  },
+                )
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
