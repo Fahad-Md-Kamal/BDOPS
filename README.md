@@ -1,8 +1,7 @@
-# Bangladesh Dengue Outbreak Prevention Survillance System B-DOPS
+# Bangladesh Dengue Outbreak Prevention Surveillance System (B-DOPS)
 
-## RESTful API ---> DJANGO REST FRAMEWORK
-![img](https://www.django-rest-framework.org/img/logo.png)
+### **RESTful API **- **Django Rest Framewok**
+![BDOPS-API](https://imgur.com/eK7LXXY)
 
-
-## Client (Mobile) API ---> Flutter Mobile Application (.apk)
-![img](https://imgur.com/kczP87l)
+### **Android App** - **Flutter**
+![Flutter App](https://imgur.com/flXWf61)
