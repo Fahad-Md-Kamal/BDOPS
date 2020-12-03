@@ -4,24 +4,37 @@
 ![API](https://user-images.githubusercontent.com/34704464/100951259-6989a080-3538-11eb-985b-7877a4a9de3c.png)
 
 
+
 _**Steps to start the app:**_
 **Step:1::** create virtual environment:
+
 `python -m venv env`
+
 activate the environment according to the OS instruction
 
 
-**Step:2::** Make database migrations and apply migrations:
+**Step:2::** Install dependencies:
+
+`pip install -r requirements.txt`
+
+
+**Step:3::** Make database migrations and apply migrations:
+
 `python manage.py makemigrations`
+
 `python manage.py migrate`
 
-Step:3:: Create a superuser:
+
+**Step:4::** Create a superuser:
+
 `python manage.py createsuperuser`
 
-Step:4:: Start the server:
+
+**Step:5::** Start the server:
+
 `python manage.py runserver 0.0.0.0:8000`
 
 This will start the API so that Client App can use the local ip address to connect with the API.
-
 
 
 **API Gate ways:**
