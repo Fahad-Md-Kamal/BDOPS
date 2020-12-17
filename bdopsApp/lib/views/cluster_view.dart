@@ -15,7 +15,7 @@ class ClusterView extends StatefulWidget {
 
 class _ClusterViewState extends State<ClusterView> {
   Completer<GoogleMapController> _controller = Completer();
-  MapType _currentMapType = MapType.normal;
+  MapType _currentMapType = MapType.hybrid;
   final Set<Marker> _markers = {};
   final Set<Circle> _circles = {};
 
@@ -30,13 +30,13 @@ class _ClusterViewState extends State<ClusterView> {
 
   @override
   void initState() {
-    super.initState();
     Future.microtask(() => context.read<CasesProvider>().emptydata());
     Future.microtask(() => context.read<CasesProvider>().fetchAllCases(
           isSolved: false,
           isApproved: true,
         ));
     // _createMarker(MapUtility.initialPosition.target);
+    super.initState();
   }
 
   @override

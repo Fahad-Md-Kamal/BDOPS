@@ -17,13 +17,15 @@
         <div class="row">
             <div class="col-sm-10 col-xl-6 offset-sm-1 offset-xl-3 mt-3">
 
-                <h5>{{me.username}}'s Chat With {{other_user.username}}</h5>
+                <h5 class="text-center">{{me.username}}'s Chat With {% firstof other_user.username other_user.email %}
+                </h5>
                 <div id="chat-log" class="chat-log"></div>
 
             </div>
 
             <div class="input-group mt-5">
-                <input class="form-control block" id="chat-message-input" type="text" placeholder="Type your message here..">
+                <input class="form-control block" id="chat-message-input" type="text"
+                    placeholder="Type your message here..">
                 <div class="input-group-prepend">
                     <input class="btn btn-success submit-button form-control" id="chat-message-submit" type="button"
                         value="Send">
