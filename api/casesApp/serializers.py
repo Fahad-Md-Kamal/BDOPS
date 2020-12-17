@@ -25,7 +25,6 @@ class ImageCheckerSerializer(serializers.ModelSerializer):
                   'updated_on',
                   'user',)
 
-    # TODO: if there is checked image send result else send original image
     def create(self, validated_data):
 
         request = self.context.get('request')
@@ -39,22 +38,19 @@ class ImageCheckerSerializer(serializers.ModelSerializer):
 
         # check the image
         img_grey = cv2.cvtColor(converted_colored_image, cv2.COLOR_BGR2GRAY)
+        # get detected points
         larva = CASCADE_TRAINED_DATA.detectMultiScale(img_grey, 1.01, 7)
-        for (x, y, w, h) in larva:
-            image = cv2.rectangle(converted_colored_image,
-                                  (x, y), (x+w, y+h), (255, 0, 0), 2)
-        # convert the image from the array
-        detected_img = Image.fromarray(image)
-        # if larva:
-        #     for (x, y, w, h) in larva:
-        #         image = cv2.rectangle(converted_colored_image,
-        #                               (x, y), (x+w, y+h), (255, 0, 0), 2)
-        #     # convert the image from the array
-        #     detected_img = Image.fromarray(image)
-        # else:
-        #     detected_img = Image.fromarray(converted_colored_image)
 
-        # # Save image
+        if len(larva) > 0:
+            for (x, y, w, h) in larva:
+                image = cv2.rectangle(converted_colored_image,
+                                      (x, y), (x+w, y+h), (255, 0, 0), 2)
+            # convert the image from the array
+            detected_img = Image.fromarray(image)
+        else:
+            detected_img = pil_img
+
+        # Save image
         buffer = BytesIO()
         detected_img.save(buffer, format='jpeg')
         img_file = InMemoryUploadedFile(buffer,
