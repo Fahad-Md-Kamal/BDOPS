@@ -73,6 +73,7 @@ This will start the API so that Client App can use the local ip address to conne
 
 
 ### **Android App** - **Flutter**
+![2020-12-17_18-39](https://user-images.githubusercontent.com/34704464/102489144-46fa9a00-4097-11eb-89be-602ca48aa69a.png)
 ![2020-11-30_18-58](https://user-images.githubusercontent.com/34704464/100953900-b328ba00-353d-11eb-9906-2fb1170314be.png)
 ![2020-11-30_19-00_2](https://user-images.githubusercontent.com/34704464/100953908-b6bc4100-353d-11eb-8553-2d893458e8bd.png)
 
