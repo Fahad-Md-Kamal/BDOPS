@@ -83,7 +83,7 @@ class _BlogPostUpdateViewState extends State<BlogPostUpdateView> {
                               } else if (value.length > 100) {
                                 return 'Title must be within 100 character';
                               }
-                              return '';
+                              return null;
                             },
                             onSaved: (value) {
                               _blogPost.title = value;
@@ -104,7 +104,7 @@ class _BlogPostUpdateViewState extends State<BlogPostUpdateView> {
                               if (_blogPost.content == null && _image == null) {
                                 return 'Blog content or Image is Required';
                               }
-                              return '';
+                              return null;
                             },
                             onSaved: (value) {
                               _blogPost.content = value;
