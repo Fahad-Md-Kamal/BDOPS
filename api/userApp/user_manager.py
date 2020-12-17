@@ -16,8 +16,8 @@ class UserManager(BaseUserManager):
             raise ValueError(_('Email and NID no. is required'))
         if len(password) < 6:
             raise ValueError(_('Password cannot be less than 4 charector'))
-        # TODO: Validate Mixed type password
-        user = self.model(email=self.normalize_email(email) ** kwargs)
+        em = self.normalize_email(email)
+        user = self.model(email=em, ** kwargs)
         user.is_general_user = True
         user.set_password(password)
         user.save(using=self._db)

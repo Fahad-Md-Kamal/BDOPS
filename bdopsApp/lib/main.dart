@@ -23,6 +23,7 @@ import 'package:bdopsApp/views/forumApp/blogs_list.dart';
 import 'package:bdopsApp/views/patientTracker/patient_detail.dart';
 import 'package:bdopsApp/views/patientTracker/patinent_form.dart';
 import 'package:bdopsApp/views/patientTracker/patinet_list.dart';
+import 'package:bdopsApp/views/splesh_screen.dart';
 import 'package:bdopsApp/views/userAssignments/assignment_detail.dart';
 import 'package:bdopsApp/views/userAssignments/assignments_list.dart';
 import 'package:bdopsApp/views/users/staff_list.dart';
@@ -73,8 +74,9 @@ class Bdops extends StatelessWidget {
         primaryColor: Colors.teal,
         buttonColor: Colors.orange,
       ),
-      initialRoute: ClusterView.viewName,
+      initialRoute: BdopsSplashView.viewName,
       routes: {
+        BdopsSplashView.viewName: (context) => BdopsSplashView(),
         ClusterView.viewName: (context) => ClusterView(),
         RegisterView.viewName: (context) => RegisterView(),
         LoginView.viewName: (context) => LoginView(),
