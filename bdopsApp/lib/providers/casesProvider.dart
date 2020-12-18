@@ -48,22 +48,22 @@ class CasesProvider with ChangeNotifier {
     bool isSolved,
     bool isApproved,
   }) async {
-    // try {
-    var response = await CasesApiService().getAllCases(
-      limit: limit,
-      offset: offset,
-      isSolved: isSolved,
-      isApproved: isApproved,
-    );
-    _setPagination(Pagination.fromJson(response.data));
-    for (var obj in response.data['results']) {
-      _setCasesList(CaseDetail.fromJson(obj));
+    try {
+      var response = await CasesApiService().getAllCases(
+        limit: limit,
+        offset: offset,
+        isSolved: isSolved,
+        isApproved: isApproved,
+      );
+      _setPagination(Pagination.fromJson(response.data));
+      for (var obj in response.data['results']) {
+        _setCasesList(CaseDetail.fromJson(obj));
+      }
+      return true;
+    } on DioError catch (e) {
+      _setMessage(e.error);
+      return false;
     }
-    return true;
-    // } on DioError catch (e) {
-    //   _setMessage(e.error);
-    //   return false;
-    // }
   }
 
   // GET: get single single case
