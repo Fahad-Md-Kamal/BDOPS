@@ -8,6 +8,7 @@ class PatientTrackerProvider with ChangeNotifier {
   Pagination _pagination = Pagination();
   PatientInfo _patientInfo = PatientInfo();
   List<PatientInfo> _patientInfoList = [];
+  List<WarnedAreas> _warnedAreasList = [];
   String _message;
 
   Future<bool> fetchPatientList({
@@ -70,6 +71,27 @@ class PatientTrackerProvider with ChangeNotifier {
     return true;
   }
 
+  Future<bool> fetchWarnedAreaList({
+    int limit,
+    int offset,
+  }) async {
+    try {
+      var response = await PatientTrackingApiService().getWarnedAreaList(
+        limit: limit,
+        offset: offset,
+      );
+      _setPagination(Pagination.fromJson(response.data));
+
+      for (var item in response.data['results']) {
+        _setWarnedAreaList(WarnedAreas.fromJson(item));
+      }
+      return true;
+    } on DioError catch (_) {
+      _setMessage('Sorry, Could not complete the action');
+      return false;
+    }
+  }
+
   Future<bool> deletePatinet({
     @required int patientId,
   }) async {
@@ -94,6 +116,11 @@ class PatientTrackerProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  void _setWarnedAreaList(value) {
+    _warnedAreasList.add(value);
+    notifyListeners();
+  }
+
   void _setPagination(value) {
     _pagination = value;
     notifyListeners();
@@ -101,6 +128,7 @@ class PatientTrackerProvider with ChangeNotifier {
 
   void emptydata() {
     _patientInfoList = [];
+    _warnedAreasList = [];
     notifyListeners();
   }
 
@@ -116,6 +144,7 @@ class PatientTrackerProvider with ChangeNotifier {
 
   Pagination get getPagination => _pagination;
   List<PatientInfo> get getPatientList => _patientInfoList;
+  List<WarnedAreas> get getWarnedAreaList => _warnedAreasList;
   PatientInfo get getPatientDetail => _patientInfo;
   String get getMessage => _message;
 }

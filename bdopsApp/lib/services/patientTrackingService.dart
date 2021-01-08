@@ -92,4 +92,16 @@ class PatientTrackingApiService {
       ),
     );
   }
+
+  Future getWarnedAreaList({
+    int limit,
+    int offset,
+  }) async {
+    return await _dio.get(
+      '$baseUrl/patient/warned-area/list/?limit=$limit&offset=$offset',
+      options: http_dio.Options(
+        responseType: http_dio.ResponseType.json,
+      ),
+    );
+  }
 }

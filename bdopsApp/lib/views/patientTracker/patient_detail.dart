@@ -49,7 +49,7 @@ class _PatientDetailViewState extends State<PatientDetailView> {
         var latLang = LatLng(area.lat, area.lng);
 
         _markers.add(
-          MapUtility().createPatientMarker(
+          MapUtility().createWarnedAreaMarker(
             warnedAreas: area,
             patinetName: patientDetail.name,
             onTap: () {

@@ -8,7 +8,7 @@ class MapUtility {
 
   static final CameraPosition initialPosition = CameraPosition(
     target: LatLng(23.6493249, 90.4830689),
-    zoom: 10.0,
+    zoom: 13.0,
   );
 
   Marker createMarker({
@@ -37,17 +37,18 @@ class MapUtility {
     );
   }
 
-  Marker createPatientMarker({
+  Marker createWarnedAreaMarker({
     @required WarnedAreas warnedAreas,
-    @required String patinetName,
+    String patinetName,
     Function onTap,
   }) {
     return Marker(
+      alpha: .5,
       markerId: MarkerId(warnedAreas.id.toString()),
       position: LatLng(warnedAreas.lat, warnedAreas.lng),
       infoWindow: InfoWindow(
         title: 'Posted on: ${warnedAreas.postedOn}',
-        snippet: 'Patient Name: $patinetName',
+        snippet: patinetName == null ? '' : 'Patient Name: $patinetName',
       ),
       onTap: onTap,
     );
