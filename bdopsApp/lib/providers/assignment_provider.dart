@@ -2,6 +2,7 @@ import 'package:bdopsApp/models/assignment.dart';
 import 'package:bdopsApp/models/pagination.dart';
 import 'package:bdopsApp/models/task.dart';
 import 'package:bdopsApp/services/assignment_api_services.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 
 class AssignmentProvider with ChangeNotifier {
@@ -26,8 +27,8 @@ class AssignmentProvider with ChangeNotifier {
         _setAssignmentList(Assignment.fromJson(assignment));
       }
       return true;
-    } catch (e) {
-      _setErrorMessage('Could not fetch assignments due to $e type error');
+    } on DioError catch (_) {
+      _setErrorMessage('Could not perform the action');
       return false;
     }
   }
@@ -37,10 +38,8 @@ class AssignmentProvider with ChangeNotifier {
       var response = await AssignmentApiService().createAssignment(assignment);
       _addToAssignmentList(Assignment.fromJson(response.data));
       return true;
-    } catch (e) {
-      String error = 'Could Not Create Assignment: Error Code: $e';
-      _setErrorMessage(error);
-      print(error);
+    } on DioError catch (_) {
+      _setErrorMessage('Could not perform the action');
       return false;
     }
   }
@@ -54,10 +53,8 @@ class AssignmentProvider with ChangeNotifier {
       );
       _setDetailAssignment(Assignment.fromJson(response.data));
       return true;
-    } catch (e) {
-      String error = 'Could Not Fetch Assignment Detail: Error Code: $e';
-      _setErrorMessage(error);
-      print(error);
+    } on DioError catch (_) {
+      _setErrorMessage('Could not perform the action');
       return false;
     }
   }
@@ -73,9 +70,8 @@ class AssignmentProvider with ChangeNotifier {
       );
       _setDetailAssignment(Assignment.fromJson(response.data));
       return true;
-    } catch (e) {
-      String msg = 'Couldn\t update assignment because of error: $e';
-      _setErrorMessage(msg);
+    } on DioError catch (_) {
+      _setErrorMessage('Could not perform the action');
       return false;
     }
   }
@@ -89,9 +85,8 @@ class AssignmentProvider with ChangeNotifier {
       );
       _deleteAssignmentFromList(assignmentId);
       return true;
-    } catch (e) {
-      String msg = 'Could not Delete Assignment because of Error';
-      _setErrorMessage(msg);
+    } on DioError catch (_) {
+      _setErrorMessage('Could not perform the action');
       return false;
     }
   }
@@ -101,9 +96,8 @@ class AssignmentProvider with ChangeNotifier {
       var response = await AssignmentApiService().createTask(task: task);
       _addTaskToAssignment(Task.fromJson(response.data));
       return true;
-    } catch (e) {
-      String msg = 'Could not create task because of error $e';
-      _setErrorMessage(msg);
+    } on DioError catch (_) {
+      _setErrorMessage('Could not perform the action');
       return false;
     }
   }
@@ -119,9 +113,8 @@ class AssignmentProvider with ChangeNotifier {
       );
       _updateTask(Task.fromJson(response.data));
       return true;
-    } catch (e) {
-      String msg = 'Could not delete task because of error $e';
-      _setErrorMessage(msg);
+    } on DioError catch (_) {
+      _setErrorMessage('Could not perform the action');
       return false;
     }
   }
@@ -131,9 +124,8 @@ class AssignmentProvider with ChangeNotifier {
       await AssignmentApiService().deleteTask(taskId: taskId);
       _deleteTaskFromList(taskId);
       return true;
-    } catch (e) {
-      String msg = 'Could not delete task because of error $e';
-      _setErrorMessage(msg);
+    } on DioError catch (_) {
+      _setErrorMessage('Could not perform the action');
       return false;
     }
   }

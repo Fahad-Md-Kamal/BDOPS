@@ -3,7 +3,6 @@ import 'package:bdopsApp/models/patientTracking.dart';
 import 'package:bdopsApp/services/patientTrackingService.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class PatientTrackerProvider with ChangeNotifier {
   Pagination _pagination = Pagination();
@@ -15,20 +14,21 @@ class PatientTrackerProvider with ChangeNotifier {
     int limit,
     int offset,
   }) async {
-    // try {
-    var response = await PatientTrackingApiService().getPatientList(
-      limit: limit,
-      offset: offset,
-    );
-    _setPagination(Pagination.fromJson(response.data));
+    try {
+      var response = await PatientTrackingApiService().getPatientList(
+        limit: limit,
+        offset: offset,
+      );
+      _setPagination(Pagination.fromJson(response.data));
 
-    for (var item in response.data['results']) {
-      _setPatientInfoList(PatientInfo.fromJson(item));
+      for (var item in response.data['results']) {
+        _setPatientInfoList(PatientInfo.fromJson(item));
+      }
+      return true;
+    } on DioError catch (_) {
+      _setMessage('Sorry, Could not complete the action');
+      return false;
     }
-    return true;
-    // } on DioError catch (e) {
-    //   return false;
-    // }
   }
 
   Future<bool> createPatientData({
@@ -49,9 +49,8 @@ class PatientTrackerProvider with ChangeNotifier {
           .getPatientDetail(patientId: patientId);
       _setPatientDetail(PatientInfo.fromJson(response.data));
       return true;
-    } on DioError catch (e) {
-      _setMessage(
-          'Sorry, Could not complete the action due to ${e.response.statusCode}');
+    } on DioError catch (_) {
+      _setMessage('Sorry, Could not complete the action');
       return false;
     }
   }
@@ -69,6 +68,20 @@ class PatientTrackerProvider with ChangeNotifier {
 
     _addWarnedArea(WarnedAreas.fromJson(response.data));
     return true;
+  }
+
+  Future<bool> deletePatinet({
+    @required int patientId,
+  }) async {
+    try {
+      await PatientTrackingApiService().removePatientData(patientId: patientId);
+      _setMessage('Patient Information Deleted');
+
+      return true;
+    } on DioError catch (_) {
+      _setMessage('Sorry, Could not complete the action');
+      return false;
+    }
   }
 
   void _setPatientDetail(value) {
@@ -99,23 +112,6 @@ class PatientTrackerProvider with ChangeNotifier {
   void _addWarnedArea(value) {
     _patientInfo.warnedAreas.add(value);
     notifyListeners();
-  }
-
-  void removeWarnedArea(lat, lng) {
-    _patientInfo.warnedAreas.removeWhere(
-      (element) => element.lat == lat && element.lng == lng,
-    );
-    notifyListeners();
-    print(lat);
-    print(lng);
-  }
-
-  MapType onMapTypeToggle(MapType mapType) {
-    // setState(
-    //   () {
-    return mapType == MapType.normal ? MapType.hybrid : MapType.normal;
-    //   },
-    // );
   }
 
   Pagination get getPagination => _pagination;

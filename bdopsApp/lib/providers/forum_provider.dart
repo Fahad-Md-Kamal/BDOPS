@@ -29,7 +29,7 @@ class ForumProvider with ChangeNotifier {
 
       _setMessage('Data loaded successfully');
       return true;
-    } catch (e) {
+    } catch (_) {
       _setMessage('Could not fetch data');
       return false;
     }
@@ -48,7 +48,7 @@ class ForumProvider with ChangeNotifier {
 
       _setMessage('Blog Detail Fetched');
       return true;
-    } catch (e) {
+    } catch (_) {
       _setMessage('Could not fetch data');
       return false;
     }
@@ -64,9 +64,8 @@ class ForumProvider with ChangeNotifier {
       _setBlogDetail(blog);
       _addPostToList(blog);
       return true;
-    } catch (e) {
-      _setMessage('Could not Create Blog post because of $e');
-      print(e);
+    } catch (_) {
+      _setMessage('Could not Create Blog post');
       return false;
     }
   }
@@ -80,9 +79,8 @@ class ForumProvider with ChangeNotifier {
       var post = BlogPost.fromJson(response.data);
       _setBlogDetail(post);
       return true;
-    } catch (e) {
-      _setMessage('Could not Update Blog post because of $e');
-      print(e);
+    } catch (_) {
+      _setMessage('Could not Update Blog post');
       return false;
     }
   }
@@ -93,9 +91,8 @@ class ForumProvider with ChangeNotifier {
       _deletePostFromList(blogId);
       _setMessage('Post Deleted.');
       return true;
-    } catch (e) {
-      _setMessage('Could not Update Blog post because of $e');
-      print(e);
+    } catch (_) {
+      _setMessage('Could not Update Blog post');
       return false;
     }
   }
@@ -122,8 +119,8 @@ class ForumProvider with ChangeNotifier {
       }
 
       return true;
-    } catch (e) {
-      print(e);
+    } catch (_) {
+      _setMessage('Could not add the comment');
       return false;
     }
   }
@@ -133,8 +130,8 @@ class ForumProvider with ChangeNotifier {
       await ForumApiService().deleteComment(commentId);
       _removeCommentFromCommentList(commentId);
       return true;
-    } catch (e) {
-      print(e);
+    } catch (_) {
+      _setMessage('Could not add the comment');
       return false;
     }
   }
@@ -144,8 +141,8 @@ class ForumProvider with ChangeNotifier {
       await ForumApiService().deleteComment(replyId);
       _removeReplyFromCommentList(commentId: commentId, replyId: replyId);
       return true;
-    } catch (e) {
-      print(e);
+    } catch (_) {
+      _setMessage('Could not add the comment');
       return false;
     }
   }

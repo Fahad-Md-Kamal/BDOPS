@@ -25,8 +25,8 @@ class DonationProvider extends ChangeNotifier {
         _setDonationList(Donation.fromJson(donation));
       }
       return true;
-    } on DioError catch (e) {
-      _setMessage(e.error);
+    } on DioError catch (_) {
+      _setMessage("Sorry, Could not complete the action");
       return false;
     }
   }
@@ -46,7 +46,7 @@ class DonationProvider extends ChangeNotifier {
 
       return true;
     } on DioError catch (e) {
-      _setMessage(e.error);
+      _setMessage("Sorry, Could not complete the action");
       return false;
     }
   }
@@ -61,7 +61,7 @@ class DonationProvider extends ChangeNotifier {
       _addToDonationList(Donation.fromJson(response.data));
       return true;
     } on DioError catch (e) {
-      _setMessage(e.error);
+      _setMessage("Sorry, Could not complete the action");
       return false;
     }
   }

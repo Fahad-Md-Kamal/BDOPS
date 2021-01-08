@@ -4,6 +4,8 @@ import 'package:bdopsApp/models/patientTracking.dart';
 import 'package:bdopsApp/providers/patient_track_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/utils/mapUtility.dart';
+import 'package:bdopsApp/views/patientTracker/patinet_list.dart';
+import 'package:bdopsApp/views/userAssignments/task_form.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
@@ -26,31 +28,7 @@ class _PatientDetailViewState extends State<PatientDetailView> {
   final Set<Circle> _circles = {};
   MapType _currentMapType = MapType.normal;
 
-  int _markerNumber = 5;
-
-  void _removeMarker(latLang) {
-    print(latLang);
-
-    // Provider.of<PatientTrackerProvider>(
-    //   context,
-    //   listen: false,
-    // ).removeWarnedArea(latLang);
-  }
-
-  // void _addMarker(LatLng latLng) {
-  //   if (_markerNumber > 0) {
-  //     _markers.add(
-  //       Marker(
-  //         // draggable: true,
-  //         markerId: MarkerId('${_markerNumber -= 1}'),
-  //         position: latLng,
-  //         onTap: () {
-  //           _removeMarker(latLng);
-  //         },
-  //       ),
-  //     );
-  //   }
-  // }
+  int _markerNumber = 0;
 
   void _onMapTypeToggle() {
     setState(
@@ -69,26 +47,51 @@ class _PatientDetailViewState extends State<PatientDetailView> {
       for (var area in patientDetail.warnedAreas) {
         _markerNumber += 1;
         var latLang = LatLng(area.lat, area.lng);
-        // _markers.add(
-        //   MapUtility().createMarker(
-        //     latLng: latLang,
-        //     markerId: patientDetail.id.toString(),
-        //     onTap: () {
-        //       Fluttertoast.showToast(msg: area.lat.toString());
-        //       _removeMarker(latLang);
-        //       provider.removeWarnedArea(area.lat, area.lng);
-        //     },
-        //   ),
-        // );
 
         _markers.add(
           MapUtility().createPatientMarker(
             warnedAreas: area,
+            patinetName: patientDetail.name,
             onTap: () {
-              Fluttertoast.showToast(
-                msg: patientDetail.name,
-                backgroundColor: Colors.green,
-              );
+              // showModalBottomSheet(
+              //   context: context,
+              //   builder: (BuildContext context) => AddTaskForm(),
+              // );
+
+              // BottomSheet();
+
+              // showDialog(
+              //   context: context,
+              //   builder: (context) {
+              //     return AlertDialog(
+              //       title: Text('Choose Action'),
+              //       actions: [
+              //         RaisedButton.icon(
+              //           color: Colors.red.shade800,
+              //           label: Text(
+              //             'Delete Patient',
+              //           ),
+              //           icon: Icon(
+              //             FontAwesomeIcons.trashAlt,
+              //           ),
+              //           onPressed: () {
+              //             Navigator.pop(context);
+              //           },
+              //         ),
+              //         RaisedButton.icon(
+              //           color: Colors.teal.shade800,
+              //           label: Text('Update Patient'),
+              //           icon: Icon(
+              //             FontAwesomeIcons.edit,
+              //           ),
+              //           onPressed: () {
+              //             Navigator.pop(context);
+              //           },
+              //         ),
+              //       ],
+              //     );
+              //   },
+              // );
             },
           ),
         );
@@ -133,9 +136,6 @@ class _PatientDetailViewState extends State<PatientDetailView> {
                                 FontAwesomeIcons.trashAlt,
                               ),
                               onPressed: () {
-                                // Provider.of<ForumProvider>(context,
-                                //         listen: false)
-                                //     .deleteBlogPost(_blogDetail.id);
                                 Navigator.pop(context);
                               },
                             ),
@@ -146,14 +146,6 @@ class _PatientDetailViewState extends State<PatientDetailView> {
                                 FontAwesomeIcons.edit,
                               ),
                               onPressed: () {
-                                // Provider.of<ForumProvider>(
-                                //   context,
-                                //   listen: false,
-                                // ).fetchSingleBlog(_blogDetail.id);
-                                // Navigator.popAndPushNamed(
-                                //   context,
-                                //   BlogPostUpdateView.viewName,
-                                // );
                                 Navigator.pop(context);
                               },
                             ),
@@ -256,19 +248,45 @@ class _PatientDetailViewState extends State<PatientDetailView> {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 5.0),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
+                    // ReUseableRoundedButton(
+                    //   buttonText: 'Submit',
+                    //   onPressed: () {
+                    //     for (var mark in _markers) {
+                    //       patient.warnedAreas.add(
+                    //         new WarnedAreas(
+                    //           lat: mark.position.latitude,
+                    //           lng: mark.position.longitude,
+                    //         ),
+                    //       );
+                    //     }
+                    //   },
+                    // ),
                     ReUseableRoundedButton(
-                      buttonText: 'Submit',
+                      buttonColor: Colors.pink.shade700,
+                      buttonText: 'Delete patient',
                       onPressed: () {
-                        for (var mark in _markers) {
-                          patient.warnedAreas.add(
-                            new WarnedAreas(
-                              lat: mark.position.latitude,
-                              lng: mark.position.longitude,
-                            ),
-                          );
-                        }
+                        patinetTrackerProvider
+                            .deletePatinet(patientId: patientDetail.id)
+                            .then((value) {
+                          if (value == true) {
+                            Fluttertoast.showToast(
+                              msg: patinetTrackerProvider.getMessage,
+                              backgroundColor: Colors.green.shade300,
+                            );
+
+                            Navigator.popAndPushNamed(
+                              context,
+                              PatientListView.viewName,
+                            );
+                          } else {
+                            Fluttertoast.showToast(
+                              msg: patinetTrackerProvider.getMessage,
+                              backgroundColor: Colors.red.shade300,
+                            );
+                          }
+                        });
                       },
                     ),
                   ],

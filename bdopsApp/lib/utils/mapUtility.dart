@@ -38,7 +38,8 @@ class MapUtility {
   }
 
   Marker createPatientMarker({
-    WarnedAreas warnedAreas,
+    @required WarnedAreas warnedAreas,
+    @required String patinetName,
     Function onTap,
   }) {
     return Marker(
@@ -46,7 +47,7 @@ class MapUtility {
       position: LatLng(warnedAreas.lat, warnedAreas.lng),
       infoWindow: InfoWindow(
         title: 'Posted on: ${warnedAreas.postedOn}',
-        // snippet: 'Posted by: ${warnedAreas..email}',
+        snippet: 'Patient Name: $patinetName',
       ),
       onTap: onTap,
     );

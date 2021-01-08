@@ -228,7 +228,8 @@ class AssignmentListTile extends StatelessWidget {
                     'Total Task(s):',
                     style: xMidSizedText,
                   ),
-                  // Total Tasks sent from the backend
+
+                  /// Total Tasks sent from the backend
                   Text(
                     _assignment.totalTasks.toString(),
                     style: xMidSizedText,
@@ -243,7 +244,8 @@ class AssignmentListTile extends StatelessWidget {
                     'Assigned By:',
                     style: xMidSizedText,
                   ),
-                  // Task Created By the backend
+
+                  /// Task Created By the backend
                   Flexible(
                     child: Text(
                       _assignment.createdBy.email,

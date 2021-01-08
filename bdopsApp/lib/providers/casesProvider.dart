@@ -26,8 +26,7 @@ class CasesProvider with ChangeNotifier {
     _setCheckdImage(DetectedImage.fromJson(response.data));
   }
 
-  // POST: Case to Store
-
+  /// POST: Case to Store
   Future<bool> createNewCase({@required CaseDetail caseDetail}) async {
     try {
       var response = await CasesApiService().postNewCase(
@@ -35,9 +34,8 @@ class CasesProvider with ChangeNotifier {
       );
       _addToList(CaseDetail.fromJson(response.data));
       return true;
-    } on DioError catch (e) {
-      _setMessage(
-          "Sorry, Could not complete the action due to ${e.response.statusCode}");
+    } on DioError catch (_) {
+      _setMessage("Sorry, Could not complete the action");
       return false;
     }
   }
@@ -61,9 +59,8 @@ class CasesProvider with ChangeNotifier {
         _setClasterCasesList(CaseDetail.fromJson(obj));
       }
       return true;
-    } on DioError catch (e) {
-      _setMessage(
-          "Sorry, Could not complete the action due to ${e.response.statusCode}");
+    } on DioError catch (_) {
+      _setMessage("Sorry, Could not complete the action");
       return false;
     }
   }
@@ -87,14 +84,13 @@ class CasesProvider with ChangeNotifier {
         _setCasesList(CaseDetail.fromJson(obj));
       }
       return true;
-    } on DioError catch (e) {
-      _setMessage(
-          "Sorry, Could not complete the action due to ${e.response.statusCode}");
+    } on DioError catch (_) {
+      _setMessage("Sorry, Could not complete the action");
       return false;
     }
   }
 
-  // GET: get single single case
+  /// GET: get single single case
   void fetchCaseDetail(int caseId) {
     _setDetailCase(_casesList.firstWhere((x) => x.id == caseId));
   }
@@ -109,9 +105,8 @@ class CasesProvider with ChangeNotifier {
       _updateCase(CaseDetail.fromJson(response.data));
 
       return true;
-    } on DioError catch (e) {
-      _setMessage(
-          "Sorry, Could not complete the action due to ${e.response.statusCode}");
+    } on DioError catch (_) {
+      _setMessage("Sorry, Could not complete the action");
       return false;
     }
   }

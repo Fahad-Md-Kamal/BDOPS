@@ -19,7 +19,7 @@ class UserProvider with ChangeNotifier {
       var response = await UserApiService().getUserDetail(userId);
       _setUserDetail(User.fromJson(response.data));
       return getUserDetail;
-    } catch (e) {
+    } catch (_) {
       _setMessage('Could not Fetch User');
       _setState(ViewState.Idle);
       return null;
@@ -35,7 +35,7 @@ class UserProvider with ChangeNotifier {
       _setUserDetail(User.fromJson(response.data));
 
       return true;
-    } catch (e) {
+    } catch (_) {
       // TODO: Dynamic Error message
       _setMessage('Could not update profile');
       return false;
@@ -68,7 +68,7 @@ class UserProvider with ChangeNotifier {
       }
 
       return true;
-    } catch (e) {
+    } catch (_) {
       //  TODO: Set error message dynamically;
       _setMessage('Could not Fetch data');
       _setState(ViewState.Idle);

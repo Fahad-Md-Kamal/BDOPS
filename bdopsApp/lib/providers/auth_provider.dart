@@ -27,7 +27,6 @@ class AuthProvider with ChangeNotifier {
       }
       return true;
     } on DioError catch (e) {
-      // TODO: Dynamic Error message
       _setMessage('Could not register this moment');
       return false;
     }
@@ -45,7 +44,6 @@ class AuthProvider with ChangeNotifier {
       _setAuthUser(JwtDecoder.decode(_tokens.access)['user_id']);
       return true;
     } on DioError catch (e) {
-      // TODO: set dynamic error message
       _setMessage('Faild to login with the provided credentials');
       return false;
     }
@@ -63,7 +61,6 @@ class AuthProvider with ChangeNotifier {
       _setAuthUser(JwtDecoder.decode(_tokens.access)['user_id']);
       return true;
     } on DioError catch (e) {
-      // TODO: Dynamic Error message
       _setMessage('Could not update profile');
       return false;
     }

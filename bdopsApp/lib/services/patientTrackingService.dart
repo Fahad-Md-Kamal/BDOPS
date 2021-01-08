@@ -51,6 +51,22 @@ class PatientTrackingApiService {
     );
   }
 
+  Future<http_dio.Response> removePatientData({
+    @required int patientId,
+  }) async {
+    final preferences = await SharedPreferences.getInstance();
+
+    return await _dio.delete(
+      '$baseUrl/patient/detail/$patientId/',
+      options: http_dio.Options(
+        responseType: http_dio.ResponseType.json,
+        headers: {
+          'authorization': 'Bearer ${preferences.getString('accessToken')}',
+        },
+      ),
+    );
+  }
+
   Future<http_dio.Response> storeWarnedAreas({
     @required int patientId,
     @required double lat,
