@@ -49,6 +49,18 @@ class UserApiService extends RequestHeader {
     );
   }
 
+  Future<http_dio.Response> refreshToken({refreshToken}) async {
+    return await _dio.post(
+      '$baseUrl/user/token/refresh/',
+      data: {
+        'refresh': refreshToken,
+      },
+      options: http_dio.Options(
+        responseType: http_dio.ResponseType.json,
+      ),
+    );
+  }
+
   Future<http_dio.Response> getAllUsers({
     int limit,
     int offset,

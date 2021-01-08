@@ -69,14 +69,26 @@ class _PatientDetailViewState extends State<PatientDetailView> {
       for (var area in patientDetail.warnedAreas) {
         _markerNumber += 1;
         var latLang = LatLng(area.lat, area.lng);
+        // _markers.add(
+        //   MapUtility().createMarker(
+        //     latLng: latLang,
+        //     markerId: patientDetail.id.toString(),
+        //     onTap: () {
+        //       Fluttertoast.showToast(msg: area.lat.toString());
+        //       _removeMarker(latLang);
+        //       provider.removeWarnedArea(area.lat, area.lng);
+        //     },
+        //   ),
+        // );
+
         _markers.add(
-          MapUtility().createMarker(
-            latLng: latLang,
-            markerId: patientDetail.id.toString(),
+          MapUtility().createPatientMarker(
+            warnedAreas: area,
             onTap: () {
-              // Fluttertoast.showToast(msg: area.lat.toString());
-              _removeMarker(latLang);
-              // provider.removeWarnedArea(area.lat, area.lng);
+              Fluttertoast.showToast(
+                msg: patientDetail.name,
+                backgroundColor: Colors.green,
+              );
             },
           ),
         );

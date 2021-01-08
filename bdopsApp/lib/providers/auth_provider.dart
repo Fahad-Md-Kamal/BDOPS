@@ -3,8 +3,9 @@ import 'package:bdopsApp/models/authData.dart';
 import 'package:bdopsApp/models/user.dart';
 import 'package:bdopsApp/providers/user_provider.dart';
 import 'package:bdopsApp/services/users_api_service.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:jwt_decode_token/jwt_decode_token.dart';
+import 'package:jwt_decoder/jwt_decoder.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 enum ViewState { Busy, Idle }
@@ -25,7 +26,7 @@ class AuthProvider with ChangeNotifier {
         _setMessage('Go to your email to confirm the account');
       }
       return true;
-    } catch (e) {
+    } on DioError catch (e) {
       // TODO: Dynamic Error message
       _setMessage('Could not register this moment');
       return false;
@@ -40,11 +41,10 @@ class AuthProvider with ChangeNotifier {
         email: email,
         password: password,
       );
-      setState(ViewState.Idle);
       _setTokens(AuthTokens.fromJson(response.data));
-      _setAuthUser();
+      _setAuthUser(JwtDecoder.decode(_tokens.access)['user_id']);
       return true;
-    } catch (e) {
+    } on DioError catch (e) {
       // TODO: set dynamic error message
       _setMessage('Faild to login with the provided credentials');
       return false;
@@ -60,18 +60,45 @@ class AuthProvider with ChangeNotifier {
         user: user,
         image: image,
       );
-      _setAuthUser();
+      _setAuthUser(JwtDecoder.decode(_tokens.access)['user_id']);
       return true;
-    } catch (e) {
+    } on DioError catch (e) {
       // TODO: Dynamic Error message
       _setMessage('Could not update profile');
       return false;
     }
   }
 
-  void _setAuthUser() async {
-    int userId = decodeJwt(_tokens.access)['user_id'];
+  Future<bool> getLoggedinUserData() async {
+    try {
+      SharedPreferences sharedPreferences =
+          await SharedPreferences.getInstance();
+      String refToken = sharedPreferences.getString('refreshToken');
+      if (!JwtDecoder.isExpired(refToken)) {
+        var response = await UserApiService().refreshToken(
+          refreshToken: refToken,
+        );
+        String accessToken = response.data['access'];
+        sharedPreferences.setString('accessToken', accessToken);
+        _setAuthUser(JwtDecoder.decode(accessToken)['user_id']);
+      }
+      return true;
+    } on DioError catch (e) {
+      _setMessage(e.error);
+      return false;
+    }
+  }
+
+  void _setAuthUser(int userId) async {
     _authUser = await UserProvider().fetchSingeUser(userId);
+    notifyListeners();
+  }
+
+  void _setTokens(value) async {
+    _tokens = value;
+    SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
+    sharedPreferences.setString('accessToken', _tokens.access);
+    sharedPreferences.setString('refreshToken', _tokens.refresh);
     notifyListeners();
   }
 
@@ -88,21 +115,9 @@ class AuthProvider with ChangeNotifier {
     return _authUser != null ? true : false;
   }
 
-  void _setTokens(value) async {
-    _tokens = value;
-    SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
-    sharedPreferences.setString('accessToken', _tokens.access);
-    sharedPreferences.setString('refreshToken', _tokens.refresh);
-    notifyListeners();
-  }
+  AuthTokens get getTokens => _tokens;
 
-  AuthTokens get getTokens {
-    return _tokens;
-  }
-
-  User get getAuthUser {
-    return _authUser;
-  }
+  User get getAuthUser => _authUser;
 
   void _setMessage(value) {
     _errorMessage = value;

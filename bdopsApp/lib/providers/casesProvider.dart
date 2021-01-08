@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:bdopsApp/models/CasesModels.dart';
@@ -15,6 +14,7 @@ class CasesProvider with ChangeNotifier {
   String _message;
   DetectedImage _checkedImage;
   List<CaseDetail> _casesList = [];
+  List<CaseDetail> _clasterCasesList = [];
   CaseDetail _caseDetail;
   List<ChartData> _chartDataList = [];
 
@@ -36,7 +36,34 @@ class CasesProvider with ChangeNotifier {
       _addToList(CaseDetail.fromJson(response.data));
       return true;
     } on DioError catch (e) {
-      _setMessage("Sorry, Could not complete the action");
+      _setMessage(
+          "Sorry, Could not complete the action due to ${e.response.statusCode}");
+      return false;
+    }
+  }
+
+  // GET: get all Cases
+  Future<bool> fetchCasesForCluster({
+    int limit,
+    int offset,
+    bool isSolved,
+    bool isApproved,
+  }) async {
+    try {
+      var response = await CasesApiService().getAllCases(
+        limit: limit,
+        offset: offset,
+        isSolved: isSolved,
+        isApproved: isApproved,
+      );
+      _setPagination(Pagination.fromJson(response.data));
+      for (var obj in response.data['results']) {
+        _setClasterCasesList(CaseDetail.fromJson(obj));
+      }
+      return true;
+    } on DioError catch (e) {
+      _setMessage(
+          "Sorry, Could not complete the action due to ${e.response.statusCode}");
       return false;
     }
   }
@@ -61,7 +88,8 @@ class CasesProvider with ChangeNotifier {
       }
       return true;
     } on DioError catch (e) {
-      _setMessage(e.error);
+      _setMessage(
+          "Sorry, Could not complete the action due to ${e.response.statusCode}");
       return false;
     }
   }
@@ -82,22 +110,28 @@ class CasesProvider with ChangeNotifier {
 
       return true;
     } on DioError catch (e) {
-      _setMessage(e.error);
+      _setMessage(
+          "Sorry, Could not complete the action due to ${e.response.statusCode}");
       return false;
     }
   }
 
   Future<bool> fetchChartData() async {
-    if (_chartDataList.isNotEmpty) {
+    try {
+      if (_chartDataList.isNotEmpty) {
+        return false;
+      }
+
+      var response = await CasesApiService().getChartData();
+      Map data = response.data;
+      data.forEach((key, value) {
+        _chartDataList.add(new ChartData(key, value));
+      });
+      return true;
+    } on DioError catch (e) {
+      _setMessage(e.error);
       return false;
     }
-
-    var response = await CasesApiService().getChartData();
-    Map data = response.data;
-    data.forEach((key, value) {
-      _chartDataList.add(new ChartData(key, value));
-    });
-    print(_chartDataList.length);
   }
 
   void _setDetailCase(value) {
@@ -107,6 +141,11 @@ class CasesProvider with ChangeNotifier {
 
   void _setCasesList(value) {
     _casesList.add(value);
+    notifyListeners();
+  }
+
+  void _setClasterCasesList(value) {
+    _clasterCasesList.add(value);
     notifyListeners();
   }
 
@@ -156,6 +195,7 @@ class CasesProvider with ChangeNotifier {
   DetectedImage get getCheckedImageResult => _checkedImage;
   String get getMessage => _message;
   List<CaseDetail> get getCasesList => _casesList;
+  List<CaseDetail> get getClasterCasesList => _clasterCasesList;
   Pagination get getCasesPaginator => _pagination;
   CaseDetail get getDetailCase => _caseDetail;
   List<ChartData> get getChartData => _chartDataList;

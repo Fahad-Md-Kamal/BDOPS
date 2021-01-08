@@ -1,3 +1,5 @@
+import 'package:bdopsApp/models/CasesModels.dart';
+import 'package:bdopsApp/models/patientTracking.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
@@ -6,21 +8,19 @@ class MapUtility {
 
   static final CameraPosition initialPosition = CameraPosition(
     target: LatLng(23.6493249, 90.4830689),
-    zoom: 13.0,
+    zoom: 10.0,
   );
 
-  Marker createMarker(
-      {@required LatLng latLng,
-      @required String markerId,
-      Function onTap,
-      title = '',
-      snippet = ''}) {
+  Marker createMarker({
+    CaseDetail caseItem,
+    Function onTap,
+  }) {
     return Marker(
-      markerId: MarkerId(markerId),
-      position: LatLng(latLng.latitude, latLng.longitude),
+      markerId: MarkerId(caseItem.id.toString()),
+      position: LatLng(caseItem.lat, caseItem.lng),
       infoWindow: InfoWindow(
-        title: title,
-        snippet: snippet,
+        title: 'Posted on: ${caseItem.postedOn}',
+        snippet: 'Posted by: ${caseItem.user.email}',
       ),
       onTap: onTap,
     );
@@ -36,5 +36,30 @@ class MapUtility {
       strokeWidth: 0,
     );
   }
+
+  Marker createPatientMarker({
+    WarnedAreas warnedAreas,
+    Function onTap,
+  }) {
+    return Marker(
+      markerId: MarkerId(warnedAreas.id.toString()),
+      position: LatLng(warnedAreas.lat, warnedAreas.lng),
+      infoWindow: InfoWindow(
+        title: 'Posted on: ${warnedAreas.postedOn}',
+        // snippet: 'Posted by: ${warnedAreas..email}',
+      ),
+      onTap: onTap,
+    );
+  }
+
+  Circle createWarnedAreaCircle(
+      {@required LatLng latLng, @required String circleId, Color circleColor}) {
+    return Circle(
+      circleId: CircleId(circleId),
+      center: LatLng(latLng.latitude, latLng.longitude),
+      fillColor: circleColor,
+      radius: 500,
+      strokeWidth: 0,
+    );
+  }
 }
-//  Color.fromRGBO(255, 0, 0, -80)

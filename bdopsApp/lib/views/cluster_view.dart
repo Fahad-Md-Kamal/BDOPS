@@ -4,6 +4,7 @@ import 'package:bdopsApp/providers/casesProvider.dart';
 import 'package:bdopsApp/shared/sidenav.dart';
 import 'package:bdopsApp/utils/mapUtility.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:provider/provider.dart';
 
@@ -31,7 +32,7 @@ class _ClusterViewState extends State<ClusterView> {
   @override
   void initState() {
     Future.microtask(() => context.read<CasesProvider>().emptydata());
-    Future.microtask(() => context.read<CasesProvider>().fetchAllCases(
+    Future.microtask(() => context.read<CasesProvider>().fetchCasesForCluster(
           isSolved: false,
           isApproved: true,
         ));
@@ -41,14 +42,14 @@ class _ClusterViewState extends State<ClusterView> {
 
   @override
   Widget build(BuildContext context) {
-    var casesList = Provider.of<CasesProvider>(context).getCasesList;
+    var casesList = Provider.of<CasesProvider>(context).getClasterCasesList;
     for (var caseItem in casesList) {
       var latLang = LatLng(caseItem.lat, caseItem.lng);
       _markers.add(
-        MapUtility().createMarker(
-          latLng: latLang,
-          markerId: caseItem.id.toString(),
-        ),
+        MapUtility().createMarker(caseItem: caseItem
+            // latLng: latLang,
+            // markerId: caseItem.id.toString(),
+            ),
       );
       _circles.add(
         MapUtility().createCircle(
@@ -91,12 +92,27 @@ class _ClusterViewState extends State<ClusterView> {
             child: Align(
               alignment: Alignment.topRight,
               child: Column(
+                // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   FloatingActionButton(
                     heroTag: 'btn1',
                     backgroundColor: Colors.orange.shade500,
-                    child: Icon(Icons.map, size: 40.00),
+                    child: Icon(Icons.layers, size: 40.00),
                     onPressed: _onMapTypeToggle,
+                  ),
+                  SizedBox(height: 100.0),
+
+                  /// TODO: Switch to see warned areas.
+                  FloatingActionButton(
+                    heroTag: 'btn2',
+                    backgroundColor: Colors.purple.shade900,
+                    child: Icon(Icons.warning, size: 40.00),
+                    onPressed: () {
+                      Fluttertoast.showToast(
+                        msg: 'Please Implement to see the warned areas.',
+                        backgroundColor: Colors.redAccent,
+                      );
+                    },
                   ),
                 ],
               ),

@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'package:bdopsApp/models/patientTracking.dart';
 import 'package:bdopsApp/providers/patient_track_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/utils/mapUtility.dart';
@@ -8,7 +7,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:datetime_picker_formfield/datetime_picker_formfield.dart';

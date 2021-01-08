@@ -18,7 +18,8 @@ class PopUpDialogForm {
       builder: (context) {
         return AlertDialog(
           content: Stack(
-            overflow: Overflow.visible,
+            // overflow: Overflow.visible,
+            clipBehavior: Clip.none,
             children: <Widget>[
               Positioned(
                 right: -40.0,

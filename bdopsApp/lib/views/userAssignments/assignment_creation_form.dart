@@ -3,7 +3,6 @@ import 'package:bdopsApp/models/user.dart';
 import 'package:bdopsApp/providers/assignment_provider.dart';
 import 'package:bdopsApp/providers/user_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
-import 'package:bdopsApp/views/userAssignments/assignments_list.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';

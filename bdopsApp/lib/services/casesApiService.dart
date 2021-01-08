@@ -17,19 +17,14 @@ class CasesApiService {
     bool isSolved,
     bool isApproved,
   }) async {
-    final preferences = await SharedPreferences.getInstance();
-    var token = preferences.getString('accessToken');
     return await _dio.get(
       '$baseUrl/case/?is_solved=$isSolved&is_approved=$isApproved',
     );
   }
-  // ?is_solved=true&is_approved=false
 
   Future<http_dio.Response> getACases({
     int caseId,
   }) async {
-    final preferences = await SharedPreferences.getInstance();
-    var token = preferences.getString('accessToken');
     return await _dio.get(
       '$baseUrl/case/',
     );
@@ -82,8 +77,6 @@ class CasesApiService {
     @required CaseDetail caseObject,
     @required changeState,
   }) async {
-    final preferences = await SharedPreferences.getInstance();
-
     return await _dio.patch(
       '$baseUrl/case/${caseObject.id}/',
       data: {

@@ -50,7 +50,8 @@ class PatientTrackerProvider with ChangeNotifier {
       _setPatientDetail(PatientInfo.fromJson(response.data));
       return true;
     } on DioError catch (e) {
-      _setMessage('Sorry....! \nCould not Fetch data');
+      _setMessage(
+          'Sorry, Could not complete the action due to ${e.response.statusCode}');
       return false;
     }
   }

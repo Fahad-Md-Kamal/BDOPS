@@ -1,8 +1,12 @@
 import 'dart:async';
 
+import 'package:bdopsApp/providers/auth_provider.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:jwt_decoder/jwt_decoder.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class BdopsSplashView extends StatefulWidget {
   static const viewName = 'BdopsSplashView';
@@ -14,9 +18,25 @@ class _BdopsSplashViewState extends State<BdopsSplashView> {
   @override
   void initState() {
     super.initState();
-    Timer(Duration(seconds: 3), () {
-      Navigator.pushReplacementNamed(context, ClusterView.viewName);
-    });
+    Timer(
+      Duration(seconds: 3),
+      () {
+        _getUser();
+      },
+    );
+  }
+
+  void _getUser() async {
+    SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
+    if (sharedPreferences.getString('refreshToken') != null &&
+        !JwtDecoder.isExpired(sharedPreferences.getString('refreshToken'))) {
+      await Provider.of<AuthProvider>(
+        context,
+        listen: false,
+      ).getLoggedinUserData();
+    }
+
+    Navigator.pushReplacementNamed(context, ClusterView.viewName);
   }
 
   @override
