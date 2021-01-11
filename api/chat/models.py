@@ -32,7 +32,7 @@ class Thread(BaseAbstractModel):
 
     def __str__(self) -> str:
         if self.thread_type == 'personal' and self.users.count() == 2:
-            return f'{self.users.first()} and {self.users.last()}'
+            return f'{self.users.first()}-{self.users.last()}'
         return f'{self.name}'
 
 
