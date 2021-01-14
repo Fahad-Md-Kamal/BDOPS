@@ -26,7 +26,7 @@ class AuthProvider with ChangeNotifier {
         _setMessage('Go to your email to confirm the account');
       }
       return true;
-    } on DioError catch (e) {
+    } on DioError catch (_) {
       _setMessage('Could not register this moment');
       return false;
     }
@@ -43,7 +43,7 @@ class AuthProvider with ChangeNotifier {
       _setTokens(AuthTokens.fromJson(response.data));
       _setAuthUser(JwtDecoder.decode(_tokens.access)['user_id']);
       return true;
-    } on DioError catch (e) {
+    } on DioError catch (_) {
       _setMessage('Faild to login with the provided credentials');
       return false;
     }
@@ -60,7 +60,7 @@ class AuthProvider with ChangeNotifier {
       );
       _setAuthUser(JwtDecoder.decode(_tokens.access)['user_id']);
       return true;
-    } on DioError catch (e) {
+    } on DioError catch (_) {
       _setMessage('Could not update profile');
       return false;
     }

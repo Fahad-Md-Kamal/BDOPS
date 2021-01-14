@@ -6,6 +6,7 @@ import 'package:bdopsApp/views/authentication/profile.dart';
 import 'package:bdopsApp/views/authentication/registration.dart';
 import 'package:bdopsApp/views/casesApp/casesChart.dart';
 import 'package:bdopsApp/views/casesApp/casesList.dart';
+import 'package:bdopsApp/views/chat/chat.dart';
 import 'package:bdopsApp/views/chat/specialist_list.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
 import 'package:bdopsApp/views/donation/donation_session_form.dart';
@@ -229,6 +230,16 @@ class AppSideNav extends StatelessWidget {
               onPress: () {
                 Navigator.of(context).pushReplacementNamed(
                   DonationSessionFormView.viewName,
+                );
+              },
+            ),
+            SideNavOption(
+              navName: 'Chat',
+              iconData: FontAwesomeIcons.commentMedical,
+              iconColor: Colors.teal,
+              onPress: () {
+                Navigator.of(context).pushReplacementNamed(
+                  ChatView.viewName,
                 );
               },
             ),

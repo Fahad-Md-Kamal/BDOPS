@@ -1,11 +1,9 @@
 import 'dart:async';
 
-import 'package:bdopsApp/models/patientTracking.dart';
 import 'package:bdopsApp/providers/patient_track_provider.dart';
 import 'package:bdopsApp/shared/const.dart';
 import 'package:bdopsApp/utils/mapUtility.dart';
 import 'package:bdopsApp/views/patientTracker/patinet_list.dart';
-import 'package:bdopsApp/views/userAssignments/task_form.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';

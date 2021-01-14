@@ -10,37 +10,15 @@ User = get_user_model()
 
 class ChatConsumer(WebsocketConsumer):
 
-    def fetch_messages(self, data):
-        messages = Message.objects.filter(thread=self.thread_obj)
-        content = {
-            'command': 'messages',
-            'messages': self.messages_to_json(messages)
-        }
-        self.send_message(content)
-
-    def messages_to_json(self, messages):
-        result = []
-        for message in messages:
-            result.append(self.message_to_json(message))
-        return result
-
-    def message_to_json(self, message):
-        return {
-            'sender_id': message.sender.id,
-            'message': message.message,
-            'timestamp': str(message.posted_on)
-        }
-
     def connect(self):
-
+        print(self.scope)
+        print(self.scope['url_route']['kwargs']['room_name'])
         if(not self.scope['user'] is User):
             my_id = self.scope['user']
             self.me = User.objects.get(id=my_id)
         else:
             self.me = self.scope['user']
 
-        others_id = self.scope['url_route']['kwargs']['user_id']
-        other_user = User.objects.get(id=others_id)
         self.thread_obj = Thread.objects.get_or_create_personal_thread(
             self.me, other_user)
         self.room_name = f'presonal_thread_{self.thread_obj.id}'

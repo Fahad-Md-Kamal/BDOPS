@@ -11,6 +11,7 @@ import 'package:bdopsApp/views/casesApp/caseDetail.dart';
 import 'package:bdopsApp/views/casesApp/caseSubmitForm.dart';
 import 'package:bdopsApp/views/casesApp/casesChart.dart';
 import 'package:bdopsApp/views/casesApp/casesList.dart';
+import 'package:bdopsApp/views/chat/chat.dart';
 import 'package:bdopsApp/views/chat/specialist_chat.dart';
 import 'package:bdopsApp/views/chat/specialist_list.dart';
 import 'package:bdopsApp/views/cluster_view.dart';
@@ -102,6 +103,7 @@ class Bdops extends StatelessWidget {
         PatientListView.viewName: (context) => PatientListView(),
         PatientDetailView.viewName: (context) => PatientDetailView(),
         PatientFormView.viewName: (context) => PatientFormView(),
+        ChatView.viewName: (context) => ChatView(),
       },
     );
   }

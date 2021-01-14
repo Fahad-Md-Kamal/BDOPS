@@ -9,7 +9,11 @@ urlpatterns = [
 
     path('api/', include('chat.api.urls'),),
 
-    #     path('<int:my_id>/<int:room_user_id>/<str:token>/',
-    #          views.room,
-    #          name='room'),
+    path('start-conv/',
+         views.CreateThread.as_view(),
+         name='start-chat'),
+
+    path('<str:room_name>/',
+         views.room,
+         name='room'),
 ]

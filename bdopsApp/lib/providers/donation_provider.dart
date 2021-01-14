@@ -45,7 +45,7 @@ class DonationProvider extends ChangeNotifier {
       _setClientSecret(response.data['client_session']['id']);
 
       return true;
-    } on DioError catch (e) {
+    } on DioError catch (_) {
       _setMessage("Sorry, Could not complete the action");
       return false;
     }
@@ -60,7 +60,7 @@ class DonationProvider extends ChangeNotifier {
 
       _addToDonationList(Donation.fromJson(response.data));
       return true;
-    } on DioError catch (e) {
+    } on DioError catch (_) {
       _setMessage("Sorry, Could not complete the action");
       return false;
     }

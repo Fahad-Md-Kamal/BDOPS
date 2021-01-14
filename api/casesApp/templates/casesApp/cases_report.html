@@ -88,7 +88,8 @@
                 <td>
                     <p>Case No # {{case.id}}</p>
                     <p>Case Status: {% if case.is_solved is True %} <span class="solved"> Sovled </span> {% else %}
-                        <span class="un-solved">un-solved</span> {% endif %} </p>
+                        <span class="un-solved">un-solved</span> {% endif %}
+                    </p>
                     <p>Case Raised on: {{ case.posted_on }}</p>
                 </td>
                 <td>
@@ -100,7 +101,12 @@
                             <p>{{ case.user.username }}</p>
                             <p>{{ case.user.email }}</p>
                         </div>
-                        <img class="user-image" src="{{ case.user.image.path }}" alt="" srcset="">
+
+                        {% comment %}
+                        {% if cases.user.image %}
+                        <img class="user-image" src=" {{ case.user.image.path }}" alt="" srcset="">
+                        {% endif %}
+                        {% endcomment %}
                     </div>
                 </td>
             </tr>
