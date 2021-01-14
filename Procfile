@@ -1,1 +1,1 @@
-web: gunicorn api.config.wsgi --log-file -
+web: gunicorn config.asgi --log-file -
