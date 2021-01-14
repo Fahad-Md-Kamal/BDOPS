@@ -2,7 +2,7 @@
 import os
 import datetime
 import stripe
-
+import django_heroku
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -204,3 +204,5 @@ CHANNEL_LAYERS = {
         "BACKEND": "channels.layers.InMemoryChannelLayer"
     }
 }
+
+django_heroku.settings(locals())
