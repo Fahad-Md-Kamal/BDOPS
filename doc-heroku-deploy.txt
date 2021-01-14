@@ -1,0 +1,10 @@
+-heroku create <nameOfProject>
+-git init
+-git add .
+-git commit -m "commit message"
+-git push heroku master
+-if error
+    -heroku config:set DISABLE_COLLECTSTATIC=1
+-heroku run python manage.py migrate
+-heroku run python manage.py createsuperuser
+-login and check if app works in production

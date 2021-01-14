@@ -2,15 +2,14 @@
 import os
 import datetime
 import stripe
-import django_heroku
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 SECRET_KEY = 'o=uzv7=gi2@yg1$i))6_qz9^h_e!zp@4z*$5p$u(khp67k17lb'
 
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ['bdops.herokuapp.com', '127.0.0.1']
 
 
 INSTALLED_APPS = [
@@ -117,13 +116,6 @@ USE_L10N = True
 
 USE_TZ = True
 
-STATIC_ROOT = os.path.join(BASE_DIR, 'static_files')
-
-STATIC_URL = '/static/'
-STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, 'static_files')
-]
-
 
 AUTH_USER_MODEL = 'userApp.User'
 
@@ -155,8 +147,14 @@ ACCOUNT_EMAIL_REQUIRED = True
 # ACCOUNT_EMAIL_VERIFICATION = 'mandatory' 'optional' | 'none'
 # ACCOUNT_EMAIL_CONFIRMATION_HMAC =True
 
+PROJECT_ROOT = os.path.join(os.path.abspath(__file__))
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media_content')
 MEDIA_URL = '/media_content/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'static')
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, 'static_files')
+]
 
 
 CORS_ORIGIN_ALLOW_ALL = True
@@ -204,5 +202,3 @@ CHANNEL_LAYERS = {
         "BACKEND": "channels.layers.InMemoryChannelLayer"
     }
 }
-
-django_heroku.settings(locals())
