@@ -11,7 +11,7 @@ urlpatterns = [
     path('assignment/', include('userAssignments.urls')),
     path('donation/', include('donation_app.urls')),
     path('chat/', include('chat.urls')),
-    path('case/', include('casesApp.urls', namespace='casesApp')),
+    path('', include('casesApp.urls', namespace='casesApp')),
     path('patient/', include('patientTracking.urls',
                              namespace='patientTracking')),
 
