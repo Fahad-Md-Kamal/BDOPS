@@ -18,7 +18,7 @@ class CasesApiService {
     bool isApproved,
   }) async {
     return await _dio.get(
-      '$baseUrl/case/?is_solved=$isSolved&is_approved=$isApproved',
+      '$baseUrl/?is_solved=$isSolved&is_approved=$isApproved',
     );
   }
 
