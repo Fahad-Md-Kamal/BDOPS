@@ -1,3 +1,11 @@
+-for adding python version
+    -create file runtime.txt
+    -add python version as : python-3.8.5
+
+-for adding adding apt to heroku file run the follwoing command:
+    - heroku buildpacks:add --index 1 heroku-community/apt
+
+
 -heroku create <nameOfProject>
 -git init
 -git add .
@@ -5,6 +13,10 @@
 -git push heroku master
 -if error
     -heroku config:set DISABLE_COLLECTSTATIC=1
+
+-for running bash of heroku:
+    - heroku run bash
+
 -heroku run python manage.py migrate
 -heroku run python manage.py createsuperuser
 -login and check if app works in production
