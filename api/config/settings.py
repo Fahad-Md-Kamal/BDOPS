@@ -2,12 +2,15 @@
 import os
 import datetime
 import stripe
+import django_heroku
+import dj_database_url
+from decouple import Config
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 SECRET_KEY = 'o=uzv7=gi2@yg1$i))6_qz9^h_e!zp@4z*$5p$u(khp67k17lb'
 
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['bdops.herokuapp.com', '127.0.0.1']
 
@@ -86,6 +89,17 @@ DATABASES = {
     }
 }
 
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.postgresql_psycopg2',
+#         'NAME': 'bdops_db',
+#         'USER': 'fk1918g',
+#         'PASSWORD': 'fk171328835',
+#         'HOST': '127.0.0.1',
+#         'PORT': '5432',
+#     }
+# }
+
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -121,9 +135,9 @@ AUTH_USER_MODEL = 'userApp.User'
 
 
 REST_FRAMEWORK = {
-    # 'DEFAULT_PERMISSION_CLASSES': [
-    #     'rest_framework.permissions.AllowAny',
-    # ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.AllowAny',
+    ],
 
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.' +
     'LimitOffsetPagination',
@@ -147,10 +161,11 @@ ACCOUNT_EMAIL_REQUIRED = True
 # ACCOUNT_EMAIL_VERIFICATION = 'mandatory' 'optional' | 'none'
 # ACCOUNT_EMAIL_CONFIRMATION_HMAC =True
 
-PROJECT_ROOT = os.path.join(os.path.abspath(__file__))
+# PROJECT_ROOT = os.path.join(os.path.abspath(__file__))
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media_content')
 MEDIA_URL = '/media_content/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'static')
+
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'static_files')
@@ -202,3 +217,5 @@ CHANNEL_LAYERS = {
         "BACKEND": "channels.layers.InMemoryChannelLayer"
     }
 }
+
+django_heroku.settings(locals())
