@@ -20,3 +20,7 @@
 -heroku run python manage.py migrate
 -heroku run python manage.py createsuperuser
 -login and check if app works in production
+
+
+-Create environment variabel:
+    -heroku config:set <variabel_name>=<value>
