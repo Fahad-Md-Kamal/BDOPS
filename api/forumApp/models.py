@@ -44,14 +44,14 @@ class BlogPost(BaseAbstractModel):
     def total_comments(self):
         return Comment.objects.filter(blog=self.id).count()
 
-    def save(self, *args, **kwargs):
-        super(BlogPost, self).save(*args, **kwargs)
-        if self.content_image:
-            img = Image.open(self.content_image.path)
-            if img.height > 600 or img.width > 450:
-                output_size = (600, 450)
-                img.thumbnail(output_size)
-                img.save(self.content_image.path)
+    # def save(self, *args, **kwargs):
+    #     super(BlogPost, self).save(*args, **kwargs)
+    #     if self.content_image:
+    #         img = Image.open(self.content_image.path)
+    #         if img.height > 600 or img.width > 450:
+    #             output_size = (600, 450)
+    #             img.thumbnail(output_size)
+    #             img.save(self.content_image.path)
 
     def __str__(self):
         return self.title[:20]

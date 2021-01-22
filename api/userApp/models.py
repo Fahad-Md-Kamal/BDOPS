@@ -57,11 +57,26 @@ class User(AbstractBaseUser, PermissionsMixin):
     def updated_on(self):
         return self.update.strftime("%d %B %Y")
 
-    def save(self, *args, **kwargs):
-        super(User, self).save(*args, **kwargs)
-        if self.image:
-            img = Image.open(self.image.path)
-            if img.height > 200 or img.width > 200:
-                output_size = (200, 200)
-                img.thumbnail(output_size)
-                img.save(self.image.path)
+    # def save(self, *args, **kwargs):
+    #     super(User, self).save(*args, **kwargs)
+    #     if self.image:
+    #         img = Image.open(self.image)
+    #         img.thumbnail((200, 200), Image.ANTIALIAS)
+    #         fh = storage.open(self.image.name, 'w')
+    #         format = 'png'
+    #         img.save(fh, format)
+    #         fh.close()
+
+    # def save(self, *args, **kwargs):
+    #     super(User, self).save(*args, **kwargs)
+
+    #     if self.image:
+    #         img = Image.open(self.image)
+    #         if img.height > 200 or img.width > 200:
+    #             output_size = 200, 200
+    #             img.thumbnail(output_size, Image.ANTIALIAS)
+    #             print(f'Width: {img.width}')
+    #             print(f'Height: {img.height}')
+    #             fh = storage.open(self.image.name, 'w')
+    #             img.save(self.image.name, 'png')
+    #             fh.close()

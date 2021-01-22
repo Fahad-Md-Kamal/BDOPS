@@ -27,14 +27,14 @@ class DetectedImage(abstract_model.BaseAbstractModel):
         related_name='checked_images')
     image = models.ImageField(upload_to=FileManager.photo_path)
 
-    def save(self, *args, **kwargs):
-        super(DetectedImage, self).save(*args, **kwargs)
-        if self.image:
-            img = Image.open(self.image.path)
-            if img.height > 600 or img.width > 450:
-                output_size = (600, 450)
-                img.thumbnail(output_size)
-                img.save(self.image.path)
+    # def save(self, *args, **kwargs):
+    #     super(DetectedImage, self).save(*args, **kwargs)
+    #     if self.image:
+    #         img = Image.open(self.image.path)
+    #         if img.height > 600 or img.width > 450:
+    #             output_size = (600, 450)
+    #             img.thumbnail(output_size)
+    #             img.save(self.image.path)
 
     def __str__(self):
         return f'{self.user}\'s checked image on {self.posted_on}'

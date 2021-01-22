@@ -34,6 +34,10 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+    # Cloudinary For handeling Images
+    'cloudinary_storage',
+    'cloudinary',
+
     # Third parties
     'rest_framework',
     'corsheaders',
@@ -162,7 +166,7 @@ ACCOUNT_EMAIL_REQUIRED = True
 # ACCOUNT_EMAIL_CONFIRMATION_HMAC =True
 
 # PROJECT_ROOT = os.path.join(os.path.abspath(__file__))
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media_content')
+# MEDIA_ROOT = os.path.join(BASE_DIR, 'media_content')
 MEDIA_URL = '/media_content/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 
@@ -175,6 +179,12 @@ STATICFILES_DIRS = [
 CORS_ORIGIN_ALLOW_ALL = True
 stripe.api_key = "sk_test_TAgqTCslztROJW34fRSVh7jn00z9wh8vnr"
 
+DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
+CLOUDINARY_STORAGE = {
+    'CLOUD_NAME': 'bdops',
+    'API_KEY': '845924545528226',
+    'API_SECRET': 'XgDNVB82DT88VpXulFb2FcFxmS4'
+}
 
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': datetime.timedelta(days=1),
