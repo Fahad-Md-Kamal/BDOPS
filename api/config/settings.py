@@ -8,7 +8,7 @@ from decouple import Config
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-SECRET_KEY = os.environ.get("SECRET_KEY", "0"),
+SECRET_KEY = os.environ.get("WEB_SECRET_KEY", "0"),
 
 DEBUG = True
 
@@ -190,13 +190,13 @@ STATICFILES_DIRS = [
 
 
 CORS_ORIGIN_ALLOW_ALL = True
-stripe.api_key = "sk_test_TAgqTCslztROJW34fRSVh7jn00z9wh8vnr"
+stripe.api_key = os.environ.get("STRIPE_API_KEY", None)
 
 DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
 CLOUDINARY_STORAGE = {
-    'CLOUD_NAME': 'bdops',
-    'API_KEY': '845924545528226',
-    'API_SECRET': 'XgDNVB82DT88VpXulFb2FcFxmS4'
+    'CLOUD_NAME': os.environ.get("CLOUD_NAME", None),
+    'API_KEY': os.environ.get("CLOUDINARY_API_KEY", None),
+    'API_SECRET': os.environ.get("CLOUDINARY_API_SECRET", None)
 }
 
 SIMPLE_JWT = {
