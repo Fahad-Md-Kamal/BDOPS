@@ -16,7 +16,7 @@ class FileManager:
         basefilename, file_extension = os.path.splitext(filename)
         date = datetime.datetime.today()
         uid = uuid.uuid4()
-        return f'Chekced_Images/{instance.user.email}/{uid}-{date}\
+        return f'Chk_Img/{instance.id}/{str(uid)[:8]}\
             {file_extension}'
 
 

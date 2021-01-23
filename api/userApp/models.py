@@ -16,7 +16,7 @@ class FileManager:
         date = datetime.datetime.today()
         uid = uuid.uuid4()
         if isinstance(instance, User):
-            return f'profile_pic/{instance.email}/{uid}-{date}{file_extension}'
+            return f'profile/{instance.id}/{str(uid)[:8]}{file_extension}'
 
 
 class User(AbstractBaseUser, PermissionsMixin):

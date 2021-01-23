@@ -206,7 +206,7 @@ SIMPLE_JWT = {
     'BLACKLIST_AFTER_ROTATION': True,
 
     'ALGORITHM': 'HS256',
-    'SIGNING_KEY': SECRET_KEY,
+    'SIGNING_KEY': os.environ.get("WEB_SECRET_KEY", "0"),
     'VERIFYING_KEY': None,
     'AUDIENCE': None,
     'ISSUER': None,
