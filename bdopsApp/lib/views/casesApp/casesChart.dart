@@ -89,7 +89,7 @@ class _CasesChartViewState extends State<CasesChartView> {
   }
 
   _launchURL() async {
-    const url = '$baseUrl/case/report/';
+    const url = '$baseUrl/report/';
     if (await canLaunch(url)) {
       await launch(url);
     } else {
