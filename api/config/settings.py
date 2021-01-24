@@ -45,8 +45,6 @@ INSTALLED_APPS = [
     'django_filters',
 
 
-    # TODO: Activate Social Authentication
-
 ]
 
 
@@ -86,14 +84,6 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 
 
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.sqlite3',
-#         'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
-#     }
-# }
-
-
 DATABASES = {
     'default': {
         'ENGINE': os.environ.get("SQL_ENGINE", "django.db.backends.sqlite3"),
@@ -104,18 +94,6 @@ DATABASES = {
         'PORT': os.environ.get("SQL_PORT", "5432"),
     }
 }
-
-
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.postgresql_psycopg2',
-#         'NAME': 'bdops_db',
-#         'USER': 'fk1918g',
-#         'PASSWORD': 'fk171328835',
-#         'HOST': '127.0.0.1',
-#         'PORT': '5432',
-#     }
-# }
 
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -174,12 +152,6 @@ REST_USE_JWT = True
 JWT_AUTH_COOKIE = 'bdops-auth'
 
 ACCOUNT_EMAIL_REQUIRED = True
-# ACCOUNT_AUTHENTICATION_METHOD = 'username_email'
-# ACCOUNT_EMAIL_VERIFICATION = 'mandatory' 'optional' | 'none'
-# ACCOUNT_EMAIL_CONFIRMATION_HMAC =True
-
-# PROJECT_ROOT = os.path.join(os.path.abspath(__file__))
-# MEDIA_ROOT = os.path.join(BASE_DIR, 'media_content')
 MEDIA_URL = '/media_content/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 
@@ -226,14 +198,6 @@ SIMPLE_JWT = {
 }
 
 ASGI_APPLICATION = "config.routing.application"
-# CHANNEL_LAYERS = {
-#     'default': {
-#         'BACKEND': 'channels_redis.core.RedisChannelLayer',
-#         'CONFIG': {
-#             "hosts": [('127.0.0.1', 6379)],
-#         },
-#     },
-# }
 
 CHANNEL_LAYERS = {
     "default": {
