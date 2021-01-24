@@ -18,7 +18,7 @@ class CasesApiService {
     bool isApproved,
   }) async {
     return await _dio.get(
-      '$baseUrl/case/?is_solved=$isSolved&is_approved=$isApproved',
+      '$baseUrl/?is_solved=$isSolved&is_approved=$isApproved',
     );
   }
 
@@ -26,7 +26,7 @@ class CasesApiService {
     int caseId,
   }) async {
     return await _dio.get(
-      '$baseUrl/case/',
+      '$baseUrl/',
     );
   }
 
@@ -39,7 +39,7 @@ class CasesApiService {
       },
     );
     return await _dio.post(
-      '$baseUrl/case/check-image/',
+      '$baseUrl/check-image/',
       data: formData,
       options: http_dio.Options(
         responseType: http_dio.ResponseType.json,
@@ -56,7 +56,7 @@ class CasesApiService {
       {@required CaseDetail caseDetail}) async {
     final preferences = await SharedPreferences.getInstance();
     return await _dio.post(
-      '$baseUrl/case/',
+      '$baseUrl/',
       data: {
         "detected_image": caseDetail.checkedImage.id,
         "lat": caseDetail.lat,
@@ -78,7 +78,7 @@ class CasesApiService {
     @required changeState,
   }) async {
     return await _dio.patch(
-      '$baseUrl/case/${caseObject.id}/',
+      '$baseUrl/${caseObject.id}/',
       data: {
         'is_solved': changeState == CaseState.Solved
             ? !caseObject.isSolved
@@ -97,6 +97,6 @@ class CasesApiService {
   }
 
   Future<http_dio.Response> getChartData() async {
-    return await _dio.get('$baseUrl/case/chart-data/');
+    return await _dio.get('$baseUrl/chart-data/');
   }
 }
