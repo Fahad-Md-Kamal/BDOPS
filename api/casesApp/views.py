@@ -13,6 +13,7 @@ from . import serializers
 
 
 class ImageCheckApiView(generics.CreateAPIView):
+    ''' Responsible for Checking Suspecious Image '''
     queryset = DetectedImage.objects.all()
     serializer_class = serializers.ImageCheckerSerializer
 
@@ -21,6 +22,7 @@ class ImageCheckApiView(generics.CreateAPIView):
 
 
 class CaseCreateListApiView(generics.ListCreateAPIView):
+    '''Responsible for showing cases list or creating case'''
     queryset = RaisedCase.objects.all()
     serializer_class = serializers.CasesSerializer
     # permission_classes = [IsAuthenticatedOrReadOnly]
@@ -33,6 +35,7 @@ class CaseCreateListApiView(generics.ListCreateAPIView):
 
 
 class CaseDetailApiView(generics.RetrieveUpdateDestroyAPIView):
+    ''' Responsible for Retrieving/ Updating / Deleting Cases Detail '''
     queryset = RaisedCase.objects.all()
     serializer_class = serializers.CasesSerializer
 
@@ -41,7 +44,7 @@ class CaseDetailApiView(generics.RetrieveUpdateDestroyAPIView):
 
 
 class CasesChartData(views.APIView):
-
+    ''' Responsible for generating Chart Data Set '''
     def get(self, request, format=None):
         labels = {}
 
@@ -54,6 +57,7 @@ class CasesChartData(views.APIView):
 
 
 def generate_report(request):
+    ''' Will generate PDF file from the html template '''
     template = get_template('casesApp/cases_report.html')
     cases = RaisedCase.objects.filter(is_approved=True)
     today = date.today()

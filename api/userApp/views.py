@@ -10,6 +10,7 @@ User = get_user_model()
 
 
 class UserListAPIView(generics.ListAPIView):
+    ''' Responsible for showing users list '''
     queryset = User.objects.all()
     serializer_class = serializers.UserListSerializer
     permission_classes = [IsAuthenticated]
@@ -22,6 +23,7 @@ class UserListAPIView(generics.ListAPIView):
 
 
 class UserDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
+    ''' Responsible for showing/updating/deleting user's detail '''
     queryset = User.objects.all()
 
     def get_serializer_class(self):
@@ -31,6 +33,7 @@ class UserDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
 
 
 class UserRegisterApiView(generics.CreateAPIView):
+    ''' Responsible for registering new User '''
     queryset = User.objects.all()
     serializer_class = serializers.UserCreateSerializer
 

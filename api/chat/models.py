@@ -8,6 +8,7 @@ User = get_user_model()
 
 
 class Thread(BaseAbstractModel):
+    '''Responsible for storing Message Treades'''
     THREAD_TYPE = (
         ('personal', 'Personal'),
         ('group', 'Group')
@@ -37,6 +38,7 @@ class Thread(BaseAbstractModel):
 
 
 class Message(BaseAbstractModel):
+    ''' Responsible for storing Chat Messages '''
     thread = models.ForeignKey(Thread, on_delete=models.CASCADE)
     sender = models.ForeignKey(User, on_delete=models.CASCADE)
     message = models.TextField(blank=False, null=False)

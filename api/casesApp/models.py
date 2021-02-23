@@ -10,7 +10,7 @@ User = get_user_model()
 
 
 class FileManager:
-
+    ''' Will manage Image files and photos '''
     @staticmethod
     def photo_path(instance, filename):
         basefilename, file_extension = os.path.splitext(filename)
@@ -21,6 +21,7 @@ class FileManager:
 
 
 class DetectedImage(abstract_model.BaseAbstractModel):
+    ''' Responsible for Storing Detected Image file '''
     user = models.ForeignKey(
         User,
         on_delete=models.DO_NOTHING,
@@ -39,10 +40,9 @@ class DetectedImage(abstract_model.BaseAbstractModel):
     def __str__(self):
         return f'{self.user}\'s checked image on {self.posted_on}'
 
-# 23.6493543,90.4830464
-
 
 class RaisedCase(abstract_model.BaseAbstractModel):
+    ''' Responsible for storing Raised cases information '''
     user = models.ForeignKey(User,
                              on_delete=models.DO_NOTHING,
                              related_name='issue_raiser')

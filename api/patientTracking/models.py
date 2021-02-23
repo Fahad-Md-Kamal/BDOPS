@@ -6,6 +6,7 @@ User = get_user_model()
 
 
 class PatientInfo(abstract_model.BaseAbstractModel):
+    ''' Responsible for Storing Patinet Information '''
     name = models.CharField(max_length=100)
     date_of_birth = models.DateTimeField(null=True, blank=True)
     identified_positive = models.BooleanField(
@@ -22,6 +23,7 @@ class PatientInfo(abstract_model.BaseAbstractModel):
 
 
 class WarnedArea(abstract_model.BaseAbstractModel):
+    ''' Responsible for Storing Warned Areas Data'''
     patient = models.ForeignKey(PatientInfo,
                                 on_delete=models.CASCADE,
                                 related_name='warned_areas')

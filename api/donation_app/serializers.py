@@ -5,7 +5,7 @@ from .models import Donation
 
 
 class DonationSessionSerializer(serializers.ModelSerializer):
-
+    ''' Responsible for creating session for Stripe Donation '''
     client_session = serializers.SerializerMethodField()
 
     class Meta:
@@ -42,6 +42,7 @@ class DonationSessionSerializer(serializers.ModelSerializer):
 
 
 class DonationDetailSerializer(serializers.ModelSerializer):
+    ''' Responsible for serialize Donation Detail Data '''
     class Meta:
         model = Donation
         fields = ('id',
