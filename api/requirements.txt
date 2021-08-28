@@ -14,7 +14,7 @@ cryptography==3.4.6
 daphne==2.5.0
 defusedxml==0.6.0
 dj-rest-auth==1.1.0
-Django==3.1.6
+Django==3.1.12
 django-allauth==0.42.0
 django-cors-headers==3.3.0
 django-filter==2.3.0
