@@ -1,0 +1,118 @@
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cases-report</title>
+
+    <style>
+        .user-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 80%;
+            margin-left: 10px;
+        }
+
+        .title {
+            color: #008079;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        .sub-title {
+            color: #027896;
+        }
+
+        .date {
+            color: #ff0909;
+            font-weight: 900;
+        }
+
+        td,
+        th {
+            /* border: 1px solid #dddddd; */
+            text-align: left;
+            padding: 8px;
+        }
+
+        td .inner-div {
+            display: flex;
+        }
+
+        .detected-image {
+            height: 100px;
+            width: 150px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f1f1f1;
+        }
+
+        .solved {
+            color: #ffffff;
+            background-color: #0e6e0e;
+            padding: 5px;
+        }
+
+        .un-solved {
+            color: #ffffff;
+            background-color: #6b0909;
+            padding: 5px;
+        }
+
+        footer {
+            margin-top: 50px;
+        }
+    </style>
+
+</head>
+
+<body>
+    <h1 class="title">B-DOPS </h1>
+    <h3 class="sub-title">Raised Cases report</h3>
+    <p class="date">Generated on: {{ date }}</p>
+    <hr>
+    <div>
+        <table>
+            <tr>
+                <th>Case</th>
+                <th>Result Image</th>
+                <th>Posted by</th>
+            </tr>
+            {% for case in cases %}
+            <tr>
+                <td>
+                    <p>Case No # {{case.id}}</p>
+                    <p>Case Status: {% if case.is_solved is True %} <span class="solved"> Sovled </span> {% else %}
+                        <span class="un-solved">un-solved</span> {% endif %} </p>
+                    <p>Case Raised on: {{ case.posted_on }}</p>
+                </td>
+                <td>
+                    <img class="detected-image" src="{{ case.detected_image.image.path }}" alt="" srcset="">
+                </td>
+                <td>
+                    <div class="inner-div">
+                        <div>
+                            <p>{{ case.user.username }}</p>
+                            <p>{{ case.user.email }}</p>
+                        </div>
+                        <img class="user-image" src="{{ case.user.image.path }}" alt="" srcset="">
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        <hr>
+    </div>
+
+    <footer>
+        <p>This report was auto generated based on cases data that was posted so far into the system.</p>
+    </footer>
+
+</body>
+
+</html>
