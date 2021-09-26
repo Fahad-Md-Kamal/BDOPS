@@ -8,7 +8,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 SECRET_KEY = 'o=uzv7=gi2@yg1$i))6_qz9^h_e!zp@4z*$5p$u(khp67k17lb'
 
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ['fmkprojfinal.pythonanywhere.com',  '127.0.0.1']
 
