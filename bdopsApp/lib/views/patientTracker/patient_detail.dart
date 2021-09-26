@@ -44,9 +44,9 @@ class _PatientDetailViewState extends State<PatientDetailView> {
     var provider = Provider.of<PatientTrackerProvider>(context);
     var patientDetail = provider.getPatientDetail;
     setState(() {
-      for (var area in patientDetail.warnedAreas) {
+      for (var area in patientDetail.warnedAreas!) {
         _markerNumber += 1;
-        var latLang = LatLng(area.lat, area.lng);
+        var latLang = LatLng(area.lat!, area.lng!);
 
         _markers.add(
           MapUtility().createWarnedAreaMarker(
@@ -179,7 +179,7 @@ class _PatientDetailViewState extends State<PatientDetailView> {
                         children: [
                           GoogleMap(
                             onTap: (argument) {
-                              if (patientDetail.warnedAreas.length < 5) {
+                              if (patientDetail.warnedAreas!.length < 5) {
                                 patinetTrackerProvider.createWarnedArea(
                                   patientId: patient.id,
                                   lat: argument.latitude,
@@ -272,7 +272,7 @@ class _PatientDetailViewState extends State<PatientDetailView> {
                             .then((value) {
                           if (value == true) {
                             Fluttertoast.showToast(
-                              msg: patinetTrackerProvider.getMessage,
+                              msg: patinetTrackerProvider.getMessage!,
                               backgroundColor: Colors.green.shade300,
                             );
 
@@ -282,7 +282,7 @@ class _PatientDetailViewState extends State<PatientDetailView> {
                             );
                           } else {
                             Fluttertoast.showToast(
-                              msg: patinetTrackerProvider.getMessage,
+                              msg: patinetTrackerProvider.getMessage!,
                               backgroundColor: Colors.red.shade300,
                             );
                           }

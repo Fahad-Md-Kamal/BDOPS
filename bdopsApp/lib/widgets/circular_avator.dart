@@ -4,7 +4,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 class ReUseableCircularAvaterImage extends StatelessWidget {
   ReUseableCircularAvaterImage({this.imageLink});
 
-  final String imageLink;
+  final String? imageLink;
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +28,7 @@ class ReUseableCircularAvaterImage extends StatelessWidget {
             )
           : CircleAvatar(
               radius: 120,
-              backgroundImage: NetworkImage(imageLink),
+              backgroundImage: NetworkImage(imageLink!),
             ),
     );
   }

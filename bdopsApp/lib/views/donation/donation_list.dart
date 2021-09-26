@@ -16,7 +16,7 @@ class DonationListView extends StatefulWidget {
 
 class _DonationListViewState extends State<DonationListView> {
   ScrollController _scrollController = ScrollController();
-  Pagination _pagination = Pagination();
+  Pagination? _pagination = Pagination();
   int currentItem = 0;
 
   @override
@@ -29,7 +29,7 @@ class _DonationListViewState extends State<DonationListView> {
       if (_scrollController.position.maxScrollExtent ==
           _scrollController.position.pixels) {
         currentItem += xRequestItemLimit;
-        if (currentItem < _pagination.count) {
+        if (currentItem < _pagination!.count!) {
           Provider.of<DonationProvider>(
             context,
             listen: false,
@@ -70,7 +70,7 @@ class _DonationListViewState extends State<DonationListView> {
                         color: Colors.orange.shade700,
                       ),
                       title: Text(
-                        _donation.donatedBy,
+                        _donation.donatedBy!,
                         style: xHighligtedText.copyWith(
                           fontSize: 22.0,
                         ),

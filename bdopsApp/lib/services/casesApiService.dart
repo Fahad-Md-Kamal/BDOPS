@@ -12,10 +12,10 @@ class CasesApiService {
 
   // GET: get all Cases
   Future<http_dio.Response> getAllCases({
-    int limit,
-    int offset,
-    bool isSolved,
-    bool isApproved,
+    int? limit,
+    int? offset,
+    bool? isSolved,
+    bool? isApproved,
   }) async {
     return await _dio.get(
       '$baseUrl/?is_solved=$isSolved&is_approved=$isApproved',
@@ -23,7 +23,7 @@ class CasesApiService {
   }
 
   Future<http_dio.Response> getACases({
-    int caseId,
+    int? caseId,
   }) async {
     return await _dio.get(
       '$baseUrl/',
@@ -31,7 +31,7 @@ class CasesApiService {
   }
 
   // POST: Image to check
-  Future<http_dio.Response> checkImage({@required File image}) async {
+  Future<http_dio.Response> checkImage({required File image}) async {
     final preferences = await SharedPreferences.getInstance();
     http_dio.FormData formData = http_dio.FormData.fromMap(
       {
@@ -53,12 +53,12 @@ class CasesApiService {
   // POST: Case to Store
 
   Future<http_dio.Response> postNewCase(
-      {@required CaseDetail caseDetail}) async {
+      {required CaseDetail caseDetail}) async {
     final preferences = await SharedPreferences.getInstance();
     return await _dio.post(
       '$baseUrl/',
       data: {
-        "detected_image": caseDetail.checkedImage.id,
+        "detected_image": caseDetail.checkedImage!.id,
         "lat": caseDetail.lat,
         "lng": caseDetail.lng,
       },
@@ -74,17 +74,17 @@ class CasesApiService {
   // GET: get single single case
 
   Future<http_dio.Response> updateCase({
-    @required CaseDetail caseObject,
-    @required changeState,
+    required CaseDetail caseObject,
+    required changeState,
   }) async {
     return await _dio.patch(
       '$baseUrl/${caseObject.id}/',
       data: {
         'is_solved': changeState == CaseState.Solved
-            ? !caseObject.isSolved
+            ? !caseObject.isSolved!
             : caseObject.isSolved,
         'is_approved': changeState == CaseState.Approve
-            ? !caseObject.isApproved
+            ? !caseObject.isApproved!
             : caseObject.isApproved,
       },
       // options: http_dio.Options(

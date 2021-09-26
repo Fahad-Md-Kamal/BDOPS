@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-WebViewController _controller;
+late WebViewController _controller;
 
 class DonationWebView extends StatelessWidget {
   static const viewName = 'DonationWebView';
@@ -46,8 +46,8 @@ class DonationWebView extends StatelessWidget {
   }
 
   void _redirectToStripe({
-    @required stripApiKey,
-    @required sessionId,
+    required stripApiKey,
+    required sessionId,
   }) {
     final redirectToCheckoutJs = '''
       var stripe = Stripe(\'$stripeKey\');

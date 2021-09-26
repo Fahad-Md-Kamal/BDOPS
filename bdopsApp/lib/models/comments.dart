@@ -1,16 +1,16 @@
 import 'package:bdopsApp/models/user.dart';
 
 class CommentModel {
-  String url;
-  int id;
-  String content;
-  String blog;
-  int parentComment;
-  User author;
-  int totalReplies;
-  String postedOn;
+  String? url;
+  int? id;
+  String? content;
+  String? blog;
+  int? parentComment;
+  User? author;
+  int? totalReplies;
+  String? postedOn;
 
-  List<Reply> replies = [];
+  List<Reply?>? replies = [];
 
   CommentModel(
       {this.url,
@@ -33,9 +33,9 @@ class CommentModel {
     totalReplies = json['total_replies'];
     postedOn = json['posted_on'];
     if (json['replies'] != null) {
-      replies = new List<Reply>();
+      replies = [];
       json['replies'].forEach((v) {
-        replies.add(new Reply.fromJson(v));
+        replies!.add(new Reply.fromJson(v));
       });
     }
   }
@@ -49,23 +49,23 @@ class CommentModel {
     data['parent_comment'] = this.parentComment;
     data['posted_on'] = this.postedOn;
     if (this.author != null) {
-      data['author'] = this.author.toJson();
+      data['author'] = this.author!.toJson();
     }
     data['total_replies'] = this.totalReplies;
     if (this.replies != null) {
-      data['replies'] = this.replies.map((v) => v.toJson()).toList();
+      data['replies'] = this.replies!.map((v) => v!.toJson()).toList();
     }
     return data;
   }
 }
 
 class Reply {
-  String url;
-  int id;
-  String content;
-  String blog;
-  User author;
-  String postedOn;
+  String? url;
+  int? id;
+  String? content;
+  String? blog;
+  User? author;
+  String? postedOn;
 
   Reply({this.url, this.id, this.content, this.blog, this.author});
 
@@ -86,7 +86,7 @@ class Reply {
     data['blog'] = this.blog;
     data['posted_on'] = this.postedOn;
     if (this.author != null) {
-      data['author'] = this.author.toJson();
+      data['author'] = this.author!.toJson();
     }
     return data;
   }

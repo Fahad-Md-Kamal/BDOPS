@@ -52,7 +52,7 @@ class _AddTaskFormState extends State<AddTaskForm> {
                     fontSize: 20.0,
                   ),
                   validator: (value) {
-                    return value.isEmpty ? 'Please Enter Task Name' : null;
+                    return value!.isEmpty ? 'Please Enter Task Name' : null;
                   },
                   onSaved: (newValue) {
                     _task.taskName = newValue;
@@ -62,8 +62,8 @@ class _AddTaskFormState extends State<AddTaskForm> {
                 ReUseableRoundedButton(
                   buttonText: 'Submit',
                   onPressed: () {
-                    if (_formKey.currentState.validate()) {
-                      _formKey.currentState.save();
+                    if (_formKey.currentState!.validate()) {
+                      _formKey.currentState!.save();
                       providedAssignmentData.createTask(task: _task);
                       Navigator.pop(context);
                     }

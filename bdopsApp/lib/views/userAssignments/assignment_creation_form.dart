@@ -9,16 +9,16 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
 class AssignmentCreateForm extends StatefulWidget {
-  final int caseNo;
+  final int? caseNo;
   AssignmentCreateForm({this.caseNo});
   @override
   _AssignmentCreateFormState createState() => _AssignmentCreateFormState();
 }
 
 class _AssignmentCreateFormState extends State<AssignmentCreateForm> {
-  User _selectedUser;
+  User? _selectedUser;
   bool _blankUser = false;
-  List<User> _usersList = [];
+  List<User>? _usersList = [];
 
   @override
   Widget build(BuildContext context) {
@@ -72,12 +72,12 @@ class _AssignmentCreateFormState extends State<AssignmentCreateForm> {
                         ),
                         iconSize: 35.0,
                         value: _selectedUser,
-                        onChanged: (value) {
+                        onChanged: (dynamic value) {
                           setState(() {
                             _selectedUser = value;
                           });
                         },
-                        items: _usersList.map((value) {
+                        items: _usersList!.map((value) {
                           return DropdownMenuItem(
                             value: value,
                             child: Text(
@@ -110,7 +110,7 @@ class _AssignmentCreateFormState extends State<AssignmentCreateForm> {
                   onPressed: () {
                     if (_selectedUser != null) {
                       Assignment assignment = Assignment();
-                      assignment.assignTo = _selectedUser.id;
+                      assignment.assignTo = _selectedUser!.id;
                       assignment.issueCase = widget.caseNo ?? null;
                       providerAssignment
                           .createAssignment(assignment)

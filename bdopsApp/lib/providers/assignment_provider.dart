@@ -7,13 +7,13 @@ import 'package:flutter/widgets.dart';
 
 class AssignmentProvider with ChangeNotifier {
   Pagination _assignmentPagination = Pagination();
-  List<Assignment> _assignmentList = List<Assignment>();
+  List<Assignment> _assignmentList = [];
   Assignment _assignmentDetail = Assignment();
   String _errorMessage = '';
 
   Future<bool> fetchAllAssignments({
-    int limit,
-    int offset,
+    int? limit,
+    int? offset,
   }) async {
     try {
       var response = await AssignmentApiService().getAllAssignments(
@@ -45,7 +45,7 @@ class AssignmentProvider with ChangeNotifier {
   }
 
   Future<bool> fetchSingleAssignment({
-    @required int assignmentId,
+    required int? assignmentId,
   }) async {
     try {
       var response = await AssignmentApiService().getDetailAssignment(
@@ -60,8 +60,8 @@ class AssignmentProvider with ChangeNotifier {
   }
 
   Future<bool> updateAssignment({
-    @required Assignment assignment,
-    @required int userId,
+    required Assignment assignment,
+    required int? userId,
   }) async {
     try {
       var response = await AssignmentApiService().updateAssignment(
@@ -77,7 +77,7 @@ class AssignmentProvider with ChangeNotifier {
   }
 
   Future<bool> deleteAssignment({
-    @required assignmentId,
+    required assignmentId,
   }) async {
     try {
       await AssignmentApiService().deleteAssignment(
@@ -91,7 +91,7 @@ class AssignmentProvider with ChangeNotifier {
     }
   }
 
-  Future<bool> createTask({@required Task task}) async {
+  Future<bool> createTask({required Task task}) async {
     try {
       var response = await AssignmentApiService().createTask(task: task);
       _addTaskToAssignment(Task.fromJson(response.data));
@@ -103,8 +103,8 @@ class AssignmentProvider with ChangeNotifier {
   }
 
   Future<bool> updateTask({
-    @required int taskId,
-    @required String taskName,
+    required int? taskId,
+    required String? taskName,
   }) async {
     try {
       var response = await AssignmentApiService().updateTask(
@@ -119,7 +119,7 @@ class AssignmentProvider with ChangeNotifier {
     }
   }
 
-  Future<bool> deleteTask({@required int taskId}) async {
+  Future<bool> deleteTask({required int? taskId}) async {
     try {
       await AssignmentApiService().deleteTask(taskId: taskId);
       _deleteTaskFromList(taskId);
@@ -150,7 +150,7 @@ class AssignmentProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void _deleteAssignmentFromList(int assignmentId) {
+  void _deleteAssignmentFromList(int? assignmentId) {
     _assignmentList.removeWhere(
       (assignment) => assignment.id == assignmentId,
     );
@@ -158,19 +158,20 @@ class AssignmentProvider with ChangeNotifier {
   }
 
   void _addTaskToAssignment(Task task) {
-    _assignmentDetail.assignmentTasks.insert(0, task);
+    _assignmentDetail.assignmentTasks!.insert(0, task);
     var assignment = _assignmentList.firstWhere(
       (x) => x.id == task.assignment,
     );
-    assignment.totalTasks += 1;
+
+    // assignment.totalTasks += 1;
     notifyListeners();
   }
 
   void _updateTask(Task task) {
-    var taskIndex = _assignmentDetail.assignmentTasks.indexWhere(
+    var taskIndex = _assignmentDetail.assignmentTasks!.indexWhere(
       (x) => x.id == task.id,
     );
-    _assignmentDetail.assignmentTasks.replaceRange(
+    _assignmentDetail.assignmentTasks!.replaceRange(
       taskIndex,
       taskIndex + 1,
       [task],
@@ -178,8 +179,8 @@ class AssignmentProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void _deleteTaskFromList(int taskId) {
-    _assignmentDetail.assignmentTasks.removeWhere(
+  void _deleteTaskFromList(int? taskId) {
+    _assignmentDetail.assignmentTasks!.removeWhere(
       (x) => x.id == taskId,
     );
     notifyListeners();

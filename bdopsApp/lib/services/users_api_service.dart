@@ -22,8 +22,8 @@ class UserApiService extends RequestHeader {
   }
 
   Future<http_dio.Response> loginUser({
-    @required String email,
-    @required String password,
+    required String? email,
+    required String? password,
   }) async {
     return await _dio.post(
       '$baseUrl/user/login/',
@@ -62,12 +62,12 @@ class UserApiService extends RequestHeader {
   }
 
   Future<http_dio.Response> getAllUsers({
-    int limit,
-    int offset,
-    bool isAuthority,
-    bool isGeneralUser,
-    bool isSpecialist,
-    bool isStaff,
+    int? limit,
+    int? offset,
+    bool? isAuthority,
+    bool? isGeneralUser,
+    bool? isSpecialist,
+    bool? isStaff,
   }) async {
     final preferences = await SharedPreferences.getInstance();
     return await _dio.get(
@@ -86,7 +86,7 @@ class UserApiService extends RequestHeader {
     );
   }
 
-  Future<http_dio.Response> updateProfile({User user, File image}) async {
+  Future<http_dio.Response> updateProfile({required User user, File? image}) async {
     final preferences = await SharedPreferences.getInstance();
     http_dio.FormData formData = http_dio.FormData.fromMap(
       {

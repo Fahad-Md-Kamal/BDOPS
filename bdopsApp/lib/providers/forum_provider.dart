@@ -8,13 +8,13 @@ import 'package:flutter/widgets.dart';
 
 class ForumProvider with ChangeNotifier {
   Pagination _pagination = Pagination();
-  String _errorMessage;
-  BlogPost _blogPostDetail = BlogPost();
+  String? _errorMessage;
+  BlogPost? _blogPostDetail = BlogPost();
   List<BlogPost> _blogPostList = [];
 
   Future<bool> fetchAllBlogs({
-    int limit,
-    int offset,
+    int? limit,
+    int? offset,
   }) async {
     try {
       var response = await ForumApiService().getAllPosts(
@@ -41,7 +41,7 @@ class ForumProvider with ChangeNotifier {
       var response = await ForumApiService().getAPost(blogId);
 
       BlogPost _blog = (BlogPost.fromJson(response.data));
-      for (var comment in _blog.comments) {
+      for (var comment in _blog.comments!) {
         comments.add(comment);
       }
       _setBlogDetail(_blog);
@@ -54,7 +54,7 @@ class ForumProvider with ChangeNotifier {
     }
   }
 
-  Future<bool> createABlogPost(BlogPost blogPost, File image) async {
+  Future<bool> createABlogPost(BlogPost blogPost, File? image) async {
     try {
       var response = await ForumApiService().createBlogPost(
         blogPost: blogPost,
@@ -70,7 +70,7 @@ class ForumProvider with ChangeNotifier {
     }
   }
 
-  Future<bool> updateBlogPost({BlogPost blogPost, File image}) async {
+  Future<bool> updateBlogPost({required BlogPost blogPost, File? image}) async {
     try {
       var response = await ForumApiService().updateBlogPost(
         blogPost: blogPost,
@@ -98,9 +98,9 @@ class ForumProvider with ChangeNotifier {
   }
 
   Future<bool> createComment({
-    @required BlogPost blogPost,
-    CommentModel parentComment,
-    @required commentText,
+    required BlogPost blogPost,
+    CommentModel? parentComment,
+    required commentText,
   }) async {
     try {
       var response = await ForumApiService().createComment(
@@ -136,7 +136,7 @@ class ForumProvider with ChangeNotifier {
     }
   }
 
-  Future<bool> deleteReply({@required commentId, @required replyId}) async {
+  Future<bool> deleteReply({required commentId, required replyId}) async {
     try {
       await ForumApiService().deleteComment(replyId);
       _removeReplyFromCommentList(commentId: commentId, replyId: replyId);
@@ -147,7 +147,7 @@ class ForumProvider with ChangeNotifier {
     }
   }
 
-  void _deletePostFromList(int blogId) {
+  void _deletePostFromList(int? blogId) {
     BlogPost _blog =
         _blogPostList.firstWhere((element) => element.id == blogId);
     var idx = _blogPostList.indexOf(_blog);
@@ -156,19 +156,19 @@ class ForumProvider with ChangeNotifier {
   }
 
   void _removeCommentFromCommentList(commentId) {
-    _blogPostDetail.comments.removeWhere(
+    _blogPostDetail!.comments!.removeWhere(
       (element) => element.id == commentId,
     );
     notifyListeners();
   }
 
   void _removeReplyFromCommentList({
-    @required replyId,
-    @required commentId,
+    required replyId,
+    required commentId,
   }) {
-    CommentModel comment = _blogPostDetail.comments
+    CommentModel comment = _blogPostDetail!.comments!
         .firstWhere((element) => element.id == commentId);
-    comment.replies.removeWhere((element) => element.id == replyId);
+    comment.replies!.removeWhere((element) => element!.id == replyId);
     notifyListeners();
   }
 
@@ -179,18 +179,18 @@ class ForumProvider with ChangeNotifier {
   }
 
   void _addcommentToList(value) {
-    _blogPostDetail.comments.add(value);
-    _blogPostDetail.totalComment();
+    _blogPostDetail!.comments!.add(value);
+    _blogPostDetail!.totalComment();
     notifyListeners();
   }
 
   void _addReplyToList({commentId, reply}) {
-    CommentModel comment = _blogPostDetail.comments
+    CommentModel comment = _blogPostDetail!.comments!
         .firstWhere((element) => element.id == commentId);
     if (comment.replies == null) {
       comment.replies = reply;
     } else {
-      comment.replies.add(reply);
+      comment.replies!.add(reply);
     }
     notifyListeners();
   }
@@ -205,7 +205,7 @@ class ForumProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  BlogPost get getBlogPostDetail => _blogPostDetail;
+  BlogPost? get getBlogPostDetail => _blogPostDetail;
 
   void _setBlogList(value) {
     _blogPostList.add(value);
@@ -232,6 +232,6 @@ class ForumProvider with ChangeNotifier {
   }
 
   List<BlogPost> get getBlogList => _blogPostList;
-  String get getMessge => _errorMessage;
+  String? get getMessge => _errorMessage;
   Pagination get getPagination => _pagination;
 }

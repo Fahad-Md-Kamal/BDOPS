@@ -1,18 +1,18 @@
 class User {
-  String url;
-  int id;
-  String image;
-  String username;
-  String nid;
-  String email;
-  String password;
-  String firstName;
-  String lastName;
-  bool isActive;
-  bool isStaff;
-  bool isAuthority;
-  bool isSpecialist;
-  bool isGeneralUser;
+  String? url;
+  int? id;
+  String? image;
+  String? username;
+  String? nid;
+  String? email;
+  String? password;
+  String? firstName;
+  String? lastName;
+  bool? isActive;
+  bool? isStaff;
+  bool? isAuthority;
+  bool? isSpecialist;
+  bool? isGeneralUser;
 
   User(
       {this.url,
@@ -65,22 +65,22 @@ class User {
   }
 
   void toggleActive() {
-    isActive = !isActive;
+    isActive = !isActive!;
   }
 
   void toggleStaff() {
-    isStaff = !isStaff;
+    isStaff = !isStaff!;
   }
 
   void toggleAuthority() {
-    isAuthority = !isAuthority;
+    isAuthority = !isAuthority!;
   }
 
   void toggleSpecialistUser() {
-    isSpecialist = !isSpecialist;
+    isSpecialist = !isSpecialist!;
   }
 
   void toggleGeneralUser() {
-    isGeneralUser = !isGeneralUser;
+    isGeneralUser = !isGeneralUser!;
   }
 }

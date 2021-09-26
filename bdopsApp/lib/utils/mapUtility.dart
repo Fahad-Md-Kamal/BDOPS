@@ -12,22 +12,22 @@ class MapUtility {
   );
 
   Marker createMarker({
-    CaseDetail caseItem,
-    Function onTap,
+    required CaseDetail caseItem,
+    Function? onTap,
   }) {
     return Marker(
       markerId: MarkerId(caseItem.id.toString()),
-      position: LatLng(caseItem.lat, caseItem.lng),
+      position: LatLng(caseItem.lat!, caseItem.lng!),
       infoWindow: InfoWindow(
         title: 'Posted on: ${caseItem.postedOn}',
-        snippet: 'Posted by: ${caseItem.user.email}',
+        snippet: 'Posted by: ${caseItem.user!.email}',
       ),
-      onTap: onTap,
+      onTap: onTap as void Function()?,
     );
   }
 
   Circle createCircle(
-      {@required LatLng latLng, @required String circleId, Color circleColor}) {
+      {required LatLng latLng, required String circleId, required Color circleColor}) {
     return Circle(
       circleId: CircleId(circleId),
       center: LatLng(latLng.latitude, latLng.longitude),
@@ -38,24 +38,24 @@ class MapUtility {
   }
 
   Marker createWarnedAreaMarker({
-    @required WarnedAreas warnedAreas,
-    String patinetName,
-    Function onTap,
+    required WarnedAreas warnedAreas,
+    String? patinetName,
+    Function? onTap,
   }) {
     return Marker(
       alpha: .5,
       markerId: MarkerId(warnedAreas.id.toString()),
-      position: LatLng(warnedAreas.lat, warnedAreas.lng),
+      position: LatLng(warnedAreas.lat!, warnedAreas.lng!),
       infoWindow: InfoWindow(
         title: 'Posted on: ${warnedAreas.postedOn}',
         snippet: patinetName == null ? '' : 'Patient Name: $patinetName',
       ),
-      onTap: onTap,
+      onTap: onTap as void Function()?,
     );
   }
 
   Circle createWarnedAreaCircle(
-      {@required LatLng latLng, @required String circleId, Color circleColor}) {
+      {required LatLng latLng, required String circleId, required Color circleColor}) {
     return Circle(
       circleId: CircleId(circleId),
       center: LatLng(latLng.latitude, latLng.longitude),

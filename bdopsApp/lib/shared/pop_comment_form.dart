@@ -8,11 +8,11 @@ import 'package:provider/provider.dart';
 class PopUpDialogForm {
   static Future popupFormShowDialog(
     BuildContext context, {
-    @required BlogPost blogPost,
-    CommentModel parentCommentModel,
+    required BlogPost? blogPost,
+    CommentModel? parentCommentModel,
   }) {
     final _formKey = GlobalKey<FormState>();
-    String _commentText;
+    String? _commentText;
     return showDialog(
       context: context,
       builder: (context) {
@@ -53,7 +53,7 @@ class PopUpDialogForm {
                         keyboardType: TextInputType.multiline,
                         maxLines: null,
                         validator: (value) {
-                          return value.isEmpty ? 'Field Empty' : null;
+                          return value!.isEmpty ? 'Field Empty' : null;
                         },
                         onSaved: (newValue) {
                           _commentText = newValue;
@@ -71,12 +71,12 @@ class PopUpDialogForm {
                           ),
                         ),
                         onPressed: () async {
-                          if (_formKey.currentState.validate()) {
-                            _formKey.currentState.save();
+                          if (_formKey.currentState!.validate()) {
+                            _formKey.currentState!.save();
                             await Provider.of<ForumProvider>(context,
                                     listen: false)
                                 .createComment(
-                              blogPost: blogPost,
+                              blogPost: blogPost!,
                               commentText: _commentText,
                               parentComment: parentCommentModel,
                             );

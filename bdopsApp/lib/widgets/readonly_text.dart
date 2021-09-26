@@ -7,14 +7,14 @@ class ReadOnlyTextField extends StatelessWidget {
     this.fontSize,
   });
 
-  final String text;
-  final Color colors;
-  final double fontSize;
+  final String? text;
+  final Color? colors;
+  final double? fontSize;
 
   @override
   Widget build(BuildContext context) {
     return Text(
-      text,
+      text!,
       style: TextStyle(
         color: colors,
         fontSize: fontSize,

@@ -21,28 +21,28 @@ class BlogPostUpdateView extends StatefulWidget {
 }
 
 class _BlogPostUpdateViewState extends State<BlogPostUpdateView> {
-  BlogPost _blogPost = BlogPost();
-  String _imageUrl;
+  BlogPost? _blogPost = BlogPost();
+  String? _imageUrl;
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   TextEditingController _titleCtrl = TextEditingController();
   TextEditingController _contentCtrl = TextEditingController();
 
   final picker = ImagePicker();
 
-  File _image;
+  File? _image;
 
   void _getImage() async {
     final pickedFile = await picker.getImage(
       source: ImageSource.gallery,
     );
     setState(() {
-      _image = File(pickedFile.path);
+      _image = File(pickedFile!.path);
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    User _authUser = Provider.of<AuthProvider>(context).getAuthUser;
+    User? _authUser = Provider.of<AuthProvider>(context).getAuthUser;
     return Scaffold(
       appBar: AppBar(
         elevation: 10,
@@ -59,8 +59,8 @@ class _BlogPostUpdateViewState extends State<BlogPostUpdateView> {
             builder: (_, providerData, __) {
               _blogPost = providerData.getBlogPostDetail;
               if (_blogPost != null) {
-                _titleCtrl.text = _blogPost.title;
-                _contentCtrl.text = _blogPost.content;
+                _titleCtrl.text = _blogPost!.title!;
+                _contentCtrl.text = _blogPost!.content!;
               }
               return _blogPost == null
                   ? ApiFailedData(
@@ -78,7 +78,7 @@ class _BlogPostUpdateViewState extends State<BlogPostUpdateView> {
                               labelText: '* Blog Title',
                             ),
                             validator: (value) {
-                              if (value.isEmpty) {
+                              if (value!.isEmpty) {
                                 return 'Blog Title is Required';
                               } else if (value.length > 100) {
                                 return 'Title must be within 100 character';
@@ -86,7 +86,7 @@ class _BlogPostUpdateViewState extends State<BlogPostUpdateView> {
                               return null;
                             },
                             onSaved: (value) {
-                              _blogPost.title = value;
+                              _blogPost!.title = value;
                             },
                           ),
                           SizedBox(height: 20.0),
@@ -98,16 +98,16 @@ class _BlogPostUpdateViewState extends State<BlogPostUpdateView> {
                               hintText: '(Post)',
                             ),
                             validator: (value) {
-                              if (value.length > 600) {
+                              if (value!.length > 600) {
                                 return 'Content must be within 600 characters';
                               }
-                              if (_blogPost.content == null && _image == null) {
+                              if (_blogPost!.content == null && _image == null) {
                                 return 'Blog content or Image is Required';
                               }
                               return null;
                             },
                             onSaved: (value) {
-                              _blogPost.content = value;
+                              _blogPost!.content = value;
                             },
                           ),
                           SizedBox(height: 30.0),
@@ -158,10 +158,10 @@ class _BlogPostUpdateViewState extends State<BlogPostUpdateView> {
                                   ? Container()
                                   : Center(
                                       child: Image(
-                                        image: FileImage(_image),
+                                        image: FileImage(_image!),
                                       ),
                                     ),
-                              _blogPost.contentImage != null
+                              _blogPost!.contentImage != null
                                   ? Column(
                                       children: [
                                         Text(
@@ -174,7 +174,7 @@ class _BlogPostUpdateViewState extends State<BlogPostUpdateView> {
                                         ),
                                         Image(
                                           image: NetworkImage(
-                                            _blogPost.contentImage,
+                                            _blogPost!.contentImage!,
                                           ),
                                         ),
                                       ],
@@ -183,14 +183,14 @@ class _BlogPostUpdateViewState extends State<BlogPostUpdateView> {
                             ],
                           ),
                           SizedBox(height: 50.0),
-                          if (_authUser != null && _authUser.isStaff)
+                          if (_authUser != null && _authUser.isStaff!)
                             ReUseableCheckboxTile(
-                              role: _blogPost.isApproved,
-                              roleName: _blogPost.isApproved == false
+                              role: _blogPost!.isApproved,
+                              roleName: _blogPost!.isApproved == false
                                   ? 'Approve ?'
                                   : 'Block ?',
                               checkBoxCallback: (checkboxState) {
-                                providerData.toggleApproval(_blogPost);
+                                providerData.toggleApproval(_blogPost!);
                               },
                             ),
                           ReUseableRoundedButton(
@@ -198,13 +198,13 @@ class _BlogPostUpdateViewState extends State<BlogPostUpdateView> {
                             onPressed: () async {
                               bool result;
 
-                              if (!_formKey.currentState.validate()) {
+                              if (!_formKey.currentState!.validate()) {
                                 return;
                               }
-                              _formKey.currentState.save();
+                              _formKey.currentState!.save();
 
                               result = await providerData.updateBlogPost(
-                                blogPost: _blogPost,
+                                blogPost: _blogPost!,
                                 image: _image,
                               );
                               if (result == true) {

@@ -6,11 +6,11 @@ import 'package:bdopsApp/widgets/form_inputfield.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:progress_dialog/progress_dialog.dart';
+// import 'package:progress_dialog/progress_dialog.dart';
 import 'package:provider/provider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
-ProgressDialog pr;
+// ProgressDialog pr;
 
 class LoginView extends StatefulWidget {
   static String viewName = 'LoginView';
@@ -20,17 +20,17 @@ class LoginView extends StatefulWidget {
 }
 
 class _LoginViewState extends State<LoginView> {
-  String _email;
-  String _password;
+  String? _email;
+  String? _password;
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
-    pr = ProgressDialog(
-      context,
-    );
-    pr.style(message: 'Fetching User data');
+    // pr = ProgressDialog(
+    //   context,
+    // );
+    // pr.style(message: 'Fetching User data');
 
     return Scaffold(
       appBar: AppBar(
@@ -95,16 +95,16 @@ class _LoginViewState extends State<LoginView> {
                   ReUseableRoundedButton(
                     buttonText: 'Login',
                     onPressed: () async {
-                      if (!_formKey.currentState.validate()) {
+                      if (!_formKey.currentState!.validate()) {
                         return;
                       }
-                      _formKey.currentState.save();
-                      await pr.show();
+                      _formKey.currentState!.save();
+                      // await pr.show();
                       await providerData.loginUser(_email, _password).then(
                             (value) => {
                               value
                                   ? {
-                                      _formKey.currentState.reset(),
+                                      _formKey.currentState!.reset(),
                                       Fluttertoast.showToast(
                                           msg: 'Logged In Successfully',
                                           toastLength: Toast.LENGTH_SHORT,
@@ -121,9 +121,9 @@ class _LoginViewState extends State<LoginView> {
                                       )
                                     }
                                   : {
-                                      pr.hide(),
+                                      // pr.hide(),
                                       Fluttertoast.showToast(
-                                          msg: providerData.getMessage,
+                                          msg: providerData.getMessage!,
                                           toastLength: Toast.LENGTH_SHORT,
                                           gravity: ToastGravity.BOTTOM,
                                           timeInSecForIosWeb: 2,

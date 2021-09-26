@@ -28,8 +28,8 @@ class _DonationSessionFormViewState extends State<DonationSessionFormView> {
   @override
   Widget build(BuildContext context) {
     GlobalKey<FormState> _formKey = GlobalKey();
-    double _amount;
-    String _donatorName;
+    late double _amount;
+    String? _donatorName;
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -84,7 +84,7 @@ class _DonationSessionFormViewState extends State<DonationSessionFormView> {
                     _donatorName = newValue;
                   },
                   validator: (value) {
-                    return value.isEmpty
+                    return value!.isEmpty
                         ? 'Please enter donator\'s name'
                         : null;
                   },
@@ -95,11 +95,11 @@ class _DonationSessionFormViewState extends State<DonationSessionFormView> {
                   ),
                   textAlign: TextAlign.center,
                   onSaved: (newValue) {
-                    _amount = double.parse(newValue);
+                    _amount = double.parse(newValue!);
                   },
                   keyboardType: TextInputType.number,
                   validator: (value) {
-                    return value.isEmpty
+                    return value!.isEmpty
                         ? 'Please enter the amount to donate'
                         : null;
                   },
@@ -110,8 +110,8 @@ class _DonationSessionFormViewState extends State<DonationSessionFormView> {
                     return ReUseableRoundedButton(
                       buttonText: 'Complete Donation',
                       onPressed: () async {
-                        if (_formKey.currentState.validate()) {
-                          _formKey.currentState.save();
+                        if (_formKey.currentState!.validate()) {
+                          _formKey.currentState!.save();
                           dataProvider.emptyData();
                           dataProvider
                               .createDonationSession(

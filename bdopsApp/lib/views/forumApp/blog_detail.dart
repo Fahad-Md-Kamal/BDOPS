@@ -45,7 +45,7 @@ class BlogPostDetailView extends StatelessWidget {
                           BlogHeaderSection(blogDetail: _blogDetail),
                           ReUseAbleSeperator(),
                           Text(
-                            _blogDetail.title,
+                            _blogDetail!.title!,
                             style: xAppBardTitle.copyWith(
                               color: Colors.orange.shade700,
                             ),
@@ -59,7 +59,7 @@ class BlogPostDetailView extends StatelessWidget {
                                       margin: EdgeInsets.symmetric(
                                           vertical: 5.0, horizontal: 5.0),
                                       child: Image.network(
-                                          _blogDetail.contentImage),
+                                          _blogDetail.contentImage!),
                                     ),
                                   ],
                                 )
@@ -68,7 +68,7 @@ class BlogPostDetailView extends StatelessWidget {
                               ? Container(
                                   padding: const EdgeInsets.all(10.0),
                                   margin: EdgeInsets.symmetric(vertical: 5.0),
-                                  child: Text(_blogDetail.content),
+                                  child: Text(_blogDetail.content!),
                                 )
                               : Container(),
                           Container(
@@ -101,8 +101,8 @@ class BlogPostDetailView extends StatelessWidget {
                         ],
                       ),
                     ),
-                    if (_blogDetail.comments.length > 0)
-                      for (var comment in _blogDetail.comments)
+                    if (_blogDetail.comments!.length > 0)
+                      for (var comment in _blogDetail.comments!)
                         CommentRepresentation(
                           blogDetail: _blogDetail,
                           comment: comment,

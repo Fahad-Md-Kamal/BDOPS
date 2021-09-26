@@ -12,8 +12,8 @@ import 'package:intl/intl.dart';
 import 'package:datetime_picker_formfield/datetime_picker_formfield.dart';
 import 'package:provider/provider.dart';
 
-String _patientName;
-DateTime _patientDoB;
+String? _patientName;
+DateTime? _patientDoB;
 
 class PatientFormView extends StatefulWidget {
   static String viewName = 'PatientFormView';

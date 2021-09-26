@@ -20,7 +20,7 @@ class UserDetailView extends StatefulWidget {
 }
 
 class _UserDetailViewState extends State<UserDetailView> {
-  int _userId;
+  int? _userId;
 
   @override
   void initState() {
@@ -32,7 +32,7 @@ class _UserDetailViewState extends State<UserDetailView> {
 
   @override
   Widget build(BuildContext context) {
-    ScreenArguments _arguments = ModalRoute.of(context).settings.arguments;
+    ScreenArguments _arguments = ModalRoute.of(context)!.settings.arguments as ScreenArguments;
     _userId = _arguments.id;
     return Consumer<UserProvider>(
       builder: (context, dataProvider, child) => Scaffold(
@@ -68,10 +68,10 @@ class UserDetailForm extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer<UserProvider>(
       builder: (__, dataProvider, _) {
-        User _user = dataProvider.getUserDetail;
-        _usernameController.text = _user.username;
-        _firstnameController.text = _user.firstName;
-        _lastnameController.text = _user.lastName;
+        User _user = dataProvider.getUserDetail!;
+        _usernameController.text = _user.username!;
+        _firstnameController.text = _user.firstName!;
+        _lastnameController.text = _user.lastName!;
         return SingleChildScrollView(
           child: Container(
             padding: EdgeInsets.symmetric(horizontal: 20, vertical: 30),
@@ -90,7 +90,7 @@ class UserDetailForm extends StatelessWidget {
                 SizedBox(height: 10.0),
                 ReadOnlyTextField(
                   colors: Colors.grey.shade500,
-                  text: 'NID: ' + _user.nid,
+                  text: 'NID: ' + _user.nid!,
                   fontSize: 20.0,
                 ),
                 Form(
@@ -161,8 +161,8 @@ class UserDetailForm extends StatelessWidget {
 
 class UserPermissions extends StatelessWidget {
   const UserPermissions({
-    Key key,
-    @required this.user,
+    Key? key,
+    required this.user,
   }) : super(key: key);
 
   final User user;

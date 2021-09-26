@@ -24,12 +24,12 @@ class _BlogPostCreateViewState extends State<BlogPostCreateView> {
 
   final picker = ImagePicker();
 
-  File _image;
+  File? _image;
 
   void _getImage() async {
     final pickedFile = await picker.getImage(source: ImageSource.gallery);
     setState(() {
-      _image = File(pickedFile.path);
+      _image = File(pickedFile!.path);
     });
   }
 
@@ -55,7 +55,7 @@ class _BlogPostCreateViewState extends State<BlogPostCreateView> {
                     labelText: '* Blog Title',
                   ),
                   validator: (value) {
-                    if (value.isEmpty) {
+                    if (value!.isEmpty) {
                       return 'Blog Title is Required';
                     } else if (value.length > 100) {
                       return 'Title must be within 100 character';
@@ -75,7 +75,7 @@ class _BlogPostCreateViewState extends State<BlogPostCreateView> {
                     hintText: '(Post)',
                   ),
                   validator: (value) {
-                    if (value.length > 600) {
+                    if (value!.length > 600) {
                       return 'Content must be within 600 characters';
                     }
                     _blogPost.content = value;
@@ -135,7 +135,7 @@ class _BlogPostCreateViewState extends State<BlogPostCreateView> {
                           )
                         : Center(
                             child: Image(
-                              image: FileImage(_image),
+                              image: FileImage(_image!),
                             ),
                           )
                   ],
@@ -148,10 +148,10 @@ class _BlogPostCreateViewState extends State<BlogPostCreateView> {
                       onPressed: () async {
                         bool result;
 
-                        if (!_formKey.currentState.validate()) {
+                        if (!_formKey.currentState!.validate()) {
                           return;
                         }
-                        _formKey.currentState.save();
+                        _formKey.currentState!.save();
                         result = await providerFunction.createABlogPost(
                           _blogPost,
                           _image,

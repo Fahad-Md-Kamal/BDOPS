@@ -31,7 +31,7 @@ class _SpecialistListViewState extends State<SpecialistListView> {
       if (_scrollController.position.maxScrollExtent ==
           _scrollController.position.pixels) {
         currentItem += 5;
-        if (currentItem < _pagination.count) {
+        if (currentItem < _pagination.count!) {
           Provider.of<UserProvider>(
             context,
             listen: false,
@@ -61,9 +61,9 @@ class _SpecialistListViewState extends State<SpecialistListView> {
           return ListView.builder(
             controller: _scrollController,
             padding: EdgeInsets.symmetric(vertical: 20.0),
-            itemCount: dataProvider.getUsersList.length,
+            itemCount: dataProvider.getUsersList!.length,
             itemBuilder: (context, index) {
-              var user = dataProvider.getUsersList[index];
+              var user = dataProvider.getUsersList![index];
               return ListTile(
                   onTap: () {
                     Navigator.push(
@@ -76,9 +76,9 @@ class _SpecialistListViewState extends State<SpecialistListView> {
                     );
                   },
                   leading: user.image != null
-                      ? Image.network(user.image)
+                      ? Image.network(user.image!)
                       : Icon(FontAwesomeIcons.clinicMedical),
-                  title: Text(user.email),
+                  title: Text(user.email!),
                   trailing: Column(
                     children: [
                       Text('Rating'),

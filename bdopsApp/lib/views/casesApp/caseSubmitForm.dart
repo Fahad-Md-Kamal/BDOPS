@@ -29,17 +29,17 @@ class _CaseSubmitFormViewState extends State<CaseSubmitFormView> {
 
   final picker = ImagePicker();
 
-  File _image;
+  File? _image;
 
-  double _latitude;
-  double _longitude;
+  double? _latitude;
+  double? _longitude;
 
   Future _getImage() async {
     try {
       Provider.of<CasesProvider>(context, listen: false).removeCheckedImage();
       final pickedFile = await picker.getImage(source: ImageSource.gallery);
       setState(() {
-        _image = File(pickedFile.path);
+        _image = File(pickedFile!.path);
       });
     } catch (e) {
       Fluttertoast.showToast(
@@ -108,14 +108,14 @@ class _CaseSubmitFormViewState extends State<CaseSubmitFormView> {
                     Center(
                       child: Image(
                         image: NetworkImage(
-                          casesProvider.getCheckedImageResult.image,
+                          casesProvider.getCheckedImageResult!.image!,
                         ),
                       ),
                     )
                   else
                     Center(
                       child: Image(
-                        image: FileImage(_image),
+                        image: FileImage(_image!),
                       ),
                     ),
                   SizedBox(height: 10.0),
@@ -158,7 +158,7 @@ class _CaseSubmitFormViewState extends State<CaseSubmitFormView> {
                           color: Colors.teal.shade600,
                           onPressed: () {
                             casesProvider
-                                .checkImage(image: _image)
+                                .checkImage(image: _image!)
                                 .then((value) {
                               if (value == false) {
                                 Fluttertoast.showToast(

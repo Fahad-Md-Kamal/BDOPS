@@ -1,7 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 class RequestHeader {
-  Map<String, String> requestHeader;
+  Map<String, String>? requestHeader;
 
   Future initBaseService() async {
     final preferences = await SharedPreferences.getInstance();

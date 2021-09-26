@@ -2,18 +2,18 @@ import 'package:bdopsApp/models/comments.dart';
 import 'package:bdopsApp/models/user.dart';
 
 class BlogPost {
-  String url;
-  int id;
-  String title;
-  String content;
-  String contentImage;
-  bool isApproved;
-  String updatedOn;
-  String postedOn;
-  int postedSince;
-  User author;
-  int totalComments;
-  List<CommentModel> comments = [];
+  String? url;
+  int? id;
+  String? title;
+  String? content;
+  String? contentImage;
+  bool? isApproved;
+  String? updatedOn;
+  String? postedOn;
+  int? postedSince;
+  User? author;
+  int? totalComments;
+  List<CommentModel>? comments = [];
 
   BlogPost(
       {this.url,
@@ -42,9 +42,9 @@ class BlogPost {
     author = json['author'] != null ? new User.fromJson(json['author']) : null;
     totalComments = json['total_comments'];
     if (json['comments'] != null) {
-      comments = new List<CommentModel>();
+      comments = [];
       json['comments'].forEach((v) {
-        comments.add(new CommentModel.fromJson(v));
+        comments!.add(new CommentModel.fromJson(v));
       });
     }
   }
@@ -61,20 +61,20 @@ class BlogPost {
     data['posted_on'] = this.postedOn;
     data['posted_since'] = this.postedSince;
     if (this.author != null) {
-      data['author'] = this.author.toJson();
+      data['author'] = this.author!.toJson();
     }
     data['total_comments'] = this.totalComments;
     if (this.comments != null) {
-      data['comments'] = this.comments.map((v) => v.toJson()).toList();
+      data['comments'] = this.comments!.map((v) => v.toJson()).toList();
     }
     return data;
   }
 
   void totalComment() {
-    this.totalComments = this.comments.length;
+    this.totalComments = this.comments!.length;
   }
 
   void toggleApproval() {
-    this.isApproved = !this.isApproved;
+    this.isApproved = !this.isApproved!;
   }
 }

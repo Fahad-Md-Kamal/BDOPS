@@ -11,9 +11,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 enum ViewState { Busy, Idle }
 
 class AuthProvider with ChangeNotifier {
-  User _authUser;
-  AuthTokens _tokens;
-  String _errorMessage;
+  User? _authUser;
+  AuthTokens? _tokens;
+  String? _errorMessage;
   ViewState _state = ViewState.Idle;
 
   Future<bool> registerUser(User user) async {
@@ -32,7 +32,7 @@ class AuthProvider with ChangeNotifier {
     }
   }
 
-  Future<bool> loginUser(String email, String password) async {
+  Future<bool> loginUser(String? email, String? password) async {
     try {
       setState(ViewState.Busy);
 
@@ -41,7 +41,7 @@ class AuthProvider with ChangeNotifier {
         password: password,
       );
       _setTokens(AuthTokens.fromJson(response.data));
-      _setAuthUser(JwtDecoder.decode(_tokens.access)['user_id']);
+      _setAuthUser(JwtDecoder.decode(_tokens!.access!)['user_id']);
       return true;
     } on DioError catch (e) {
       _setMessage('Faild to login with the provided credentials');
@@ -50,15 +50,15 @@ class AuthProvider with ChangeNotifier {
   }
 
   Future<bool> updateProfile({
-    @required User user,
-    File image,
+    required User user,
+    File? image,
   }) async {
     try {
       await UserApiService().updateProfile(
         user: user,
         image: image,
       );
-      _setAuthUser(JwtDecoder.decode(_tokens.access)['user_id']);
+      _setAuthUser(JwtDecoder.decode(_tokens!.access!)['user_id']);
       return true;
     } on DioError catch (e) {
       _setMessage('Could not update profile');
@@ -70,7 +70,7 @@ class AuthProvider with ChangeNotifier {
     try {
       SharedPreferences sharedPreferences =
           await SharedPreferences.getInstance();
-      String refToken = sharedPreferences.getString('refreshToken');
+      String refToken = sharedPreferences.getString('refreshToken')!;
       if (!JwtDecoder.isExpired(refToken)) {
         var response = await UserApiService().refreshToken(
           refreshToken: refToken,
@@ -86,7 +86,7 @@ class AuthProvider with ChangeNotifier {
     }
   }
 
-  void _setAuthUser(int userId) async {
+  void _setAuthUser(int? userId) async {
     _authUser = await UserProvider().fetchSingeUser(userId);
     notifyListeners();
   }
@@ -94,8 +94,8 @@ class AuthProvider with ChangeNotifier {
   void _setTokens(value) async {
     _tokens = value;
     SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
-    sharedPreferences.setString('accessToken', _tokens.access);
-    sharedPreferences.setString('refreshToken', _tokens.refresh);
+    sharedPreferences.setString('accessToken', _tokens!.access!);
+    sharedPreferences.setString('refreshToken', _tokens!.refresh!);
     notifyListeners();
   }
 
@@ -112,16 +112,16 @@ class AuthProvider with ChangeNotifier {
     return _authUser != null ? true : false;
   }
 
-  AuthTokens get getTokens => _tokens;
+  AuthTokens? get getTokens => _tokens;
 
-  User get getAuthUser => _authUser;
+  User? get getAuthUser => _authUser;
 
   void _setMessage(value) {
     _errorMessage = value;
     notifyListeners();
   }
 
-  String get getMessage {
+  String? get getMessage {
     return _errorMessage;
   }
 

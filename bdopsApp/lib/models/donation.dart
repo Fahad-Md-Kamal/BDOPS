@@ -1,8 +1,8 @@
 class Donation {
-  int id;
-  String donatedBy;
-  int amount;
-  String postedOn;
+  int? id;
+  String? donatedBy;
+  int? amount;
+  String? postedOn;
 
   Donation({this.id, this.donatedBy, this.amount, this.postedOn});
 

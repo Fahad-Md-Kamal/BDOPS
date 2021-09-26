@@ -7,13 +7,13 @@ enum ViewState { Busy, Idle }
 
 class UserProvider with ChangeNotifier {
   Pagination _pagination = Pagination();
-  User _detailUser;
-  List<User> _usersList;
-  String _errorMessage;
+  User? _detailUser;
+  List<User>? _usersList;
+  String? _errorMessage;
 
   ViewState _state = ViewState.Idle;
 
-  Future<User> fetchSingeUser(int userId) async {
+  Future<User?> fetchSingeUser(int? userId) async {
     _setState(ViewState.Busy);
     try {
       var response = await UserApiService().getUserDetail(userId);
@@ -26,7 +26,7 @@ class UserProvider with ChangeNotifier {
     }
   }
 
-  Future<bool> updateUserDetail({@required User user}) async {
+  Future<bool> updateUserDetail({required User user}) async {
     try {
       _setState(ViewState.Busy);
       var response = await UserApiService().updateProfile(user: user);
@@ -43,12 +43,12 @@ class UserProvider with ChangeNotifier {
   }
 
   Future<bool> fetchUsersList({
-    int limit,
-    int offset,
-    bool isAuthority,
-    bool isGeneralUser,
-    bool isSpecialist,
-    bool isStaff,
+    int? limit,
+    int? offset,
+    bool? isAuthority,
+    bool? isGeneralUser,
+    bool? isSpecialist,
+    bool? isStaff,
   }) async {
     _setState(ViewState.Busy);
     try {
@@ -98,7 +98,7 @@ class UserProvider with ChangeNotifier {
   }
 
   void _setUsersList(value) {
-    _usersList.add(value);
+    _usersList!.add(value);
     notifyListeners();
   }
 
@@ -108,33 +108,33 @@ class UserProvider with ChangeNotifier {
   }
 
   void toggleActive(User user) {
-    user.isActive = !user.isActive;
+    user.isActive = !user.isActive!;
     notifyListeners();
   }
 
   void toggleStaff(User user) {
-    user.isStaff = !user.isStaff;
+    user.isStaff = !user.isStaff!;
     notifyListeners();
   }
 
   void toggleAuthority(User user) {
-    user.isAuthority = !user.isAuthority;
+    user.isAuthority = !user.isAuthority!;
     notifyListeners();
   }
 
   void toggleSpecialistUser(User user) {
-    user.isSpecialist = !user.isSpecialist;
+    user.isSpecialist = !user.isSpecialist!;
     notifyListeners();
   }
 
   void toggleGeneralUser(User user) {
-    user.isGeneralUser = !user.isGeneralUser;
+    user.isGeneralUser = !user.isGeneralUser!;
     notifyListeners();
   }
 
-  User get getUserDetail => _detailUser;
-  String get getMessage => _errorMessage;
-  List<User> get getUsersList => _usersList;
+  User? get getUserDetail => _detailUser;
+  String? get getMessage => _errorMessage;
+  List<User>? get getUsersList => _usersList;
   Pagination get getUserPagination => _pagination;
   ViewState get getSate => _state;
 }

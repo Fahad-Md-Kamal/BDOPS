@@ -11,23 +11,23 @@ enum CaseState { Approve, Solved }
 
 class CasesProvider with ChangeNotifier {
   Pagination _pagination = Pagination();
-  String _message;
-  DetectedImage _checkedImage;
+  String? _message;
+  DetectedImage? _checkedImage;
   List<CaseDetail> _casesList = [];
   List<CaseDetail> _clasterCasesList = [];
-  CaseDetail _caseDetail;
+  CaseDetail? _caseDetail;
   List<ChartData> _chartDataList = [];
 
   var timeSeries;
 
   // POST: Image to check
-  Future checkImage({@required File image}) async {
+  Future checkImage({required File image}) async {
     var response = await CasesApiService().checkImage(image: image);
     _setCheckdImage(DetectedImage.fromJson(response.data));
   }
 
   /// POST: Case to Store
-  Future<bool> createNewCase({@required CaseDetail caseDetail}) async {
+  Future<bool> createNewCase({required CaseDetail caseDetail}) async {
     try {
       var response = await CasesApiService().postNewCase(
         caseDetail: caseDetail,
@@ -42,10 +42,10 @@ class CasesProvider with ChangeNotifier {
 
   // GET: get all Cases
   Future<bool> fetchCasesForCluster({
-    int limit,
-    int offset,
-    bool isSolved,
-    bool isApproved,
+    int? limit,
+    int? offset,
+    bool? isSolved,
+    bool? isApproved,
   }) async {
     try {
       var response = await CasesApiService().getAllCases(
@@ -67,10 +67,10 @@ class CasesProvider with ChangeNotifier {
 
   // GET: get all Cases
   Future<bool> fetchAllCases({
-    int limit,
-    int offset,
-    bool isSolved,
-    bool isApproved,
+    int? limit,
+    int? offset,
+    bool? isSolved,
+    bool? isApproved,
   }) async {
     try {
       var response = await CasesApiService().getAllCases(
@@ -91,14 +91,14 @@ class CasesProvider with ChangeNotifier {
   }
 
   /// GET: get single single case
-  void fetchCaseDetail(int caseId) {
+  void fetchCaseDetail(int? caseId) {
     _setDetailCase(_casesList.firstWhere((x) => x.id == caseId));
   }
 
-  Future<bool> caseUpdate({@required caseState}) async {
+  Future<bool> caseUpdate({required caseState}) async {
     try {
       var response = await CasesApiService().updateCase(
-        caseObject: _caseDetail,
+        caseObject: _caseDetail!,
         changeState: caseState,
       );
 
@@ -187,11 +187,11 @@ class CasesProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  DetectedImage get getCheckedImageResult => _checkedImage;
-  String get getMessage => _message;
+  DetectedImage? get getCheckedImageResult => _checkedImage;
+  String? get getMessage => _message;
   List<CaseDetail> get getCasesList => _casesList;
   List<CaseDetail> get getClasterCasesList => _clasterCasesList;
   Pagination get getCasesPaginator => _pagination;
-  CaseDetail get getDetailCase => _caseDetail;
+  CaseDetail? get getDetailCase => _caseDetail;
   List<ChartData> get getChartData => _chartDataList;
 }

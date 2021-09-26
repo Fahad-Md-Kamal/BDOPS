@@ -8,7 +8,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 class SpecialistChatView extends StatefulWidget {
   static const viewName = 'SpecialistChatView';
 
-  final int specialistId;
+  final int? specialistId;
 
   SpecialistChatView({this.specialistId});
 
@@ -18,7 +18,7 @@ class SpecialistChatView extends StatefulWidget {
 
 class _SpecialistChatViewState extends State<SpecialistChatView> {
   List<dynamic> messageList = [];
-  String _token;
+  String? _token;
 
   @override
   void initState() {
@@ -26,7 +26,7 @@ class _SpecialistChatViewState extends State<SpecialistChatView> {
     super.initState();
   }
 
-  Future<String> getToken() async {
+  Future<String?> getToken() async {
     final preferences = await SharedPreferences.getInstance();
     setState(() {
       _token = preferences.getString('accessToken');
@@ -34,7 +34,7 @@ class _SpecialistChatViewState extends State<SpecialistChatView> {
     return _token;
   }
 
-  WebViewController _controller;
+  WebViewController? _controller;
 
   @override
   Widget build(BuildContext context) {
@@ -48,11 +48,11 @@ class _SpecialistChatViewState extends State<SpecialistChatView> {
               builder: (_, dataProvider, __) {
                 return WebView(
                   initialUrl:
-                      '$baseUrl/chat/${dataProvider.getAuthUser.id}/${widget.specialistId}/$_token/',
+                      '$baseUrl/chat/${dataProvider.getAuthUser!.id}/${widget.specialistId}/$_token/',
                   javascriptMode: JavascriptMode.unrestricted,
                   onWebViewCreated: (controller) {
                     _controller = controller;
-                    return _controller;
+                    // return _controller;
                   },
                 );
               },

@@ -9,8 +9,8 @@ class AssignmentApiService {
   http_dio.Dio _dio = http_dio.Dio();
 
   Future<http_dio.Response> getAllAssignments({
-    int limit,
-    int offset,
+    int? limit,
+    int? offset,
   }) async {
     final preferences = await SharedPreferences.getInstance();
     var token = preferences.getString('accessToken');
@@ -44,7 +44,7 @@ class AssignmentApiService {
   }
 
   Future<http_dio.Response> getDetailAssignment({
-    @required int assignmentId,
+    required int? assignmentId,
   }) async {
     final preferences = await SharedPreferences.getInstance();
     var token = preferences.getString('accessToken');
@@ -60,8 +60,8 @@ class AssignmentApiService {
   }
 
   Future<http_dio.Response> updateAssignment({
-    @required Assignment assignment,
-    @required int userId,
+    required Assignment assignment,
+    required int? userId,
   }) async {
     final preferences = await SharedPreferences.getInstance();
     var token = preferences.getString('accessToken');
@@ -81,7 +81,7 @@ class AssignmentApiService {
   }
 
   Future<http_dio.Response> deleteAssignment({
-    @required assignmentId,
+    required assignmentId,
   }) async {
     final preferences = await SharedPreferences.getInstance();
     var token = preferences.getString('accessToken');
@@ -96,7 +96,7 @@ class AssignmentApiService {
     );
   }
 
-  Future<http_dio.Response> createTask({@required Task task}) async {
+  Future<http_dio.Response> createTask({required Task task}) async {
     final preferences = await SharedPreferences.getInstance();
     var token = preferences.getString('accessToken');
     return _dio.post(
@@ -115,8 +115,8 @@ class AssignmentApiService {
   }
 
   Future<http_dio.Response> updateTask({
-    @required int taskId,
-    @required String taskName,
+    required int? taskId,
+    required String? taskName,
   }) async {
     final preferences = await SharedPreferences.getInstance();
     var token = preferences.getString('accessToken');
@@ -134,7 +134,7 @@ class AssignmentApiService {
     );
   }
 
-  Future<http_dio.Response> deleteTask({@required int taskId}) async {
+  Future<http_dio.Response> deleteTask({required int? taskId}) async {
     final preferences = await SharedPreferences.getInstance();
     var token = preferences.getString('accessToken');
     return _dio.delete(

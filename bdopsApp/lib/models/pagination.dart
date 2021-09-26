@@ -1,7 +1,7 @@
 class Pagination {
-  int count;
-  String next;
-  String previous;
+  int? count;
+  String? next;
+  String? previous;
 
   Pagination({this.count, this.next, this.previous});
 

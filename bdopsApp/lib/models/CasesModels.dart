@@ -1,17 +1,17 @@
 import 'package:bdopsApp/models/user.dart';
 
 class CaseDetail {
-  int id;
-  User user;
-  int detectedImage;
-  DetectedImage checkedImage;
-  String postedOn;
-  String updatedOn;
-  User updatedBy;
-  double lat;
-  double lng;
-  bool isSolved;
-  bool isApproved;
+  int? id;
+  User? user;
+  int? detectedImage;
+  DetectedImage? checkedImage;
+  String? postedOn;
+  String? updatedOn;
+  User? updatedBy;
+  double? lat;
+  double? lng;
+  bool? isSolved;
+  bool? isApproved;
 
   CaseDetail(
       {this.id,
@@ -46,11 +46,11 @@ class CaseDetail {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['id'] = this.id;
     if (this.user != null) {
-      data['user'] = this.user.toJson();
+      data['user'] = this.user!.toJson();
     }
     data['detected_image'] = this.detectedImage;
     if (this.checkedImage != null) {
-      data['checked_image'] = this.checkedImage.toJson();
+      data['checked_image'] = this.checkedImage!.toJson();
     }
     data['posted_on'] = this.postedOn;
     data['updated_on'] = this.updatedOn;
@@ -64,11 +64,11 @@ class CaseDetail {
 }
 
 class DetectedImage {
-  int id;
-  String image;
-  String postedOn;
-  String updatedOn;
-  User user;
+  int? id;
+  String? image;
+  String? postedOn;
+  String? updatedOn;
+  User? user;
 
   DetectedImage({this.id, this.image, this.user});
 
@@ -83,7 +83,7 @@ class DetectedImage {
     data['id'] = this.id;
     data['image'] = this.image;
     if (this.user != null) {
-      data['user'] = this.user.toJson();
+      data['user'] = this.user!.toJson();
     }
     return data;
   }

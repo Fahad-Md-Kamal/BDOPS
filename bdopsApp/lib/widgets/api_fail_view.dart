@@ -4,9 +4,9 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class ApiFailedData extends StatelessWidget {
-  final String message;
+  final String? message;
 
-  ApiFailedData({@required this.message});
+  ApiFailedData({required this.message});
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +26,7 @@ class ApiFailedData extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  message,
+                  message!,
                   style: xAppBardTitle.copyWith(
                     color: Colors.grey.shade400,
                     fontSize: 30.0,

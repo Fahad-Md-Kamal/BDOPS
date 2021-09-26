@@ -2,17 +2,17 @@ import 'package:bdopsApp/models/task.dart';
 import 'package:bdopsApp/models/user.dart';
 
 class Assignment {
-  int id;
-  int issueCase;
-  int assignTo;
-  User assignedTo;
-  User createdBy;
-  String postedOn;
-  String timestamp;
-  String updatedOn;
-  String updated;
-  int totalTasks;
-  List<Task> assignmentTasks;
+  int? id;
+  int? issueCase;
+  int? assignTo;
+  User? assignedTo;
+  User? createdBy;
+  String? postedOn;
+  String? timestamp;
+  String? updatedOn;
+  String? updated;
+  int? totalTasks;
+  List<Task>? assignmentTasks;
 
   Assignment(
       {this.id,
@@ -42,9 +42,9 @@ class Assignment {
     updated = json['updated'];
     totalTasks = json['total_tasks'];
     if (json['assignment_tasks'] != null) {
-      assignmentTasks = new List<Task>();
+      assignmentTasks = [];
       json['assignment_tasks'].forEach((v) {
-        assignmentTasks.add(new Task.fromJson(v));
+        assignmentTasks!.add(new Task.fromJson(v));
       });
     }
   }
@@ -55,10 +55,10 @@ class Assignment {
     data['issue_case'] = this.issueCase;
     data['assign_to'] = this.assignTo;
     if (this.assignedTo != null) {
-      data['assigned_to'] = this.assignedTo.toJson();
+      data['assigned_to'] = this.assignedTo!.toJson();
     }
     if (this.createdBy != null) {
-      data['created_by'] = this.createdBy.toJson();
+      data['created_by'] = this.createdBy!.toJson();
     }
     data['posted_on'] = this.postedOn;
     data['timestamp'] = this.timestamp;
@@ -67,7 +67,7 @@ class Assignment {
     data['total_tasks'] = this.totalTasks;
     if (this.assignmentTasks != null) {
       data['assignment_tasks'] =
-          this.assignmentTasks.map((v) => v.toJson()).toList();
+          this.assignmentTasks!.map((v) => v.toJson()).toList();
     }
     return data;
   }

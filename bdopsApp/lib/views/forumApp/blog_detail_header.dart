@@ -10,12 +10,12 @@ import 'blog_update_form.dart';
 
 class BlogHeaderSection extends StatelessWidget {
   const BlogHeaderSection({
-    Key key,
-    @required BlogPost blogDetail,
+    Key? key,
+    required BlogPost? blogDetail,
   })  : _blogDetail = blogDetail,
         super(key: key);
 
-  final BlogPost _blogDetail;
+  final BlogPost? _blogDetail;
 
   @override
   Widget build(BuildContext context) {
@@ -25,27 +25,27 @@ class BlogHeaderSection extends StatelessWidget {
 
         return Container(
           child: ListTile(
-            leading: _blogDetail.author.image == null
+            leading: _blogDetail!.author!.image == null
                 ? Icon(
                     FontAwesomeIcons.userAlt,
                     color: Colors.teal,
                     size: 40,
                   )
                 : CircleAvatar(
-                    backgroundImage: NetworkImage(_blogDetail.author.image),
+                    backgroundImage: NetworkImage(_blogDetail!.author!.image!),
                     radius: 30.0,
                   ),
             title: Text(
-              _blogDetail.author.username ?? _blogDetail.author.email,
+              _blogDetail!.author!.username ?? _blogDetail!.author!.email!,
               style: xAppBardTitle.copyWith(
                 fontSize: 15.0,
                 color: Colors.teal,
               ),
             ),
-            subtitle: Text(_blogDetail.postedOn),
+            subtitle: Text(_blogDetail!.postedOn!),
             trailing: (_authUser == null)
                 ? SizedBox()
-                : (_blogDetail.author.id == _authUser.id ||
+                : (_blogDetail!.author!.id == _authUser.id ||
                         _authUser.isStaff == true)
                     ? IconButton(
                         icon: Icon(Icons.more_vert),
@@ -64,7 +64,7 @@ class BlogHeaderSection extends StatelessWidget {
                                     onPressed: () {
                                       Provider.of<ForumProvider>(context,
                                               listen: false)
-                                          .deleteBlogPost(_blogDetail.id);
+                                          .deleteBlogPost(_blogDetail!.id);
                                       Navigator.pop(context);
                                     },
                                   ),
@@ -77,7 +77,7 @@ class BlogHeaderSection extends StatelessWidget {
                                       Provider.of<ForumProvider>(
                                         context,
                                         listen: false,
-                                      ).fetchSingleBlog(_blogDetail.id);
+                                      ).fetchSingleBlog(_blogDetail!.id);
                                       Navigator.popAndPushNamed(
                                         context,
                                         BlogPostUpdateView.viewName,

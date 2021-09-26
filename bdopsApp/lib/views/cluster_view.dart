@@ -68,7 +68,7 @@ class _ClusterViewState extends State<ClusterView> {
     var casesList = Provider.of<CasesProvider>(context).getClasterCasesList;
 
     for (var caseItem in casesList) {
-      var latLang = LatLng(caseItem.lat, caseItem.lng);
+      var latLang = LatLng(caseItem.lat!, caseItem.lng!);
       _markers.add(
         MapUtility().createMarker(caseItem: caseItem),
       );
@@ -85,7 +85,7 @@ class _ClusterViewState extends State<ClusterView> {
         Provider.of<PatientTrackerProvider>(context).getWarnedAreaList;
 
     for (var item in warnedAreasList) {
-      var latLang = LatLng(item.lat, item.lng);
+      var latLang = LatLng(item.lat!, item.lng!);
       // _warnedMarkers.add(
       //   MapUtility().createWarnedAreaMarker(
       //     warnedAreas: item,

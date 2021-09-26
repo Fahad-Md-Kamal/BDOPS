@@ -4,10 +4,10 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class ConfirmationDialog {
   static Future confirmationDialog({
-    @required BuildContext context,
-    @required String dialogContent,
-    @required Function redButtonPress,
-    @required String dialogTitle,
+    required BuildContext context,
+    required String dialogContent,
+    required Function redButtonPress,
+    required String dialogTitle,
   }) {
     return showDialog(
       context: context,
@@ -30,7 +30,7 @@ class ConfirmationDialog {
           actions: [
             RaisedButton.icon(
               color: Colors.red,
-              onPressed: redButtonPress,
+              onPressed: redButtonPress as void Function()?,
               icon: Icon(
                 FontAwesomeIcons.trashAlt,
                 color: Colors.white,

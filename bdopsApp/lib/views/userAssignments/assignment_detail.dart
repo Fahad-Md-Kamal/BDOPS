@@ -19,8 +19,8 @@ class AssignmentDetail extends StatefulWidget {
 }
 
 class _AssignmentDetailState extends State<AssignmentDetail> {
-  User _selectedUser;
-  List<User> _usersList = [];
+  User? _selectedUser;
+  List<User>? _usersList = [];
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +36,7 @@ class _AssignmentDetailState extends State<AssignmentDetail> {
         padding: EdgeInsets.all(8.0),
         child: Consumer<AssignmentProvider>(
           builder: (_, providerData, __) {
-            User _authUser = Provider.of<AuthProvider>(context).getAuthUser;
+            User _authUser = Provider.of<AuthProvider>(context).getAuthUser!;
             Assignment _assignmentDetail = providerData.getDetailAssignment;
             return ListView(
               children: [
@@ -85,7 +85,7 @@ class _AssignmentDetailState extends State<AssignmentDetail> {
                                 ),
                               ),
                               Text(
-                                _assignmentDetail.assignedTo.email,
+                                _assignmentDetail.assignedTo!.email!,
                                 style: xAppBardTitle.copyWith(
                                   color: Colors.teal,
                                 ),
@@ -93,7 +93,7 @@ class _AssignmentDetailState extends State<AssignmentDetail> {
                             ],
                           ),
                           ReUseAbleSeperator(),
-                          if (_authUser.isAuthority)
+                          if (_authUser.isAuthority!)
                             Wrap(
                               children: [
                                 Consumer<UserProvider>(
@@ -108,12 +108,12 @@ class _AssignmentDetailState extends State<AssignmentDetail> {
                                       ),
                                       iconSize: 35.0,
                                       value: _selectedUser,
-                                      onChanged: (value) {
+                                      onChanged: (dynamic value) {
                                         setState(() {
                                           _selectedUser = value;
                                         });
                                       },
-                                      items: _usersList.map((value) {
+                                      items: _usersList!.map((value) {
                                         return DropdownMenuItem(
                                           value: value,
                                           child: Text(
@@ -159,7 +159,7 @@ class _AssignmentDetailState extends State<AssignmentDetail> {
                               color: Colors.white,
                             ),
                           ),
-                          if (_authUser.isAuthority)
+                          if (_authUser.isAuthority!)
                             RaisedButton.icon(
                               color: Colors.orange.shade600,
                               onPressed: () {
@@ -183,8 +183,8 @@ class _AssignmentDetailState extends State<AssignmentDetail> {
                         ],
                       ),
                     ),
-                    if (_assignmentDetail.assignmentTasks.length > 0)
-                      for (Task _task in _assignmentDetail.assignmentTasks)
+                    if (_assignmentDetail.assignmentTasks!.length > 0)
+                      for (Task _task in _assignmentDetail.assignmentTasks!)
                         TaskTile(task: _task),
                   ],
                 ),
@@ -195,7 +195,7 @@ class _AssignmentDetailState extends State<AssignmentDetail> {
                   onPressed: () {
                     var userId = _selectedUser == null
                         ? _assignmentDetail.assignTo
-                        : _selectedUser.id;
+                        : _selectedUser!.id;
                     providerData.updateAssignment(
                       assignment: _assignmentDetail,
                       userId: userId,
@@ -214,8 +214,8 @@ class _AssignmentDetailState extends State<AssignmentDetail> {
 
 class TaskTile extends StatelessWidget {
   const TaskTile({
-    Key key,
-    @required Task task,
+    Key? key,
+    required Task task,
   })  : _task = task,
         super(key: key);
 
@@ -223,7 +223,7 @@ class TaskTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    User _authUser = Provider.of<AuthProvider>(context).getAuthUser;
+    User? _authUser = Provider.of<AuthProvider>(context).getAuthUser;
 
     return Consumer<AssignmentProvider>(
       builder: (_, providerData, __) {
@@ -240,21 +240,21 @@ class TaskTile extends StatelessWidget {
               providerData.toggleTask(_task);
             },
             onLongPress: () {
-              if (_authUser.isAuthority)
+              if (_authUser!.isAuthority!)
                 TaskNameUpdateForm.fieldEditingDialogForm(
                   context: context,
                   task: _task,
                 );
             },
             child: Text(
-              _task.taskName,
+              _task.taskName!,
               style: xMidSizedText.copyWith(
-                color: _task.isDone ? Colors.grey : Colors.orange.shade600,
-                decoration: _task.isDone ? TextDecoration.lineThrough : null,
+                color: _task.isDone! ? Colors.grey : Colors.orange.shade600,
+                decoration: _task.isDone! ? TextDecoration.lineThrough : null,
               ),
             ),
           ),
-          trailing: _authUser.isAuthority == false
+          trailing: _authUser!.isAuthority == false
               ? SizedBox()
               : IconButton(
                   icon: Icon(
@@ -281,13 +281,13 @@ class TaskTile extends StatelessWidget {
 
 class TaskNameUpdateForm {
   static Future fieldEditingDialogForm({
-    @required BuildContext context,
-    @required Task task,
+    required BuildContext context,
+    required Task task,
   }) {
     final _formKey = GlobalKey<FormState>();
-    String _newTaskName;
+    String? _newTaskName;
     TextEditingController _taskController = TextEditingController();
-    _taskController.text = task.taskName;
+    _taskController.text = task.taskName!;
 
     return showDialog(
       context: context,
@@ -330,7 +330,7 @@ class TaskNameUpdateForm {
                         keyboardType: TextInputType.multiline,
                         maxLines: null,
                         validator: (value) {
-                          return value.isEmpty
+                          return value!.isEmpty
                               ? 'Task name cannot be empty'
                               : null;
                         },
@@ -352,8 +352,8 @@ class TaskNameUpdateForm {
                               ),
                             ),
                             onPressed: () async {
-                              if (_formKey.currentState.validate()) {
-                                _formKey.currentState.save();
+                              if (_formKey.currentState!.validate()) {
+                                _formKey.currentState!.save();
                                 assignmentProvider.updateTask(
                                   taskId: task.id,
                                   taskName: _newTaskName,

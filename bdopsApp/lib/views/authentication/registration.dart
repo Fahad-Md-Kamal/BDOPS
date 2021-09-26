@@ -5,10 +5,10 @@ import 'package:bdopsApp/widgets/form_inputfield.dart';
 import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:progress_dialog/progress_dialog.dart';
+// import 'package:progress_dialog/progress_dialog.dart';
 import 'package:provider/provider.dart';
 
-ProgressDialog pr;
+// ProgressDialog pr;
 
 class RegisterView extends StatefulWidget {
   static String viewName = 'RegisterView';
@@ -24,8 +24,8 @@ class _RegisterViewState extends State<RegisterView> {
 
   @override
   Widget build(BuildContext context) {
-    pr = ProgressDialog(context);
-    pr.style(message: 'Fetching User data');
+    // pr = ProgressDialog(context);
+    // pr.style(message: 'Fetching User data');
 
     return Scaffold(
       appBar: AppBar(
@@ -81,7 +81,7 @@ class _RegisterViewState extends State<RegisterView> {
                       }
                       if (value.length < 13) {
                         user.nid = value.trim();
-                        return '13 characters min-lenght but ${user.nid.length} were provided';
+                        return '13 characters min-lenght but ${user.nid!.length} were provided';
                       }
                     },
                     onSaved: (value) => {user.nid = value.trim()},
@@ -115,14 +115,14 @@ class _RegisterViewState extends State<RegisterView> {
                   ReUseableRoundedButton(
                     buttonText: 'SIGN UP',
                     onPressed: () async {
-                      if (!_formKey.currentState.validate()) {
+                      if (!_formKey.currentState!.validate()) {
                         return;
                       }
-                      _formKey.currentState.save();
-                      await pr.show();
+                      _formKey.currentState!.save();
+                      // await pr.show();
                       var resp = await providerData.registerUser(user);
                       if (resp == true) {
-                        _formKey.currentState.reset();
+                        _formKey.currentState!.reset();
                         Navigator.pushReplacementNamed(
                             context, ClusterView.viewName);
 
@@ -137,7 +137,7 @@ class _RegisterViewState extends State<RegisterView> {
                         );
                       } else {
                         Fluttertoast.showToast(
-                          msg: providerData.getMessage,
+                          msg: providerData.getMessage!,
                           toastLength: Toast.LENGTH_SHORT,
                           gravity: ToastGravity.BOTTOM,
                           timeInSecForIosWeb: 2,
@@ -146,7 +146,7 @@ class _RegisterViewState extends State<RegisterView> {
                           fontSize: 16.0,
                         );
                       }
-                      pr.hide();
+                      // pr.hide();
                     },
                   )
                 ],

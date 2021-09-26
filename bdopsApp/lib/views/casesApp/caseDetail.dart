@@ -21,7 +21,7 @@ class _CaseDetailViewState extends State<CaseDetailView> {
       appBar: AppBar(),
       body: Consumer<CasesProvider>(
         builder: (_, casesProvider, __) {
-          var _detailCase = casesProvider.getDetailCase;
+          var _detailCase = casesProvider.getDetailCase!;
           return ListView(
             children: [
               Padding(
@@ -48,7 +48,7 @@ class _CaseDetailViewState extends State<CaseDetailView> {
                       ),
                     ),
                     SizedBox(height: 10.0),
-                    Image.network(_detailCase.checkedImage.image),
+                    Image.network(_detailCase.checkedImage!.image!),
                     SizedBox(height: 10.0),
                     Center(
                       child: Text(
@@ -60,7 +60,7 @@ class _CaseDetailViewState extends State<CaseDetailView> {
                     ),
                     SizedBox(height: 30.0),
                     Text(
-                      'Submitted By: ${casesProvider.getDetailCase.user.email}',
+                      'Submitted By: ${casesProvider.getDetailCase!.user!.email}',
                       style: xMidSizedText.copyWith(
                         fontSize: 20.00,
                         color: Colors.grey.shade700,
@@ -68,7 +68,7 @@ class _CaseDetailViewState extends State<CaseDetailView> {
                     ),
                     SizedBox(height: 10.0),
                     Text(
-                      'Submitted On: ${casesProvider.getDetailCase.postedOn}',
+                      'Submitted On: ${casesProvider.getDetailCase!.postedOn}',
                       style: xMidSizedText.copyWith(
                         fontSize: 20.00,
                         color: Colors.grey.shade700,
@@ -79,7 +79,7 @@ class _CaseDetailViewState extends State<CaseDetailView> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         if (_autUser != null)
-                          if (_detailCase.isApproved &&
+                          if (_detailCase.isApproved! &&
                               (_autUser.isAuthority == true ||
                                   _autUser.isStaff == true))
                             RaisedButton(
@@ -101,7 +101,7 @@ class _CaseDetailViewState extends State<CaseDetailView> {
                               ),
                             ),
                         if (_autUser != null)
-                          if (_detailCase.isApproved &&
+                          if (_detailCase.isApproved! &&
                               (_autUser.isAuthority == true ||
                                   _autUser.isStaff == true))
                             RaisedButton(
@@ -135,7 +135,7 @@ class _CaseDetailViewState extends State<CaseDetailView> {
                                 ),
                               ),
                             ),
-                        if (_autUser.isAuthority == true ||
+                        if (_autUser!.isAuthority == true ||
                             _autUser.isStaff == true)
                           _detailCase.isApproved == false
                               ? RaisedButton(

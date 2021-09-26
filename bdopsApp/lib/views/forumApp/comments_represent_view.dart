@@ -11,13 +11,13 @@ import 'package:provider/provider.dart';
 
 class CommentRepresentation extends StatelessWidget {
   const CommentRepresentation({
-    Key key,
-    @required BlogPost blogDetail,
-    @required this.comment,
+    Key? key,
+    required BlogPost? blogDetail,
+    required this.comment,
   })  : _blogDetail = blogDetail,
         super(key: key);
 
-  final BlogPost _blogDetail;
+  final BlogPost? _blogDetail;
   final CommentModel comment;
 
   @override
@@ -42,7 +42,7 @@ class CommentRepresentation extends StatelessWidget {
                       borderRadius: BorderRadius.circular(80.0),
                       boxShadow: [
                         BoxShadow(
-                          color: _blogDetail.author.image == null
+                          color: _blogDetail!.author!.image == null
                               ? Colors.white
                               : Colors.teal.withOpacity(.2),
                           blurRadius: 10,
@@ -51,7 +51,7 @@ class CommentRepresentation extends StatelessWidget {
                         ),
                       ],
                     ),
-                    child: _blogDetail.author.image == null
+                    child: _blogDetail!.author!.image == null
                         ? Icon(
                             FontAwesomeIcons.userAlt,
                             size: 40.0,
@@ -59,7 +59,7 @@ class CommentRepresentation extends StatelessWidget {
                           )
                         : CircleAvatar(
                             backgroundImage: NetworkImage(
-                              comment.author.image,
+                              comment.author!.image!,
                             ),
                             radius: 30.0,
                           ),
@@ -68,7 +68,7 @@ class CommentRepresentation extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        comment.author.email,
+                        comment.author!.email!,
                         style: xAppBardTitle.copyWith(
                           fontSize: 15.0,
                           color: Colors.teal.shade800,
@@ -85,7 +85,7 @@ class CommentRepresentation extends StatelessWidget {
                   ),
                 ],
               ),
-              Text(comment.content, style: xHighligtedText),
+              Text(comment.content!, style: xHighligtedText),
               ReUseAbleSeperator(),
               Column(
                 children: [
@@ -93,7 +93,7 @@ class CommentRepresentation extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       if (_authUser != null &&
-                          (_authUser.id == comment.author.id ||
+                          (_authUser.id == comment.author!.id ||
                               _authUser.isAuthority == true))
                         IconButton(
                           onPressed: () {
@@ -135,7 +135,7 @@ class CommentRepresentation extends StatelessWidget {
                 ],
               ),
               if (comment.replies != null)
-                for (var reply in comment.replies)
+                for (var reply in comment.replies!)
                   RepliesRepresentation(
                     reply: reply,
                     comment: comment,
@@ -150,12 +150,12 @@ class CommentRepresentation extends StatelessWidget {
 
 class RepliesRepresentation extends StatelessWidget {
   const RepliesRepresentation({
-    Key key,
-    @required this.reply,
-    @required this.comment,
+    Key? key,
+    required this.reply,
+    required this.comment,
   }) : super(key: key);
 
-  final Reply reply;
+  final Reply? reply;
   final CommentModel comment;
 
   @override
@@ -171,7 +171,7 @@ class RepliesRepresentation extends StatelessWidget {
               Flexible(
                 child: Text(
                   // TODO: Format the Data time
-                  'Replied By: ${reply.author.email} \nOn: ${reply.postedOn}',
+                  'Replied By: ${reply!.author!.email} \nOn: ${reply!.postedOn}',
                   style: xHighligtedText.copyWith(
                     color: Colors.orange.shade700,
                   ),
@@ -180,10 +180,10 @@ class RepliesRepresentation extends StatelessWidget {
             ],
           ),
           ReUseAbleSeperator(),
-          Text(reply.content),
+          Text(reply!.content!),
           ReUseAbleSeperator(),
           if (_authUser != null &&
-              (_authUser.id == reply.author.id ||
+              (_authUser.id == reply!.author!.id ||
                   _authUser.isAuthority == true))
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
@@ -212,7 +212,7 @@ class RepliesRepresentation extends StatelessWidget {
                                   listen: false,
                                 ).deleteReply(
                                   commentId: comment.id,
-                                  replyId: reply.id,
+                                  replyId: reply!.id,
                                 );
                                 Navigator.pop(context);
                               },

@@ -7,8 +7,8 @@ class PatientTrackingApiService {
   http_dio.Dio _dio = http_dio.Dio();
 
   Future getPatientList({
-    int limit,
-    int offset,
+    int? limit,
+    int? offset,
   }) async {
     return await _dio.get(
       '$baseUrl/patient/list/?limit=$limit&offset=$offset',
@@ -18,7 +18,7 @@ class PatientTrackingApiService {
     );
   }
 
-  Future getPatientDetail({@required patientId}) async {
+  Future getPatientDetail({required patientId}) async {
     return await _dio.get(
       '$baseUrl/patient/detail/$patientId',
       options: http_dio.Options(
@@ -28,8 +28,8 @@ class PatientTrackingApiService {
   }
 
   Future<http_dio.Response> createPatientData({
-    @required String patientName,
-    @required DateTime patientDoB,
+    required String? patientName,
+    required DateTime? patientDoB,
   }) async {
     final preferences = await SharedPreferences.getInstance();
     http_dio.FormData formData = http_dio.FormData.fromMap(
@@ -52,7 +52,7 @@ class PatientTrackingApiService {
   }
 
   Future<http_dio.Response> removePatientData({
-    @required int patientId,
+    required int? patientId,
   }) async {
     final preferences = await SharedPreferences.getInstance();
 
@@ -68,9 +68,9 @@ class PatientTrackingApiService {
   }
 
   Future<http_dio.Response> storeWarnedAreas({
-    @required int patientId,
-    @required double lat,
-    @required double lng,
+    required int? patientId,
+    required double lat,
+    required double lng,
   }) async {
     final preferences = await SharedPreferences.getInstance();
     http_dio.FormData formData = http_dio.FormData.fromMap(
@@ -94,8 +94,8 @@ class PatientTrackingApiService {
   }
 
   Future getWarnedAreaList({
-    int limit,
-    int offset,
+    int? limit,
+    int? offset,
   }) async {
     return await _dio.get(
       '$baseUrl/patient/warned-area/list/?limit=$limit&offset=$offset',

@@ -9,11 +9,11 @@ class PatientTrackerProvider with ChangeNotifier {
   PatientInfo _patientInfo = PatientInfo();
   List<PatientInfo> _patientInfoList = [];
   List<WarnedAreas> _warnedAreasList = [];
-  String _message;
+  String? _message;
 
   Future<bool> fetchPatientList({
-    int limit,
-    int offset,
+    int? limit,
+    int? offset,
   }) async {
     try {
       var response = await PatientTrackingApiService().getPatientList(
@@ -33,8 +33,8 @@ class PatientTrackerProvider with ChangeNotifier {
   }
 
   Future<bool> createPatientData({
-    String patientName,
-    DateTime patientDoB,
+    String? patientName,
+    DateTime? patientDoB,
   }) async {
     var response = await PatientTrackingApiService().createPatientData(
       patientName: patientName,
@@ -57,9 +57,9 @@ class PatientTrackerProvider with ChangeNotifier {
   }
 
   Future<bool> createWarnedArea({
-    @required int patientId,
-    @required double lat,
-    @required double lng,
+    required int? patientId,
+    required double lat,
+    required double lng,
   }) async {
     var response = await PatientTrackingApiService().storeWarnedAreas(
       patientId: patientId,
@@ -72,8 +72,8 @@ class PatientTrackerProvider with ChangeNotifier {
   }
 
   Future<bool> fetchWarnedAreaList({
-    int limit,
-    int offset,
+    int? limit,
+    int? offset,
   }) async {
     try {
       var response = await PatientTrackingApiService().getWarnedAreaList(
@@ -93,7 +93,7 @@ class PatientTrackerProvider with ChangeNotifier {
   }
 
   Future<bool> deletePatinet({
-    @required int patientId,
+    required int? patientId,
   }) async {
     try {
       await PatientTrackingApiService().removePatientData(patientId: patientId);
@@ -138,7 +138,7 @@ class PatientTrackerProvider with ChangeNotifier {
   }
 
   void _addWarnedArea(value) {
-    _patientInfo.warnedAreas.add(value);
+    _patientInfo.warnedAreas!.add(value);
     notifyListeners();
   }
 
@@ -146,5 +146,5 @@ class PatientTrackerProvider with ChangeNotifier {
   List<PatientInfo> get getPatientList => _patientInfoList;
   List<WarnedAreas> get getWarnedAreaList => _warnedAreasList;
   PatientInfo get getPatientDetail => _patientInfo;
-  String get getMessage => _message;
+  String? get getMessage => _message;
 }

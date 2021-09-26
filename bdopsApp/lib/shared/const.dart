@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 // const String baseUrl = 'http://192.168.0.102:8000';
-const String baseUrl = 'https://bdops.herokuapp.com';
+const String baseUrl = 'https://fmkprojfinal.pythonanywhere.com';
 
 const stripeKey = 'pk_test_K05P8fUTdXXbEEqMiLAmbjie00UpDcH7J0';
 
@@ -46,7 +46,7 @@ class XLayoutDesignConsts {
 
 class ReUseAbleSeperator extends StatelessWidget {
   const ReUseAbleSeperator({
-    Key key,
+    Key? key,
   }) : super(key: key);
 
   @override

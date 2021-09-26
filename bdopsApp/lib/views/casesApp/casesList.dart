@@ -112,7 +112,7 @@ class _CaseListViewState extends State<CaseListView> {
 }
 
 class CasesListItem extends StatelessWidget {
-  CasesListItem({@required this.caseObject});
+  CasesListItem({required this.caseObject});
   final CaseDetail caseObject;
 
   @override
@@ -125,9 +125,9 @@ class CasesListItem extends StatelessWidget {
         ).fetchCaseDetail(caseObject.id);
         Navigator.pushNamed(context, CaseDetailView.viewName);
       },
-      leading: Image.network(caseObject.checkedImage.image),
+      leading: Image.network(caseObject.checkedImage!.image!),
       title: Text('Case # ${caseObject.id}'),
-      subtitle: Text('${caseObject.user.email}\n${caseObject.postedOn}'),
+      subtitle: Text('${caseObject.user!.email}\n${caseObject.postedOn}'),
       trailing: caseObject.isSolved == false
           ? Icon(
               Icons.warning,

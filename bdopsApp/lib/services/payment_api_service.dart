@@ -6,8 +6,8 @@ class PaymentApiService {
   http_dio.Dio _dio = http_dio.Dio();
 
   Future<http_dio.Response> createPyamentSession({
-    @required double amount,
-    @required String donatorName,
+    required double amount,
+    required String? donatorName,
   }) async {
     return await _dio.post(
       '$baseUrl/donation/',
@@ -19,8 +19,8 @@ class PaymentApiService {
   }
 
   Future<http_dio.Response> storeDonationData({
-    @required donator,
-    @required donatedAmount,
+    required donator,
+    required donatedAmount,
   }) {
     return _dio.post(
       '$baseUrl/donation/list-create/',
@@ -32,8 +32,8 @@ class PaymentApiService {
   }
 
   Future<http_dio.Response> getDonationList({
-    int limit,
-    int offset,
+    int? limit,
+    int? offset,
   }) async {
     return _dio
         .get('$baseUrl/donation/list-create/?limit=$limit&offset=$offset');

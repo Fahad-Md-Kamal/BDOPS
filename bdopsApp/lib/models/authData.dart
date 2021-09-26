@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:http/http.dart';
 
 class AuthTokens {
-  String refresh;
-  String access;
+  String? refresh;
+  String? access;
 
   AuthTokens({this.refresh, this.access});
 
@@ -30,7 +30,7 @@ class AuthError {
     this.nonFieldErrors,
   });
 
-  List<String> nonFieldErrors;
+  List<String>? nonFieldErrors;
 
   factory AuthError.fromJson(Map<String, dynamic> json) => AuthError(
         nonFieldErrors:
@@ -38,7 +38,7 @@ class AuthError {
       );
 
   Map<String, dynamic> toJson() => {
-        "non_field_errors": List<dynamic>.from(nonFieldErrors.map((x) => x)),
+        "non_field_errors": List<dynamic>.from(nonFieldErrors!.map((x) => x)),
       };
 
   String decodeErrorMessage(Response data) {

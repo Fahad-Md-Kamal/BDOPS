@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 
 class ReUseableFormInputField extends StatelessWidget {
-  final Function validators;
-  final Function onSaved;
-  final Function onChanged;
+  final Function? validators;
+  final Function? onSaved;
+  final Function? onChanged;
   final String labelText;
   final bool obsecureText;
-  final TextEditingController controller;
+  final TextEditingController? controller;
 
   ReUseableFormInputField({
-    @required this.labelText,
+    required this.labelText,
     this.validators,
     this.onSaved,
     this.onChanged,
@@ -22,9 +22,9 @@ class ReUseableFormInputField extends StatelessWidget {
     return TextFormField(
       obscureText: obsecureText,
       decoration: InputDecoration(labelText: labelText),
-      validator: validators,
-      onSaved: onSaved,
-      onChanged: onChanged,
+      validator: validators as String? Function(String?)?,
+      onSaved: onSaved as void Function(String?)?,
+      onChanged: onChanged as void Function(String)?,
       controller: controller,
     );
   }

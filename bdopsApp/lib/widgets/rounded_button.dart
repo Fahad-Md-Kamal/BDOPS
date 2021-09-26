@@ -6,8 +6,8 @@ class ReUseableRoundedButton extends StatelessWidget {
   final Color buttonColor;
 
   ReUseableRoundedButton({
-    @required this.buttonText,
-    @required this.onPressed,
+    required this.buttonText,
+    required this.onPressed,
     this.buttonColor = Colors.teal,
   });
 
@@ -18,7 +18,7 @@ class ReUseableRoundedButton extends StatelessWidget {
       color: buttonColor,
       borderRadius: BorderRadius.circular(30.0),
       child: MaterialButton(
-        onPressed: onPressed,
+        onPressed: onPressed as void Function()?,
         child: Text(
           buttonText,
           style: TextStyle(

@@ -65,7 +65,7 @@ class AppSideNav extends StatelessWidget {
                       },
                       child: Column(
                         children: [
-                          providerData.getAuthUser.image == null
+                          providerData.getAuthUser!.image == null
                               ? Icon(
                                   FontAwesomeIcons.userAstronaut,
                                   size: 100.0,
@@ -74,7 +74,7 @@ class AppSideNav extends StatelessWidget {
                               : CircleAvatar(
                                   maxRadius: 100.0,
                                   backgroundImage: NetworkImage(
-                                      providerData.getAuthUser.image),
+                                      providerData.getAuthUser!.image!),
                                 ),
                           Container(
                             padding: EdgeInsets.only(left: 100.0),
@@ -88,9 +88,9 @@ class AppSideNav extends StatelessWidget {
                           Text(
                             providerData.getAuthUser == null
                                 ? 'Guest'
-                                : providerData.getAuthUser.username == null
-                                    ? providerData.getAuthUser.email
-                                    : providerData.getAuthUser.username,
+                                : providerData.getAuthUser!.username == null
+                                    ? providerData.getAuthUser!.email!
+                                    : providerData.getAuthUser!.username!,
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 22.0,
@@ -100,7 +100,7 @@ class AppSideNav extends StatelessWidget {
                           Text(
                             providerData.getAuthUser == null
                                 ? 'Please Login'
-                                : providerData.getAuthUser.email,
+                                : providerData.getAuthUser!.email!,
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 16.0,
@@ -197,22 +197,22 @@ class AppSideNav extends StatelessWidget {
               },
             ),
             if (_authUser != null)
-              if (_authUser.isAuthority || _authUser.isStaff)
+              if (_authUser.isAuthority! || _authUser.isStaff!)
                 SideNavOption(
                   navName: 'Chart',
                   iconData: FontAwesomeIcons.chartBar,
                   iconColor: Colors.teal,
                   onPress: () {
-                    Provider.of<CasesProvider>(context, listen: false)
-                        .fetchChartData()
-                        .then((value) => {
-                              Navigator.of(context)
-                                  .pushReplacementNamed(CasesChartView.viewName)
-                            });
+                    // Provider.of<CasesProvider>(context, listen: false)
+                    //     .fetchChartData()
+                    //     .then((value) => {
+                    //           Navigator.of(context)
+                    //               .pushReplacementNamed(CasesChartView.viewName)
+                    //         });
                   },
                 ),
             if (_authUser != null)
-              if (_authUser.isAuthority || _authUser.isStaff)
+              if (_authUser.isAuthority! || _authUser.isStaff!)
                 SideNavOption(
                   navName: 'Assignments',
                   iconData: Icons.assignment,
@@ -243,7 +243,7 @@ class AppSideNav extends StatelessWidget {
                 },
               ),
             if (_authUser != null)
-              if (_authUser.isAuthority || _authUser.isStaff)
+              if (_authUser.isAuthority! || _authUser.isStaff!)
                 SideNavOption(
                   navName: 'Patinet',
                   iconData: Icons.hotel,
@@ -264,12 +264,12 @@ class SideNavOption extends StatelessWidget {
   final IconData iconData;
   final Color iconColor;
   final String navName;
-  final Function onPress;
+  final Function? onPress;
 
   SideNavOption({
-    @required this.iconData,
-    @required this.iconColor,
-    @required this.navName,
+    required this.iconData,
+    required this.iconColor,
+    required this.navName,
     this.onPress,
   });
 
@@ -278,7 +278,7 @@ class SideNavOption extends StatelessWidget {
     return ListTile(
       contentPadding: EdgeInsets.symmetric(horizontal: 50.0),
       selected: true,
-      onTap: onPress,
+      onTap: onPress as void Function()?,
       leading: Icon(
         iconData,
         color: iconColor,

@@ -181,7 +181,7 @@ class _BlogPostListViewState extends State<BlogPostListView> {
       if (_scrollController.position.maxScrollExtent ==
           _scrollController.position.pixels) {
         currentItem += xRequestItemLimit;
-        if (currentItem < _pagination.count) {
+        if (currentItem < _pagination.count!) {
           Provider.of<ForumProvider>(
             context,
             listen: false,
@@ -230,7 +230,7 @@ class _BlogPostListViewState extends State<BlogPostListView> {
                           BlogHeaderSection(blogDetail: _blogPost),
                           ReUseAbleSeperator(),
                           Text(
-                            _blogPost.title,
+                            _blogPost.title!,
                             textAlign: TextAlign.center,
                             style: xAppBardTitle.copyWith(
                               fontSize: 18.0,
@@ -244,7 +244,7 @@ class _BlogPostListViewState extends State<BlogPostListView> {
                                 Container(
                                   margin: EdgeInsets.symmetric(
                                       vertical: 5.0, horizontal: 5.0),
-                                  child: Image.network(_blogPost.contentImage),
+                                  child: Image.network(_blogPost.contentImage!),
                                 ),
                               ],
                             ),
@@ -252,7 +252,7 @@ class _BlogPostListViewState extends State<BlogPostListView> {
                             Container(
                               padding: const EdgeInsets.all(10.0),
                               margin: EdgeInsets.symmetric(vertical: 5.0),
-                              child: Text(_blogPost.content),
+                              child: Text(_blogPost.content!),
                             ),
                           if (_blogPost.totalComments != null)
                             Container(

@@ -70,10 +70,10 @@ class Bdops extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        primaryColor: Colors.teal,
-        buttonColor: Colors.orange,
-      ),
+      // theme: ThemeData(
+      //   primaryColor: Colors.teal,
+      //   buttonColor: Colors.orange,
+      // ),
       initialRoute: BdopsSplashView.viewName,
       routes: {
         BdopsSplashView.viewName: (context) => BdopsSplashView(),
@@ -98,7 +98,7 @@ class Bdops extends StatelessWidget {
         CaseListView.viewName: (context) => CaseListView(),
         CaseSubmitFormView.viewName: (context) => CaseSubmitFormView(),
         CaseDetailView.viewName: (context) => CaseDetailView(),
-        CasesChartView.viewName: (context) => CasesChartView(),
+        // CasesChartView.viewName: (context) => CasesChartView(),
         PatientListView.viewName: (context) => PatientListView(),
         PatientDetailView.viewName: (context) => PatientDetailView(),
         PatientFormView.viewName: (context) => PatientFormView(),

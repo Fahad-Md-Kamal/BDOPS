@@ -5,15 +5,15 @@ import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 
 class DonationProvider extends ChangeNotifier {
-  Pagination _donationPagination = Pagination();
-  List<Donation> _donationList = List<Donation>();
-  String _sessionId;
-  String _message;
+  Pagination? _donationPagination = Pagination();
+  List<Donation> _donationList = [];
+  String? _sessionId;
+  String? _message;
   dynamic _sessionResponse;
 
   Future<bool> fetchDonationList({
-    int limit,
-    int offset,
+    int? limit,
+    int? offset,
   }) async {
     try {
       var response = await PaymentApiService().getDonationList(
@@ -32,8 +32,8 @@ class DonationProvider extends ChangeNotifier {
   }
 
   Future<bool> createDonationSession({
-    @required double amount,
-    @required String donatorName,
+    required double amount,
+    required String? donatorName,
   }) async {
     try {
       var response = await PaymentApiService().createPyamentSession(
@@ -92,7 +92,7 @@ class DonationProvider extends ChangeNotifier {
     _sessionResponse = data;
   }
 
-  void _setClientSecret(String data) {
+  void _setClientSecret(String? data) {
     _sessionId = data;
     notifyListeners();
   }
@@ -102,9 +102,9 @@ class DonationProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Pagination get getDonationPagination => _donationPagination;
-  String get getClientSecret => _sessionId;
-  String get getMessage => _message;
+  Pagination? get getDonationPagination => _donationPagination;
+  String? get getClientSecret => _sessionId;
+  String? get getMessage => _message;
   dynamic get getSessonResponse => _sessionResponse;
   List<Donation> get getDonationList => _donationList;
 }

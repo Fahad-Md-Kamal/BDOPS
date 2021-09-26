@@ -34,7 +34,7 @@ class _PatientListViewState extends State<PatientListView> {
       if (_scrollController.position.maxScrollExtent ==
           _scrollController.position.pixels) {
         currentItem += xRequestItemLimit;
-        if (currentItem < _pagination.count) {
+        if (currentItem < _pagination.count!) {
           Provider.of<PatientTrackerProvider>(
             context,
             listen: false,
@@ -86,16 +86,16 @@ class _PatientListViewState extends State<PatientListView> {
                       Navigator.pushNamed(context, PatientDetailView.viewName);
                     } else {
                       Fluttertoast.showToast(
-                        msg: patientTrackerProvider.getMessage,
+                        msg: patientTrackerProvider.getMessage!,
                         backgroundColor: Colors.red,
                       );
                     }
                   });
                 },
                 // TODO: This should be updated with real data.
-                leading: Text(patient.name),
-                title: Text(patient.postedOn),
-                subtitle: Text(patient.storedBy.email),
+                leading: Text(patient.name!),
+                title: Text(patient.postedOn!),
+                subtitle: Text(patient.storedBy!.email!),
                 trailing: Text(
                   patient.isStillPositive == true ? "Positive" : "Negetive",
                 ),

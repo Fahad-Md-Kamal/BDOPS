@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 
 class ReUseableCheckboxTile extends StatelessWidget {
   ReUseableCheckboxTile({
-    @required this.role,
-    @required this.roleName,
+    required this.role,
+    required this.roleName,
     this.checkBoxCallback,
   });
 
-  final bool role;
+  final bool? role;
   final String roleName;
-  final Function checkBoxCallback;
+  final Function? checkBoxCallback;
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +19,7 @@ class ReUseableCheckboxTile extends StatelessWidget {
       leading: Checkbox(
         activeColor: Colors.yellow.shade900,
         value: role,
-        onChanged: checkBoxCallback,
+        onChanged: checkBoxCallback as void Function(bool?)?,
       ),
       trailing: Text(
         roleName,

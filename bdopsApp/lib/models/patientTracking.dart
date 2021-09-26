@@ -1,16 +1,16 @@
 import 'package:bdopsApp/models/user.dart';
 
 class PatientInfo {
-  int id;
-  String name;
-  String dateOfBirth;
-  User storedBy;
-  bool isStillPositive;
-  String postedOn;
-  String updatedOn;
-  String timestamp;
-  String updated;
-  List<WarnedAreas> warnedAreas;
+  int? id;
+  String? name;
+  String? dateOfBirth;
+  User? storedBy;
+  bool? isStillPositive;
+  String? postedOn;
+  String? updatedOn;
+  String? timestamp;
+  String? updated;
+  List<WarnedAreas>? warnedAreas;
 
   PatientInfo(
       {this.id,
@@ -36,9 +36,9 @@ class PatientInfo {
     timestamp = json['timestamp'];
     updated = json['updated'];
     if (json['warned_areas'] != null) {
-      warnedAreas = new List<WarnedAreas>();
+      warnedAreas = [];
       json['warned_areas'].forEach((v) {
-        warnedAreas.add(new WarnedAreas.fromJson(v));
+        warnedAreas!.add(new WarnedAreas.fromJson(v));
       });
     }
   }
@@ -49,7 +49,7 @@ class PatientInfo {
     data['name'] = this.name;
     data['date_of_birth'] = this.dateOfBirth;
     if (this.storedBy != null) {
-      data['stored_by'] = this.storedBy.toJson();
+      data['stored_by'] = this.storedBy!.toJson();
     }
     data['is_still_positive'] = this.isStillPositive;
     data['posted_on'] = this.postedOn;
@@ -57,21 +57,21 @@ class PatientInfo {
     data['timestamp'] = this.timestamp;
     data['updated'] = this.updated;
     if (this.warnedAreas != null) {
-      data['warned_areas'] = this.warnedAreas.map((v) => v.toJson()).toList();
+      data['warned_areas'] = this.warnedAreas!.map((v) => v.toJson()).toList();
     }
     return data;
   }
 }
 
 class WarnedAreas {
-  int id;
-  int patient;
-  double lat;
-  double lng;
-  String postedOn;
-  String updatedOn;
-  String timestamp;
-  String updated;
+  int? id;
+  int? patient;
+  double? lat;
+  double? lng;
+  String? postedOn;
+  String? updatedOn;
+  String? timestamp;
+  String? updated;
 
   WarnedAreas(
       {this.id,

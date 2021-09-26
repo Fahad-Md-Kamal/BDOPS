@@ -39,7 +39,7 @@ class _AssignmentsViewState extends State<AssignmentsView> {
       if (_scrollController.position.maxScrollExtent ==
           _scrollController.position.pixels) {
         currentItem += xRequestItemLimit;
-        if (currentItem < _pagination.count) {
+        if (currentItem < _pagination.count!) {
           Provider.of<AssignmentProvider>(
             context,
             listen: false,
@@ -60,7 +60,7 @@ class _AssignmentsViewState extends State<AssignmentsView> {
       body: Consumer<AssignmentProvider>(
         builder: (_, providerData, __) {
           _pagination = providerData.getAssignmentPagination;
-          User _authUser = Provider.of<AuthProvider>(context).getAuthUser;
+          User? _authUser = Provider.of<AuthProvider>(context).getAuthUser;
           return ListView.builder(
             controller: _scrollController,
             itemCount: providerData.getAssignmentsList.length,
@@ -77,7 +77,7 @@ class _AssignmentsViewState extends State<AssignmentsView> {
                           hintText: 'Search..',
                         ),
                       ),
-                      trailing: _authUser.isAuthority == false
+                      trailing: _authUser!.isAuthority == false
                           ? SizedBox()
                           : RaisedButton.icon(
                               color: Colors.teal,
@@ -130,8 +130,8 @@ class _AssignmentsViewState extends State<AssignmentsView> {
 
 class AssignmentListTile extends StatelessWidget {
   const AssignmentListTile({
-    Key key,
-    @required Assignment assignment,
+    Key? key,
+    required Assignment assignment,
   })  : _assignment = assignment,
         super(key: key);
 
@@ -139,10 +139,10 @@ class AssignmentListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    User _authUser = Provider.of<AuthProvider>(context).getAuthUser;
+    User? _authUser = Provider.of<AuthProvider>(context).getAuthUser;
     return GestureDetector(
       onLongPress: () {
-        if (_authUser.isAuthority)
+        if (_authUser!.isAuthority!)
           ConfirmationDialog.confirmationDialog(
             context: context,
             dialogTitle: ' Confirmation !',
@@ -248,7 +248,7 @@ class AssignmentListTile extends StatelessWidget {
                   /// Task Created By the backend
                   Flexible(
                     child: Text(
-                      _assignment.createdBy.email,
+                      _assignment.createdBy!.email!,
                       style: xMidSizedText,
                     ),
                   ),

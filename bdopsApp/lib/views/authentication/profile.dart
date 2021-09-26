@@ -7,7 +7,7 @@ import 'package:bdopsApp/widgets/rounded_button.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:progress_dialog/progress_dialog.dart';
+// import 'package:progress_dialog/progress_dialog.dart';
 import 'package:provider/provider.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -18,10 +18,10 @@ class Profile extends StatefulWidget {
   _ProfileState createState() => _ProfileState();
 }
 
-ProgressDialog pr;
+// ProgressDialog pr;
 
 class _ProfileState extends State<Profile> {
-  File _image;
+  File? _image;
   final picker = ImagePicker();
 
   TextEditingController _usernameController = TextEditingController();
@@ -31,11 +31,11 @@ class _ProfileState extends State<Profile> {
   void _getImage() async {
     final pickedFile = await picker.getImage(source: ImageSource.gallery);
     setState(() {
-      _image = File(pickedFile.path);
+      _image = File(pickedFile!.path);
     });
   }
 
-  User _user = User();
+  User? _user = User();
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
@@ -47,12 +47,12 @@ class _ProfileState extends State<Profile> {
 
   @override
   Widget build(BuildContext context) {
-    _usernameController.text = _user.username;
-    _firstnameController.text = _user.firstName;
-    _lastnameController.text = _user.lastName;
+    _usernameController.text = _user!.username!;
+    _firstnameController.text = _user!.firstName!;
+    _lastnameController.text = _user!.lastName!;
 
-    pr = ProgressDialog(context);
-    pr.style(message: 'Updating Profile');
+    // pr = ProgressDialog(context);
+    // pr.style(message: 'Updating Profile');
 
     return Consumer<AuthProvider>(
       builder: (_, providerData, __) => Scaffold(
@@ -60,7 +60,7 @@ class _ProfileState extends State<Profile> {
           backgroundColor: Colors.teal,
           centerTitle: true,
           title: Text(
-            providerData.getAuthUser.username ?? providerData.getAuthUser.email,
+            providerData.getAuthUser!.username ?? providerData.getAuthUser!.email!,
             style: TextStyle(
               fontSize: 25.0,
               fontWeight: FontWeight.bold,
@@ -102,7 +102,7 @@ class _ProfileState extends State<Profile> {
                                 boxShadow: [
                                   BoxShadow(
                                       color:
-                                          _user.image == null && _image == null
+                                          _user!.image == null && _image == null
                                               ? Colors.white
                                               : Colors.grey,
                                       spreadRadius: 3,
@@ -114,10 +114,10 @@ class _ProfileState extends State<Profile> {
                               child: _image != null
                                   ? CircleAvatar(
                                       maxRadius: 80.0,
-                                      backgroundImage: FileImage(_image),
+                                      backgroundImage: FileImage(_image!),
                                     )
                                   // Check if the user's profile pic is empty
-                                  : providerData.getAuthUser.image == null
+                                  : providerData.getAuthUser!.image == null
                                       ? Icon(
                                           FontAwesomeIcons.userCircle,
                                           size: 150,
@@ -127,7 +127,7 @@ class _ProfileState extends State<Profile> {
                                       : CircleAvatar(
                                           maxRadius: 80.0,
                                           backgroundImage: NetworkImage(
-                                            providerData.getAuthUser.image,
+                                            providerData.getAuthUser!.image!,
                                           ),
                                         ),
                             ),
@@ -154,12 +154,12 @@ class _ProfileState extends State<Profile> {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             ReadOnlyTextField(
-                              text: _user.email,
+                              text: _user!.email,
                               colors: Colors.teal.shade700,
                               fontSize: 22.0,
                             ),
                             ReadOnlyTextField(
-                              text: 'NID: ' + _user.nid,
+                              text: 'NID: ' + _user!.nid!,
                               colors: Colors.grey.shade600,
                               fontSize: 16.0,
                             ),
@@ -187,13 +187,13 @@ class _ProfileState extends State<Profile> {
                         ReUseableRoundedButton(
                           buttonText: 'UPDATE',
                           onPressed: () async {
-                            await pr.show();
-                            _user.username = _usernameController.text;
-                            _user.firstName = _firstnameController.text;
-                            _user.lastName = _lastnameController.text;
+                            // await pr.show();
+                            _user!.username = _usernameController.text;
+                            _user!.firstName = _firstnameController.text;
+                            _user!.lastName = _lastnameController.text;
 
                             var result = await providerData.updateProfile(
-                              user: _user,
+                              user: _user!,
                               image: _image,
                             );
 
@@ -212,7 +212,7 @@ class _ProfileState extends State<Profile> {
                               );
                             } else {
                               Fluttertoast.showToast(
-                                msg: providerData.getMessage,
+                                msg: providerData.getMessage!,
                                 toastLength: Toast.LENGTH_SHORT,
                                 gravity: ToastGravity.BOTTOM,
                                 timeInSecForIosWeb: 2,
@@ -221,7 +221,7 @@ class _ProfileState extends State<Profile> {
                                 fontSize: 16.0,
                               );
                             }
-                            pr.hide();
+                            // pr.hide();
                           },
                         ),
                       ],
@@ -236,13 +236,13 @@ class _ProfileState extends State<Profile> {
 
 class ReUserableTextControllarField extends StatelessWidget {
   ReUserableTextControllarField({
-    @required this.controller,
-    @required this.labelText,
+    required this.controller,
+    required this.labelText,
     this.hintText,
   });
 
   final TextEditingController controller;
-  final String hintText;
+  final String? hintText;
   final String labelText;
 
   @override

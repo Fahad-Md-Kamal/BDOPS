@@ -11,8 +11,8 @@ class ForumApiService {
   http_dio.Dio _dio = http_dio.Dio();
 
   Future<http_dio.Response> getAllPosts({
-    int limit,
-    int offset,
+    int? limit,
+    int? offset,
   }) async {
     final preferences = await SharedPreferences.getInstance();
     var token = preferences.getString('accessToken');
@@ -42,7 +42,7 @@ class ForumApiService {
   }
 
   Future<http_dio.Response> createBlogPost(
-      {@required BlogPost blogPost, File image}) async {
+      {required BlogPost blogPost, File? image}) async {
     final preferences = await SharedPreferences.getInstance();
     http_dio.FormData formData = http_dio.FormData.fromMap(
       {
@@ -66,8 +66,8 @@ class ForumApiService {
   }
 
   Future<http_dio.Response> updateBlogPost({
-    @required BlogPost blogPost,
-    File image,
+    required BlogPost blogPost,
+    File? image,
   }) async {
     final preferences = await SharedPreferences.getInstance();
     http_dio.FormData formData = http_dio.FormData.fromMap(
@@ -107,9 +107,9 @@ class ForumApiService {
   }
 
   Future<http_dio.Response> createComment({
-    @required BlogPost blogPost,
-    CommentModel parentComment,
-    @required commentText,
+    required BlogPost blogPost,
+    CommentModel? parentComment,
+    required commentText,
   }) async {
     final preferences = await SharedPreferences.getInstance();
     http_dio.FormData formData = http_dio.FormData.fromMap(

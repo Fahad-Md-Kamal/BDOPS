@@ -1,8 +1,8 @@
 class Task {
-  int id;
-  int assignment;
-  String taskName;
-  bool isDone;
+  int? id;
+  int? assignment;
+  String? taskName;
+  bool? isDone;
 
   Task({
     this.id,
@@ -28,6 +28,6 @@ class Task {
   }
 
   toggleIsDone() {
-    this.isDone = !this.isDone;
+    this.isDone = !this.isDone!;
   }
 }

@@ -138,7 +138,7 @@ class _UsersListViewState extends State<UsersListView> {
       if (_scrollController.position.maxScrollExtent ==
           _scrollController.position.pixels) {
         currentItem += 5;
-        if (currentItem < _pagination.count) {
+        if (currentItem < _pagination.count!) {
           Provider.of<UserProvider>(
             context,
             listen: false,
@@ -219,7 +219,7 @@ class _UsersListViewState extends State<UsersListView> {
                                 : CircleAvatar(
                                     maxRadius: 45,
                                     backgroundImage:
-                                        NetworkImage(_userList[index].image),
+                                        NetworkImage(_userList[index].image!),
                                   ),
                           ),
                           SizedBox(width: 30.0),

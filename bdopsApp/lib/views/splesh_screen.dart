@@ -29,7 +29,7 @@ class _BdopsSplashViewState extends State<BdopsSplashView> {
   void _getUser() async {
     SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
     if (sharedPreferences.getString('refreshToken') != null &&
-        !JwtDecoder.isExpired(sharedPreferences.getString('refreshToken'))) {
+        !JwtDecoder.isExpired(sharedPreferences.getString('refreshToken')!)) {
       await Provider.of<AuthProvider>(
         context,
         listen: false,
