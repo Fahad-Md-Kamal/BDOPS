@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-F3w7mX95PdgyTmZZMECAngseQB83DfGTowi0iMjiWaeVhAn4FJkqJByhZMI3AhiU" crossorigin="anonymous">
+    <title>BDOPS</title>
+
+    <style>
+        footer{
+            position: fixed;
+            bottom:0;
+            text-align:center;
+            width:100%;
+            background-color: rgb(23, 139, 95);
+            padding: 5px;
+            color: aliceblue;
+        }
+        .hero {
+            display: block;
+            box-sizing: border-box;
+            height: 500px;
+            background-color: rgb(23, 139, 95);
+            background: linear-gradient(90deg, rgba(23, 139, 95, 1) 0%, rgba(12, 164, 106, 1) 35%, rgba(10, 199, 127, 1) 100%);
+            /* background-color: #dc3d4b; */
+            clip-path: ellipse(87% 100% at 25.58% 0%);
+            color: whitesmoke;
+            text-align: center;
+            padding-top: 60px;
+        }
+
+        .col-6 {
+            text-align: center;
+
+            padding: 10px;
+        }
+
+        .row {
+            color: whitesmoke;
+            background-color: rgb(23, 139, 95);
+            background: linear-gradient(90deg, rgba(23, 139, 95, 1) 0%, rgba(12, 164, 106, 1) 35%, rgba(10, 199, 127, 1) 100%);
+            clip-path: ellipse(87% 100% at 25.58% 0%);
+
+        }
+
+        .col-6 a {
+            text-decoration: none;
+            color: whitesmoke;
+            margin-left: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="row py-5">
+
+        <div class="col-6 offset-3">
+            <p class="display-1 fw-bold">BDOPS</p>
+            <p class="h3">Bangladesh Dengue Outbreak Prevention Survillence System</p>
+            <hr>
+
+            <a href="{{ request.path }}">Home Page</a> |
+
+            <a href="{{ request.get_path }}user/join/">Registration</a> ||
+            <a href="{{ request.get_path }}user/login/">Login</a> ||
+            <a href="{{ request.get_path }}user/list/">User List</a> ||
+            <!-- <a href="{{ request.get_path }}user/<int:pk>/">User Detail</a> || -->
+            <a href="{{ request.get_path }}user/token/refresh/">Token Refresh</a> ||
+
+            <a href="{{ request.get_path }}forum/blog/list/">Post List</a> ||
+            <a href="{{ request.get_path }}forum/blog/write/">Post New</a> ||
+            <!-- <a href="{{ request.get_path }}forum/blog/<int:pk>/">Post Detail</a> || -->
+            <a href="{{ request.get_path }}forum/blog/comment/">Post Comment</a> ||
+
+            <a href="{{ request.get_path }}assignment/Create/">New Assignment</a> ||
+            <a href="{{ request.get_path }}assignment/list/">Assignment List</a> ||
+            <a href="{{ request.get_path }}assignment/detail/">Assignment Detail</a> ||
+            <a href="{{ request.get_path }}assignment/task/create/">New Assignment Task</a> ||
+            <!-- <a href="{{ request.get_path }}assignment/task/<int:pk>/">Assignment Detail</a> || -->
+
+            <a href="{{ request.get_path }}donation/">Donation</a> ||
+            <a href="{{ request.get_path }}chat/">Chat</a> ||
+            <a href="{{ request.get_path }}case/">Case</a> ||
+
+            <a href="{{ request.get_path }}patient/list/">Patient List</a> ||
+            <a href="{{ request.get_path }}patient/detail/<int:pk>/">Patient Detail</a> ||
+            <a href="{{ request.get_path }}patient/warned-area/create/">Add Patient Area</a> ||
+            <a href="{{ request.get_path }}patient/warned-area/list/">Warned area list</a> ||
+            <!-- <a href="{{ request.get_path }}patient/warned-area/detail/<int:pk>/">Warned area detail</a> -->
+            <br>
+        </div>
+
+    </div>
+
+    <div>
+
+        
+
+    </div>
+
+    <!-- Optional JavaScript; choose one of the two! -->
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <footer>
+        <p>Fahad Md Kamal @ 2021</p>
+
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9AH40zEOg7Hlq2THRZ"
+        crossorigin="anonymous"></script>
+
+    <!-- Option 2: Separate Popper and Bootstrap JS -->
+    <!--
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js" integrity="sha384-W8fXfP3gkOKtndU4JGtKDvXbO53Wy8SZCQHczT5FMiiqmQfUpWbYdTil/SxwZgAN" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.min.js" integrity="sha384-skAcpIdS7UcVUC05LJ9Dxay8AXcDYfBJqt1CJ85S/CFujBsIzCIv+l9liuYLaMQ/" crossorigin="anonymous"></script>
+    -->
+</body>
+
+</html>
