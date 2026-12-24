@@ -19,7 +19,7 @@ django-allauth==65.14.1
 django-cors-headers==3.3.0
 django-filter==2.3.0
 django-wkhtmltopdf==3.3.0
-djangorestframework==3.11.2
+djangorestframework==3.18.2
 djangorestframework-simplejwt==4.4.0
 hiredis==1.1.0
 html5lib==1.1
